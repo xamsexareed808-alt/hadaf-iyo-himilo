@@ -156,7 +156,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="logo-sm.png" alt="" width="36" height="36">Hadaf iyo Himilo</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Fur menu-ga" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="links" id="links"><a href="#barnaamijka">Barnaamijka</a><a href="#kulanka">Kulanka toddobaadka</a><a href="#heerarka">Heerarka</a><a href="#waalidka">Waalidka</a><a href="#xiriir">Xiriir</a><a class="cta" href="#diiwaangelin">Diiwaangelin</a></div>
+  <div class="links" id="links"><a href="#barnaamijka">Barnaamijka</a><a href="#heerarka">Heerarka</a><a href="#kulanka">Kulanka toddobaadka</a><a href="#waalidka">Waalidka</a><a href="#xiriir">Xiriir</a><a class="cta" href="#diiwaangelin">Diiwaangelin</a></div>
 </div></nav>
 
 <header class="band hero"><div class="wrap">
@@ -187,6 +187,12 @@ footer dd{margin:0;overflow-wrap:anywhere}
   <p>"Aadanuhu ma laha waxaan ahayn waxa uu u dadaalay."</p><small>An-Najm: 39</small></div>
 </div></section>
 
+<section class="band" id="heerarka" style="background:var(--tint)"><div class="wrap">
+  <h2>Saddex heer, 30 kulan</h2>
+  <p class="lead">Heer kasta waa 10 kulan. Ardaygu heer ayuu dhammaystiraa kahor intaan loo gudbin kan xiga, wuxuuna helaa shahaado dhammaystir.</p>
+  <div class="levels" id="lv"></div>
+</div></section>
+
 <section class="band" id="kulanka"><div class="wrap">
   <h2>Kulanka toddobaadka</h2>
   <p class="lead" id="weekLead">Halkan ka akhri kulanka toddobaadkan: fariinta, hawsha iyo hadafka toddobaadka.</p>
@@ -199,11 +205,6 @@ footer dd{margin:0;overflow-wrap:anywhere}
 </div></section>
 
 
-<section class="band" id="heerarka" style="background:var(--tint)"><div class="wrap">
-  <h2>Saddex heer, 30 kulan</h2>
-  <p class="lead">Heer kasta waa 10 kulan. Ardaygu heer ayuu dhammaystiraa kahor intaan loo gudbin kan xiga, wuxuuna helaa shahaado dhammaystir.</p>
-  <div class="levels" id="lv"></div>
-</div></section>
 
 <section class="band"><div class="wrap">
   <h2>Natiijada ugu dambaysa</h2>
@@ -292,6 +293,8 @@ const names={1:"Aniga iyo Halkayga",2:"Hadafkayga iyo Jidkayga",3:"Noqo Qofka aa
 document.getElementById('arch').innerHTML=[1,2,3].map(h=>`<div><div class="lvlhead"><h3>Heerka ${ord(h)}</h3><span>${names[h]}</span></div>${K.filter(k=>k.h===h).map(k=>{const op=D(k.fur)<=today;return `<details><summary><span class="num">${k.k}</span><span>${esc(k.t)}</span><span class="d">${op?(D(k.xir)<today?'Waa xirmay':'Furan'):fmt(k.fur)}</span></summary>${op||k.fur===nxt?.fur?`<div class="inner kbody">${body(k)}</div>`:`<p class="locked">Kulankan wuxuu furmayaa ${fmt(k.fur)}.</p>`}</details>`}).join('')}</div>`).join('');
 const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');
 mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.addEventListener('pointerdown',e=>{if(lk.classList.contains('open')&&!lk.contains(e.target)&&!mb.contains(e.target)){lk.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+window.addEventListener('scroll',()=>{if(lk.classList.contains('open')){lk.classList.remove('open');mb.setAttribute('aria-expanded','false')}},{passive:true});
 lk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{lk.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
 document.getElementById('lv').innerHTML=lv.map(l=>`<article class="lvl" style="--c:${l.c}"><p class="tag">${l.n} · 10 kulan</p><h3>${l.t}</h3><p class="ask">"${l.q}"</p><${l.type}>${l.items.map(i=>`<li>${i}</li>`).join('')}</${l.type}></article>`).join('');
 const four=[
