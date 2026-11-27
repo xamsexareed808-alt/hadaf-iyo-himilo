@@ -100,6 +100,43 @@ nav .wrap{display:flex;align-items:center;gap:16px}
 .facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .facts li{display:flex;gap:10px;align-items:baseline}
 .facts li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+.notice{background:var(--gold);color:#13315c;padding:14px max(5vw,16px)}
+.notice .wrap{display:grid;gap:6px}
+.notice p{margin:0;display:flex;gap:10px;align-items:baseline;font-size:15.5px;line-height:1.45}
+.notice b{white-space:nowrap}
+.notice svg{flex:none;width:18px;height:18px;transform:translateY(3px)}
+.week{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.khead{background:var(--navy);color:#fff;padding:18px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.khead .n{font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f3d58a}
+.khead h3{font-size:clamp(22px,3vw,28px);flex-basis:100%}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.status.open{background:var(--green);color:#fff}
+.kbody{padding:20px 22px 24px;display:grid;gap:16px}
+.fariin{margin:0;font:italic 600 20px/1.45 Lora,serif;border-left:4px solid var(--gold);padding-left:14px}
+.kbody h4{margin:0 0 6px;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.kbody ul{margin:0;padding-left:20px}
+.kbody p{margin:0}
+.ayad{background:var(--tint);border-radius:12px;padding:14px 16px}
+.ayad .ar{font-size:22px;line-height:1.8;text-align:center;margin:0 0 6px;font-family:"Amiri","Traditional Arabic",serif}
+.ayad small{color:var(--soft)}
+.goal{background:#e3f6e8;color:#0d4d23;border-radius:12px;padding:14px 16px;font-weight:600}
+.goal h4{color:#1e7a46}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.line{border-color:var(--line);color:var(--ink);background:transparent}
+.arch{display:grid;gap:22px}
+.arch h3{margin:0 0 10px}
+.arch details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+.arch summary{cursor:pointer;list-style:none;padding:13px 16px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:600}
+.arch summary::-webkit-details-marker{display:none}
+.arch summary .num{font:700 18px Lora,serif;color:var(--gold)}
+.arch summary .d{font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap}
+.arch details[open] summary{border-bottom:1px solid var(--line)}
+.arch .inner{padding:16px}
+.arch .locked{padding:14px 16px;color:var(--soft);margin:0}
+.lvlhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lvlhead span{color:var(--soft);font-size:15px}
 footer{background:#0b1d38;color:#c7d3e6}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 footer dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px}
@@ -119,7 +156,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="logo-sm.png" alt="" width="36" height="36">Hadaf iyo Himilo</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Fur menu-ga" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="links" id="links"><a href="#barnaamijka">Barnaamijka</a><a href="#heerarka">Heerarka</a><a href="#waalidka">Waalidka</a><a href="#xiriir">Xiriir</a><a class="cta" href="#diiwaangelin">Diiwaangelin</a></div>
+  <div class="links" id="links"><a href="#kulanka">Kulanka toddobaadka</a><a href="#barnaamijka">Barnaamijka</a><a href="#heerarka">Heerarka</a><a href="#waalidka">Waalidka</a><a href="#xiriir">Xiriir</a><a class="cta" href="#diiwaangelin">Diiwaangelin</a></div>
 </div></nav>
 
 <header class="band hero"><div class="wrap">
@@ -127,13 +164,26 @@ footer dd{margin:0;overflow-wrap:anywhere}
     <p class="chip"><i></i>Machadka Al Huda · Burco</p>
     <h1>Hadaf <em>iyo</em> Himilo</h1>
     <p class="sub">Waa barnaamij ka caawiya ardayga inuu is-garto, hadaf cad dejisto, uuna noqdo qofka uu doonayo.</p>
-    <div class="btns"><a class="btn gold" href="#diiwaangelin">Diiwaangeli ardayga</a><a class="btn ghost" href="#heerarka">Eeg 3-da heer</a></div>
+    <div class="btns"><a class="btn gold" href="#diiwaangelin">Diiwaangeli ardayga</a><a class="btn ghost" href="#kulanka">Kulanka toddobaadka</a></div>
     <div class="stats"><div><b>3</b><span>heer</span></div><div><b>30</b><span>kulan</span></div><div><b>Salaasa</b><span>toddobaad kasta</span></div></div>
   </div>
   <div class="badge"><div class="disc"><img src="logo.png" alt="Logo-ga Hadaf iyo Himilo" width="720" height="720"></div></div>
 </div></header>
 
+<div class="notice" id="ogeysiis" hidden><div class="wrap" id="ogList"></div></div>
+
 <main>
+<section class="band" id="kulanka"><div class="wrap">
+  <h2>Kulanka toddobaadka</h2>
+  <p class="lead" id="weekLead">Halkan ka akhri kulanka toddobaadkan: fariinta, hawsha iyo hadafka toddobaadka.</p>
+  <div class="week" id="week"></div>
+</div></section>
+<section class="band" id="kaydka"><div class="wrap">
+  <h2>Kaydka kulamada</h2>
+  <p class="lead">Kulamadii hore oo dhan. Haddii aad kulan seegtay, halkan ka akhri. Kulamada soo socda waxay furmayaan taariikhda ku qoran.</p>
+  <div class="arch" id="arch"></div>
+</div></section>
+
 <section class="band" id="barnaamijka"><div class="wrap about">
   <div>
     <h2>Waa maxay barnaamijku?</h2>
@@ -200,13 +250,45 @@ footer dd{margin:0;overflow-wrap:anywhere}
   <p class="note">© 2026 Machadka Al Huda · Burco</p>
 </div></footer>
 
+<script src="kulamada.js"></script>
 <script>
 {
 const lv=[
- {n:"Heerka 1aad",t:"Aniga iyo Halkayga",q:"Yaan ahay, maxaan ahay, maxaanse doonayaa inaan noqdo?",c:"#d9a62e",type:"ul",items:["Is-aqoon iyo is-xisaabtan","Mas'uuliyad iyo akhlaaq joogto ah","Maamulidda waqtiga","Awoodaha iyo meelaha uu ku liito","Saamaynta saaxiibada"]},
- {n:"Heerka 2aad",t:"Hadafkayga iyo Jidkayga",q:"Halkaad rabto inaad gaadho ogow, jidka aad maraysana qorshee.",c:"#2a5d96",type:"ol",items:["Hadaf iyo Himilo: Maxay yihiin?","Riyo aan qorshe lahayn iyo hadaf qorshaysan","Qofka aan doonayo inaan noqdo","Hadaf cad: Maxaan dhab ahaan doonayaa?","Hadafka oo loo beddelo qorshe","Tallaabada yar iyo guusha weyn","Caqabadaha iyo sida looga gudbo","Dib-u-dhigashada iyo waqtiga","Joogteyn, dulqaad iyo dib-u-kac","Qorshahayga Hadaf iyo Himilo"]},
- {n:"Heerka 3aad",t:"Noqo Qofka aad Doonayso",q:"Himiladu waxay bilaabataa marka aad noqoto qofka hadafkaas mudan.",c:"#1e7a46",type:"ol",items:["Qofka aan doonayo inaan noqdo","Is-edbin: Naftaada hoggaami","Akhlaaqda marka aan cidina ku arag","Joogteyn iyo adkaysi","Guuldarro: Dhac, laakiin ha jiifan","Hoggaaminta nafta iyo dadka","Aqoonta u beddel adeeg","Saaxiibka wanaagsan iyo saamaynta wanaagsan","Raad-reeb: Maxaan iga hadhi doona?","Anigu waxaan ahay qofka aan doortay"]}
+ {n:"Heerka 1aad",t:"Aniga iyo Halkayga",q:"Yaan ahay, maxaan ahay, maxaanse doonayaa inaan noqdo?",c:"#d9a62e",type:"ol",items:KULAMADA.filter(x=>x.h===1).map(x=>x.t)},
+ {n:"Heerka 2aad",t:"Hadafkayga iyo Jidkayga",q:"Halkaad rabto inaad gaadho ogow, jidka aad maraysana qorshee.",c:"#2a5d96",type:"ol",items:KULAMADA.filter(x=>x.h===2).map(x=>x.t)},
+ {n:"Heerka 3aad",t:"Noqo Qofka aad Doonayso",q:"Himiladu waxay bilaabataa marka aad noqoto qofka hadafkaas mudan.",c:"#1e7a46",type:"ol",items:KULAMADA.filter(x=>x.h===3).map(x=>x.t)}
 ];
+
+const MONTHS=["Janaayo","Febraayo","Maarso","Abriil","May","Juun","Luulyo","Agoosto","Sebtembar","Oktoobar","Nofembar","Disembar"];
+const DAYS=["Axad","Isniin","Salaasa","Arbaco","Khamiis","Jimce","Sabti"];
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>{const d=D(s);return DAYS[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const ord=n=>n+"aad";
+// ogeysiisyo
+const og=(window.OGEYSIISYO||[]).filter(o=>D(o.ka)<=today&&today<=D(o.ilaa));
+if(og.length){document.getElementById('ogList').innerHTML=og.map(o=>`<p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/></svg><span><b>${esc(o.cinwaan)}:</b> ${esc(o.qoraal)}</span></p>`).join('');document.getElementById('ogeysiis').hidden=false}
+// body of a kulan
+const body=k=>{let h='';
+ if(k.fariin)h+=`<p class="fariin">"${esc(k.fariin)}"</p>`;
+ if(k.hordhac||k.qodobo){h+='<div>';if(k.hordhac)h+=`<p style="margin-bottom:6px">${esc(k.hordhac)}</p>`;if(k.qodobo)h+='<ul>'+k.qodobo.map(q=>`<li>${esc(q)}</li>`).join('')+'</ul>';h+='</div>'}
+ if(k.aayad)h+=`<div class="ayad"><p class="ar" dir="rtl" lang="ar">${esc(k.aayad.ar)}</p><p>${esc(k.aayad.so)}</p><small>${esc(k.aayad.ref)}</small></div>`;
+ if(k.hawl)h+=`<div><h4>Hawsha</h4><p>${esc(k.hawl)}</p></div>`;
+ if(k.hadaf)h+=`<div class="goal"><h4>Hadafka toddobaadka</h4>${esc(k.hadaf)}</div>`;
+ if(!h)h='<p>Faahfaahinta kulankan waa la soo gelin doonaa marka uu soo dhowaado.</p>';
+ return h};
+const K=window.KULAMADA||[];
+// this week's kulan(s): first kulan not yet closed; include others sharing its open date
+const nxt=K.find(k=>D(k.xir)>=today);
+const wk=document.getElementById('week');
+if(nxt){const grp=K.filter(k=>k.fur===nxt.fur);const open=D(nxt.fur)<=today;
+ const many=grp.length>1;document.getElementById('weekLead').textContent=open?(many?"Kulamadan hadda waa furan yihiin.":"Kulankan hadda waa furan yahay.")+" Hawsha ku buuxi Google Classroom.":(many?"Kulamada xiga waxay furmayaan ":"Kulanka xiga wuxuu furmayaa ")+fmt(nxt.fur)+" 5:00 subaxnimo. Hadda ka akhri oo isu diyaari.";
+ wk.innerHTML=grp.map(k=>`<article class="kcard"><div class="khead"><span class="n">Heerka ${ord(k.h)} · Kulanka ${ord(k.k)}</span><span class="status ${open?'open':''}">${open?'Furan · wuxuu xirmayaa '+fmt(k.xir)+' 11:59 habeennimo':'Wuxuu furmayaa '+fmt(k.fur)}</span><h3>${esc(k.t)}</h3></div><div class="kbody">${body(k)}<div class="cta-row"><a class="btn navy" href="https://classroom.google.com/" target="_blank" rel="noopener">Fur Google Classroom</a><a class="btn line" href="https://wa.me/252637555644" target="_blank" rel="noopener">Su'aal? WhatsApp</a></div></div></article>`).join('')}
+else{wk.innerHTML='<div class="kcard"><div class="kbody"><p class="fariin">"Anigu waxaan ahay qofka aan doortay."</p><p>Barnaamijka sannadkan waa la dhammeeyay. Hambalyo ardayda oo dhan!</p></div></div>'}
+// archive
+const names={1:"Aniga iyo Halkayga",2:"Hadafkayga iyo Jidkayga",3:"Noqo Qofka aad Doonayso"};
+document.getElementById('arch').innerHTML=[1,2,3].map(h=>`<div><div class="lvlhead"><h3>Heerka ${ord(h)}</h3><span>${names[h]}</span></div>${K.filter(k=>k.h===h).map(k=>{const op=D(k.fur)<=today;return `<details><summary><span class="num">${k.k}</span><span>${esc(k.t)}</span><span class="d">${op?(D(k.xir)<today?'Waa xirmay':'Furan'):fmt(k.fur)}</span></summary>${op||k.fur===nxt?.fur?`<div class="inner kbody">${body(k)}</div>`:`<p class="locked">Kulankan wuxuu furmayaa ${fmt(k.fur)}.</p>`}</details>`}).join('')}</div>`).join('');
 const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');
 mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 lk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{lk.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
