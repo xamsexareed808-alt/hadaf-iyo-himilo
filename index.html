@@ -98,12 +98,14 @@ nav .wrap{display:flex;align-items:center;gap:16px}
 .join .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .regcard{background:#fff;color:#13315c;border-radius:16px;padding:24px}
 .facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.facts li{display:flex;gap:10px;align-items:baseline}
-.facts li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+.facts li{position:relative;padding-left:18px}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .notice{background:var(--gold);color:#13315c;padding:14px max(5vw,16px)}
 .notice .wrap{display:grid;gap:6px}
 .notice p{margin:0;display:flex;gap:10px;align-items:baseline;font-size:15.5px;line-height:1.45}
 .notice b{white-space:nowrap}
+.notice .nb{font-style:normal;font-weight:700;color:#fff;background:#13315c;padding:1px 7px;border-radius:6px;white-space:nowrap}
+.facts .v{color:#f3c64d;font-weight:700}
 .notice svg{flex:none;width:18px;height:18px;transform:translateY(3px)}
 .week{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .kcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -131,7 +133,7 @@ nav .wrap{display:flex;align-items:center;gap:16px}
 .arch summary{cursor:pointer;list-style:none;padding:13px 16px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:600}
 .arch summary::-webkit-details-marker{display:none}
 .arch summary .num{font:700 18px Lora,serif;color:var(--gold)}
-.arch summary .d{font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap}
+.arch summary .d{font-size:13px;color:light-dark(#a77810,#f3c64d);font-weight:700;white-space:nowrap}
 .arch details[open] summary{border-bottom:1px solid var(--line)}
 .arch .inner{padding:16px}
 .arch .locked{padding:14px 16px;color:var(--soft);margin:0}
@@ -229,9 +231,9 @@ footer dd{margin:0;overflow-wrap:anywhere}
     <h2>Diiwaangeli ardayga</h2>
     <p class="lead">Kulamadu waxay furmaan Salaasada, hawlahana waxaa lagu soo gudbiyaa Google Classroom.</p>
     <ul class="facts">
-      <li>Bilowga barnaamijka: 3 Nofembar 2026</li>
-      <li>Kulan kasta: Salaasa, 5:00 subaxnimo ilaa 11:59 habeennimo</li>
-      <li>Fasaxa imtixaanka: 28 Nofembar ilaa 12 Disembar 2026 (kulan lama furo)</li>
+      <li>Bilowga barnaamijka: <span class="v">3 Nofembar 2026</span></li>
+      <li>Kulan kasta: <span class="v">Salaasa, 5:00 subaxnimo ilaa 11:59 habeennimo</span></li>
+      <li>Fasaxa imtixaanka: <span class="v">28 Nofembar ilaa 12 Disembar 2026</span> (kulan lama furo)</li>
       <li>Kaarka horumarka toddobaadlaha waalidka ayaa saxiixa</li>
     </ul>
     <p style="margin:22px 0 0"><a class="btn gold" href="https://wa.me/252637555644" target="_blank" rel="noopener">Su'aal? Nagala soo xiriir WhatsApp</a></p>
@@ -270,7 +272,7 @@ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.g
 const ord=n=>n+"aad";
 // ogeysiisyo
 const og=(window.OGEYSIISYO||[]).filter(o=>D(o.ka)<=today&&today<=D(o.ilaa));
-if(og.length){document.getElementById('ogList').innerHTML=og.map(o=>`<p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/></svg><span><b>${esc(o.cinwaan)}:</b> ${esc(o.qoraal)}</span></p>`).join('');document.getElementById('ogeysiis').hidden=false}
+if(og.length){document.getElementById('ogList').innerHTML=og.map(o=>`<p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/></svg><span><b>${esc(o.cinwaan)}:</b> ${esc(o.qoraal).replace(/\d+(?:[:–-]\d+)?/g,m=>`<em class="nb">${m}</em>`)}</span></p>`).join('');document.getElementById('ogeysiis').hidden=false}
 // body of a kulan
 const body=k=>{let h='';
  if(k.fariin)h+=`<p class="fariin">"${esc(k.fariin)}"</p>`;
