@@ -1,0 +1,25 @@
+{
+ "name": "Hadaf iyo Himilo",
+ "short_name": "Hadaf iyo Himilo",
+ "description": "Barnaamijka Hadaf iyo Himilo · Machadka Al Huda, Burco",
+ "lang": "so",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf7ee",
+ "theme_color": "#13315c",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
