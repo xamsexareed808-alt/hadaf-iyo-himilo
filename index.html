@@ -103,6 +103,18 @@ nav .wrap{display:flex;align-items:center;gap:16px}
 .join .lead{color:#d9efe1}
 .join .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .regcard{background:#fff;color:#13315c;border-radius:16px;padding:24px}
+.step2{grid-column:1/-1;background:#fff;color:#13315c;border-radius:16px;padding:24px;border-top:6px solid var(--gold)}
+.step2 .tag{font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a77810;margin:0 0 6px}
+.cls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.cls button{font:700 18px Inter,sans-serif;padding:12px 20px;border-radius:12px;border:2px solid #e6dcc5;background:#fbf7ee;color:#13315c;cursor:pointer;flex:1 1 140px}
+.cls button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.codebox{display:none;background:#f2ead6;border-radius:14px;padding:18px;gap:14px}
+.codebox.show{display:grid}
+.coderow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.code{font:700 clamp(28px,6vw,38px)/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;background:#fff;border:2px dashed var(--gold);border-radius:12px;padding:12px 18px;user-select:all}
+.btn.cp{background:var(--navy);color:#fff;padding:12px 20px}
+.howto{margin:0;padding-left:22px;color:#4b5b72}
+.howto li{margin:4px 0}
 .facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .facts li{position:relative;padding-left:18px}
 .facts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
@@ -251,7 +263,28 @@ footer dd{margin:0;overflow-wrap:anywhere}
     <h3 style="margin-bottom:8px">Foomka diiwaangelinta</h3>
     <p style="margin:0 0 16px;color:#4b5b72">Buuxi magaca ardayga, fasalka iyo taleefanka waalidka. Waxay qaadanaysaa 2 daqiiqo.</p>
     <a class="btn gold" href="https://docs.google.com/forms/d/e/1FAIpQLSefiqB7iW62SmNFcKg5G2YtWgOewXnF5V6gYrA6KdlZhtUM4A/viewform" target="_blank" rel="noopener">Fur foomka diiwaangelinta</a>
-    <p style="margin:14px 0 0;font-size:14px;color:#4b5b72">Dhibaato? WhatsApp: <a href="https://wa.me/252637555644" target="_blank" rel="noopener" style="color:#13315c;font-weight:700">+252 63 7555644</a></p>
+    <p style="margin:14px 0 0;font-size:15px;color:#13315c">Markaad foomka dirto, ka hel code-ka fasalkaaga <a href="#ku-biir" style="color:#13315c;font-weight:700">Tallaabada 2</a> hoose.</p>
+    <p style="margin:8px 0 0;font-size:14px;color:#4b5b72">Dhibaato? WhatsApp: <a href="https://wa.me/252637555644" target="_blank" rel="noopener" style="color:#13315c;font-weight:700">+252 63 7555644</a></p>
+  </div>
+  <div class="step2" id="ku-biir">
+    <p class="tag">Tallaabada 2 · Ka dib markaad isdiiwaangeliso</p>
+    <h3 style="margin-bottom:6px">Ku biir fasalkaaga Google Classroom</h3>
+    <p style="margin:0;color:#4b5b72">Dooro fasalkaaga si aad u hesho code-ka fasalka.</p>
+    <div class="cls" role="group" aria-label="Dooro fasalka">
+      <button type="button" data-c="rabic" aria-pressed="false" dir="rtl" lang="ar">فصل الرابع</button>
+      <button type="button" data-c="thalith-a" aria-pressed="false" dir="rtl" lang="ar">فصل الثالث أ</button>
+      <button type="button" data-c="thalith-b" aria-pressed="false" dir="rtl" lang="ar">فصل الثالث ب</button>
+    </div>
+    <div class="codebox" id="codebox" aria-live="polite">
+      <div><p style="margin:0 0 8px;font-weight:700">Code-ka fasalka <span id="clsName" dir="rtl" lang="ar"></span>:</p>
+        <div class="coderow"><span class="code" id="code"></span><button type="button" class="btn cp" id="cpBtn">Koobiyee code-ka</button></div></div>
+      <div class="cta-row"><a class="btn gold" id="joinLink" href="https://classroom.google.com/" target="_blank" rel="noopener">Ku biir fasalka hadda</a></div>
+      <ol class="howto">
+        <li>Ku gal Google Classroom <b>emailka aad foomka ku qortay</b>.</li>
+        <li>Haddii aanu fasalku si toos ah u furmin: taabo <b>+</b> &rarr; <b>Join class</b>, ku dheji code-ka, kadibna <b>Join</b>.</li>
+        <li>Dhibaato? Noogu soo dir WhatsApp: <a href="https://wa.me/252637555644" target="_blank" rel="noopener" style="color:#13315c;font-weight:700">+252 63 7555644</a></li>
+      </ol>
+    </div>
   </div>
 </div></section>
 </main>
@@ -316,6 +349,19 @@ const four=[
 ];
 document.getElementById('four').innerHTML=four.map(f=>`<div class="pill"><svg viewBox="0 0 40 40" aria-hidden="true">${f.i}</svg><h3>${f.t}</h3><p>${f.d}</p></div>`).join('');
 const steps=["Kulan kasta kadib, ilmahaaga weydii wixii uu bartay.","Eeg kaarka horumarka toddobaadlaha, kuna saxeex.","Ka caawi xaddidaadda taleefanka iyo waqtiga hurdada.","Ku dhiirigeli hadafka uu dejistay, ha ka quusan."];
+// Tallaabada 2: code-ka fasalka
+const FASAL={rabic:{n:"فصل الرابع",code:"bmcbehi7",id:"OTAxMDI3MDQ4NjM4"},"thalith-a":{n:"فصل الثالث أ",code:"5htekrdn",id:"OTAxMTU3MTUyODEw"},"thalith-b":{n:"فصل الثالث ب",code:"u6zdqt54",id:"OTAxMTU3MzQ3OTQw"}};
+const cb=document.getElementById('codebox'),cpb=document.getElementById('cpBtn');
+document.querySelectorAll('.cls button').forEach(b=>b.addEventListener('click',()=>{const f=FASAL[b.dataset.c];
+ document.querySelectorAll('.cls button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.getElementById('clsName').textContent=f.n;document.getElementById('code').textContent=f.code;
+ document.getElementById('joinLink').href=`https://classroom.google.com/c/${f.id}?cjc=${f.code}`;
+ cpb.textContent='Koobiyee code-ka';cb.classList.add('show')}));
+cpb.addEventListener('click',()=>{const el=document.getElementById('code');
+ const r=document.createRange();r.selectNodeContents(el);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);
+ let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+ if(!ok&&navigator.clipboard)navigator.clipboard.writeText(el.textContent).catch(()=>{});
+ cpb.textContent='Waa la koobiyeeyay ✓'});
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<li><b>${i+1}</b><span>${s}</span></li>`).join('');
 const tiles=[["Taleefanka","Waqtiga shaashadda iyo baraha bulshada"],["Hurdada","Hurdo ku filan oo waqti go'an leh"],["Dib-u-dhigista","Hawsha in la qabto waqtigeeda"],["Kalsoonida","In ardaygu naftiisa ku kalsoonaado"],["Saaxiibbada","Doorashada saaxiib wanaagsan"],["Kaarka horumarka","La socodka toddobaad kasta"]];
 document.getElementById('tiles').innerHTML=tiles.map(t=>`<div class="tile"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
