@@ -350,12 +350,12 @@ const four=[
 document.getElementById('four').innerHTML=four.map(f=>`<div class="pill"><svg viewBox="0 0 40 40" aria-hidden="true">${f.i}</svg><h3>${f.t}</h3><p>${f.d}</p></div>`).join('');
 const steps=["Kulan kasta kadib, ilmahaaga weydii wixii uu bartay.","Eeg kaarka horumarka toddobaadlaha, kuna saxeex.","Ka caawi xaddidaadda taleefanka iyo waqtiga hurdada.","Ku dhiirigeli hadafka uu dejistay, ha ka quusan."];
 // Tallaabada 2: code-ka fasalka
-const FASAL={rabic:{n:"فصل الرابع",code:"bmcbehi7",id:"OTAxMDI3MDQ4NjM4"},"thalith-a":{n:"فصل الثالث أ",code:"5htekrdn",id:"OTAxMTU3MTUyODEw"},"thalith-b":{n:"فصل الثالث ب",code:"u6zdqt54",id:"OTAxMTU3MzQ3OTQw"}};
+const FASAL={rabic:{n:"فصل الرابع",code:"lz3dwn6e"},"thalith-a":{n:"فصل الثالث أ",code:"5htekrdn"},"thalith-b":{n:"فصل الثالث ب",code:"osfodqdn"}};
 const cb=document.getElementById('codebox'),cpb=document.getElementById('cpBtn');
 document.querySelectorAll('.cls button').forEach(b=>b.addEventListener('click',()=>{const f=FASAL[b.dataset.c];
  document.querySelectorAll('.cls button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  document.getElementById('clsName').textContent=f.n;document.getElementById('code').textContent=f.code;
- document.getElementById('joinLink').href=`https://classroom.google.com/c/${f.id}?cjc=${f.code}`;
+ document.getElementById('joinLink').href=`https://classroom.google.com/?cjc=${f.code}`;
  cpb.textContent='Koobiyee code-ka';cb.classList.add('show')}));
 cpb.addEventListener('click',()=>{const el=document.getElementById('code');
  const r=document.createRange();r.selectNodeContents(el);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);
