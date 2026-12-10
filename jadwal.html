@@ -131,6 +131,22 @@ details.months[open] summary::after{content:"－"}
 .saved.show{transform:translate(-50%,0);opacity:1}
 .hint{font-size:14px;color:var(--soft);margin:10px 0 0}
 .printonly{display:none}
+.wis{margin:14px auto 0;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:12px 14px}
+.wis small{display:block;font-size:12px;font-weight:700;color:var(--goldtx);text-transform:uppercase;letter-spacing:.05em}
+.wis p{margin:4px 0 2px;font:600 17px/1.4 Lora,Georgia,serif}
+.wis cite{font-style:normal;font-size:13px;color:var(--soft)}
+.streak{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.streak .fire{font-size:34px;line-height:1}
+.streak b{font:700 21px Lora,serif;display:block}
+.streak span{font-size:14px;color:var(--soft)}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.badge{border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.2;color:var(--soft);background:var(--bg)}
+.badge i{display:block;font-style:normal;font-size:26px;line-height:1.2;filter:grayscale(1);opacity:.35}
+.badge.on{border-color:var(--gold);color:var(--ink);background:light-dark(#fff6dc,#1d355c)}
+.badge.on i{filter:none;opacity:1}
+.shareprev{display:block;width:100%;max-width:340px;margin:12px auto 0;border-radius:14px;box-shadow:0 10px 24px -14px rgba(15,40,76,.6)}
+.opt{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 12px;cursor:pointer}
+.opt input{width:22px;height:22px;accent-color:var(--navy)}
 details.tip{background:var(--tint);border-radius:14px;margin:0 0 14px;font-size:14.5px}
 details.tip summary{cursor:pointer;padding:11px 14px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center}
 details.tip summary::-webkit-details-marker{display:none}
@@ -170,7 +186,7 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
 @media(max-width:420px){.mrow{grid-template-columns:72px minmax(0,1fr) 42px;padding:7px 10px}.tabs button{font-size:11.5px;padding:10px 1px}.sm{font-size:9.5px}.data .btns{grid-template-columns:minmax(0,1fr)}}
 @media print{
  :root{color-scheme:light}
- nav,.tabs,.saved,.addrow,.timer,details.tip,.cue select,.del,.weeknav,.iconbtn,#p-xog,.noprint,.private{display:none!important}
+ nav,.tabs,.saved,.addrow,.wis,.timer,details.tip,.cue select,.del,.weeknav,.iconbtn,#p-xog,.noprint,.private{display:none!important}
  body{background:#fff;font-size:12px}
  header.top{background:#fff;color:#13315c;padding:0 0 10px;border-bottom:3px solid #d9a62e}
  header.top p{color:#4b5b72}
@@ -211,6 +227,7 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
 </div></header>
 
 <div class="pad"><div class="wrap sum" id="sum"></div></div>
+<div class="pad"><div class="wrap wis" id="wis" aria-live="polite"></div></div>
 
 <div class="tabs pad"><div class="wrap" role="tablist" id="tabs">
   <button role="tab" data-t="hadaf">Hadafyada</button>
@@ -263,6 +280,9 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
     <button class="iconbtn" id="wNext" type="button" aria-label="Toddobaadka xiga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="card wkstat"><div class="ring" id="wRing"><b id="wPct"></b></div><div><div class="stars" id="wStars"></div><p id="wMsg"></p></div></div>
+  <div class="card"><div class="streak"><span class="fire" aria-hidden="true">🔥</span><div><b id="stNow"></b><span id="stBest"></span></div></div>
+   <h3 style="font:700 15px Inter,sans-serif;margin:0 0 8px">Abaalmarinnadayda <span id="bdCnt" style="color:var(--soft)"></span></h3>
+   <div class="badges" id="badges"></div></div>
   <div id="habits"></div>
   <form id="addHabit"><div class="addrow"><input id="newHabit" type="text" maxlength="40" placeholder="Hab-dhaqan cusub, tusaale: Adkaar" aria-label="Hab-dhaqan cusub"><button class="btn navy" type="submit">Ku dar</button></div><div class="addrow cuerow"><select id="newCue" aria-label="Goorma?"></select></div></form>
 </section>
@@ -276,6 +296,13 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
 
 <section class="panel data" id="p-xog" role="tabpanel" hidden>
   <h2>Keydi oo daabac</h2>
+  <div class="card">
+    <h3 style="margin-bottom:4px">Wadaag horumarkaaga</h3>
+    <p class="hint" style="margin:0 0 12px">Kaarku wuxuu muujinayaa tirooyin keliya. Hadafyadaada iyo qoraalkaaga laguma darayo.</p>
+    <label class="opt"><input type="checkbox" id="shName"> Ku dar magacayga</label>
+    <div class="btns"><button class="btn gold" id="shMake" type="button">Samee kaarka</button><button class="btn navy" id="shSend" type="button" hidden>Wadaag sawirka</button></div>
+    <img class="shareprev" id="shPrev" alt="Kaarka horumarkaaga" hidden>
+  </div>
   <p class="lead">Xogtaadu waxay ku jirtaa taleefankan oo keliya. Haddii aad tirtirto taariikhda browser-ka ama aad beddesho taleefanka, way lumi kartaa. Bil kasta keydi nuqul.</p>
   <div class="card">
     <div class="btns">
@@ -322,6 +349,26 @@ const QS=[
 ];
 const SMART=[{k:"s",l:"S",t:"Cayiman",q:"Si cad ma u sheegtay waxa aad rabto?"},{k:"m",l:"M",t:"La cabbiri karo",q:"Tiro ma ku jirtaa (juz, bog, %)?"},{k:"a",l:"A",t:"La gaari karo",q:"Awooddaada iyo waqtigaaga ma ku jiraa?"},{k:"r",l:"R",t:"Muhiim",q:"Ma ku xiran yahay himiladaada?"},{k:"t",l:"T",t:"Waqti leh",q:"Ma leeyahay taariikh dhammaad?"}];
 const CUES=["Kadib salaadda Subax","Kadib salaadda Duhur","Kadib salaadda Casar","Kadib salaadda Maqrib","Kadib salaadda Cishe","Kadib quraacda","Kadib dugsiga","Ka hor hurdada"];
+const WIS=[
+ {t:"Hubaal, dhibta waxaa la socota fudayd.",c:"Qur'aan · Suuradda Ash-Sharx 94:6"},
+ {t:"Alle ma beddelo xaalka qoom ilaa ay iyagu beddelaan waxa naftooda ku jira.",c:"Qur'aan · Suuradda Ar-Racd 13:11"},
+ {t:"Rabbiyow, cilmi ii kordhi.",c:"Qur'aan · Suuradda Daahaa 20:114"},
+ {t:"Alle naf kuma waajibiyo wax aan awooddeeda ahayn.",c:"Qur'aan · Suuradda Al-Baqara 2:286"},
+ {t:"Insaanku ma helo wax aan ahayn waxa uu ku dadaalay.",c:"Qur'aan · Suuradda An-Najm 53:39"},
+ {t:"Markaad go'aansato, Alle isku hallee.",c:"Qur'aan · Suuradda Aal Cimraan 3:159"},
+ {t:"Ma sinnaan kuwa wax yaqaan iyo kuwa aan wax aqoon?",c:"Qur'aan · Suuradda Az-Zumar 39:9"},
+ {t:"Waqtiga ayaa lagu dhaartay: insaanku khasaare ayuu ku jiraa, marka laga reebo kuwa rumeeyay, camal wanaagsan falay, xaqa iyo samirka isu dardaarmay.",c:"Qur'aan · Suuradda Al-Casr 103:1-3"},
+ {t:"Camalka Alle ugu jecel yahay waa kan la joogteeyo, xitaa haddii uu yar yahay.",c:"Xadiis · Al-Bukhaari 6464, Muslim 783"},
+ {t:"Camalladu waxay ku xiran yihiin niyadda.",c:"Xadiis · Al-Bukhaari 1, Muslim 1907"},
+ {t:"Qofkii mara waddo uu cilmi ku raadinayo, Alle wuxuu u fududeeyaa waddo jannada loo maro.",c:"Xadiis · Muslim 2699"},
+ {t:"Mu'minka xoogga leh ayaa ka khayr badan kan daciifka ah. Ku dadaal waxa ku anfacaya, Alle kaalmo weydiiso, hana tabardarroon.",c:"Xadiis · Muslim 2664"},
+ {t:"Laba nicmo ayaa dad badan ku khasaaraan: caafimaadka iyo waqtiga firaaqada.",c:"Xadiis · Al-Bukhaari 6412"},
+ {t:"Kan idiinku khayr badan waa kan Qur'aanka barta oo bara.",c:"Xadiis · Al-Bukhaari 5027"},
+ {t:"Qofka maalinta Qiyaamaha cagihiisu ma dhaqaaqaan ilaa laga weydiiyo cimrigiisa meel uu ku dhammeeyay iyo cilmigiisa waxa uu ku falay.",c:"Xadiis · At-Tirmidi 2417"}
+];
+const BADGES=[
+ {k:"bilow",e:"🌱",t:"Tallaabada koowaad"},{k:"s7",e:"🔥",t:"7 maalmood isku xiga"},{k:"s30",e:"🏅",t:"30 maalmood isku xiga"},{k:"smart",e:"🎯",t:"Hadaf SMART ah"},
+ {k:"bil",e:"✅",t:"Tallaabo bileed"},{k:"weyn",e:"💪",t:"10 hawl weyn"},{k:"pomo",e:"🍅",t:"10 Pomodoro"},{k:"dib",e:"📖",t:"3 dib-u-eegis"}];
 const DEF_HABITS=[["Quraan akhris",CUES[0]],["Akhris buug",CUES[2]],["Jimicsi",CUES[6]],["Hurdo goor hore",CUES[4]]];
 const TG=[{n:1,t:"Hawsha weyn",c:"#13315c",ph:"Hawsha ugu muhiimsan maanta"},{n:3,t:"Hawlaha dhexe",c:"#2a5d96",ph:"Hawl dhexe"},{n:5,t:"Hawlaha yaryar",c:"#1e7a46",ph:"Hawl yar"}];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -334,13 +381,33 @@ const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 const fresh=()=>({v:1,magac:"",sannad:today.getMonth()===11?today.getFullYear()+1:today.getFullYear(),
  hadaf:Object.fromEntries(GOALS.map(g=>[g.k,{hadaf:"",sabab:"",smart:{},bilo:Array.from({length:12},()=>({t:"",ok:false}))}])),
- caado:DEF_HABITS.map(([n,cue])=>({id:uid(),n,cue})),calaamad:{},dib:{},maalin:{},kaydkii:null});
+ caado:DEF_HABITS.map(([n,cue])=>({id:uid(),n,cue})),calaamad:{},dib:{},maalin:{},abaal:[],kaydkii:null});
 const valid=o=>o&&typeof o==='object'&&o.hadaf&&Array.isArray(o.caado)&&o.calaamad&&typeof o.calaamad==='object';
-const norm=o=>{const f=fresh();const x=Object.assign(f,o);GOALS.forEach(g=>{const h=x.hadaf[g.k]=Object.assign({hadaf:"",sabab:"",bilo:[]},x.hadaf[g.k]||{});h.bilo=Array.from({length:12},(_,i)=>Object.assign({t:"",ok:false},h.bilo[i]||{}));h.smart=Object.assign({},h.smart||{})});x.dib=x.dib||{};x.maalin=(x.maalin&&typeof x.maalin==='object')?x.maalin:{};return x};
+const norm=o=>{const f=fresh();const x=Object.assign(f,o);GOALS.forEach(g=>{const h=x.hadaf[g.k]=Object.assign({hadaf:"",sabab:"",bilo:[]},x.hadaf[g.k]||{});h.bilo=Array.from({length:12},(_,i)=>Object.assign({t:"",ok:false},h.bilo[i]||{}));h.smart=Object.assign({},h.smart||{})});x.dib=x.dib||{};x.maalin=(x.maalin&&typeof x.maalin==='object')?x.maalin:{};x.abaal=Array.isArray(x.abaal)?x.abaal:[];return x};
 let S;try{const raw=JSON.parse(localStorage.getItem(KEY));S=valid(raw)?norm(raw):fresh()}catch(e){S=fresh()}
 
 let tSaved;const toast=(m)=>{const el=document.getElementById('saved');el.textContent=m||'Waa la keydiyay ✓';el.classList.add('show');clearTimeout(tSaved);tSaved=setTimeout(()=>el.classList.remove('show'),1300)};
-let tW;const save=(quiet)=>{try{localStorage.setItem(KEY,JSON.stringify(S));if(!quiet){clearTimeout(tW);tW=setTimeout(()=>toast(),350)}}catch(e){toast('Lama keydin karo: meel ma jirto')}renderSum()};
+let tW;const save=(quiet)=>{const nb=checkBadges();try{localStorage.setItem(KEY,JSON.stringify(S));if(nb){clearTimeout(tW);setTimeout(()=>toast('Abaalmarin cusub: '+nb.e+' '+nb.t+' 🎉'),400)}else if(!quiet){clearTimeout(tW);tW=setTimeout(()=>toast(),350)}}catch(e){toast('Lama keydin karo: meel ma jirto')}renderSum();renderStreak()};
+// ---------- streak & badges
+const hasDay=k=>(S.calaamad[k]||[]).length>0;
+function streaks(){const ks=Object.keys(S.calaamad).filter(hasDay).sort();let best=0,run=0,prev=null;
+ ks.forEach(k=>{const d=new Date(k+'T00:00');run=(prev&&Math.round((d-prev)/864e5)===1)?run+1:1;best=Math.max(best,run);prev=d});
+ let cur=0;const d=new Date(today);if(!hasDay(iso(d)))d.setDate(d.getDate()-1);while(hasDay(iso(d))){cur++;d.setDate(d.getDate()-1)}
+ return {cur,best}}
+function earned(){const st=streaks(),M=Object.values(S.maalin||{});
+ const has={bilow:Object.keys(S.calaamad).some(hasDay),s7:st.best>=7,s30:st.best>=30,
+  smart:GOALS.some(g=>SMART.every(x=>(S.hadaf[g.k].smart||{})[x.k])),bil:GOALS.some(g=>S.hadaf[g.k].bilo.some(b=>b.ok)),
+  weyn:M.filter(d=>d.h&&d.h[0]&&d.h[0].ok).length>=10,pomo:M.reduce((a,d)=>a+(d.p||0),0)>=10,
+  dib:Object.values(S.dib).filter(r=>r&&(r.qorshe||r.guul||r.hagaaji||r.qiimeyn)).length>=3};
+ return BADGES.filter(b=>has[b.k])}
+function checkBadges(silent){const e=earned().map(b=>b.k);const nw=e.filter(k=>!S.abaal.includes(k));S.abaal=e;return silent||!nw.length?null:BADGES.find(b=>b.k===nw[nw.length-1])}
+function renderStreak(){const st=streaks();document.getElementById('stNow').textContent=st.cur+(st.cur===1?' maalin':' maalmood')+' oo isku xiga';
+ document.getElementById('stBest').textContent=st.cur?'Ugu dheer: '+st.best+' · Ha jarin silsiladda!':(st.best?'Ugu dheer: '+st.best+' · Maanta dib u bilow':'Calaamadee hab-dhaqan maanta si aad u bilowdo');
+ const e=earned().map(b=>b.k);document.getElementById('bdCnt').textContent='('+e.length+'/'+BADGES.length+')';
+ document.getElementById('badges').innerHTML=BADGES.map(b=>`<div class="badge${e.includes(b.k)?' on':''}"><i aria-hidden="true">${b.e}</i>${b.t}</div>`).join('')}
+// ---------- daily wisdom
+(()=>{const doy=Math.floor((today-new Date(today.getFullYear(),0,0))/864e5);const w=WIS[doy%WIS.length];
+ document.getElementById('wis').innerHTML=`<small>Xikmadda maanta</small><p>“${esc(w.t)}”</p><cite>${esc(w.c)}</cite>`})();
 
 // ---------- summary
 const goalPct=k=>{const b=S.hadaf[k].bilo.filter(x=>x.t.trim());return b.length?Math.round(100*b.filter(x=>x.ok).length/b.length):0};
@@ -488,7 +555,31 @@ window.addEventListener('beforeprint',()=>{const ds=[...document.querySelectorAl
 window.addEventListener('afterprint',()=>{document.querySelectorAll('details.months').forEach((d,i)=>{if(i in openState)d.open=openState[i]})});
 document.getElementById('bPrint').onclick=()=>window.print();
 
-function renderAll(){renderGoals();renderDay();renderHabits();renderChips();renderReview();renderSum();lastSave()}
+// ---------- share card
+let shBlob=null;const shPrev=document.getElementById('shPrev'),shSend=document.getElementById('shSend');
+const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+document.getElementById('shMake').onclick=async()=>{
+ try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#13315c');g.addColorStop(1,'#0b1f3d');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#d9a62e';x.fillRect(0,0,W,14);
+ const logo=await loadImg('logo.png');if(logo){x.save();x.beginPath();x.arc(W/2,150,74,0,7);x.closePath();x.fillStyle='#fff';x.fill();x.clip();x.drawImage(logo,W/2-74,76,148,148);x.restore();x.lineWidth=6;x.strokeStyle='#d9a62e';x.beginPath();x.arc(W/2,150,77,0,7);x.stroke()}
+ x.textAlign='center';x.fillStyle='#fbf7ee';x.font='700 76px Lora, Georgia, serif';x.fillText('Horumarkayga',W/2,330);
+ x.font='600 36px Inter, sans-serif';x.fillStyle='#d9a62e';x.fillText(MONTHS[today.getMonth()]+' '+today.getFullYear(),W/2,390);
+ const nm=document.getElementById('shName').checked&&S.magac.trim()?S.magac.trim().slice(0,30):'Arday ka mid ah Hadaf iyo Himilo';
+ x.fillStyle='#d3dced';x.font='500 34px Inter, sans-serif';x.fillText(nm,W/2,446);
+ const st=streaks(),gs=GOALS.map(q=>goalPct(q.k)),avg=Math.round(gs.reduce((a,b)=>a+b,0)/3),wp=weekPct(weekStart(today)),eb=earned();
+ const cells=[[st.cur+'','maalmood oo isku xiga 🔥'],[avg+'%','hadafyada sannadka'],[wp+'%','toddobaadkan'],[eb.length+'/'+BADGES.length,'abaalmarinno']];
+ cells.forEach((v,i)=>{const cx=90+(i%2)*465,cy=510+Math.floor(i/2)*290;x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.roundRect(cx,cy,435,260,28);x.fill();
+  x.fillStyle='#fff';x.font='700 104px Lora, Georgia, serif';x.fillText(v[0],cx+217,cy+140);x.fillStyle='#b9c6da';x.font='600 30px Inter, sans-serif';x.fillText(v[1],cx+217,cy+205)});
+ x.font='64px serif';const em=eb.map(b=>b.e).join('  ');x.fillText(em||'🌱',W/2,1170);
+ x.fillStyle='#d9a62e';x.font='700 32px Inter, sans-serif';x.fillText('Hadaf iyo Himilo · Tallaabo yar ayaa bilow ah',W/2,1270);
+ c.toBlob(b=>{shBlob=b;if(shPrev.src)URL.revokeObjectURL(shPrev.src);shPrev.src=URL.createObjectURL(b);shPrev.hidden=false;shSend.hidden=false},'image/png')};
+shSend.onclick=async()=>{if(!shBlob)return;const name='horumarkayga-'+iso(today)+'.png';const f=new File([shBlob],name,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(shBlob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+
+function renderAll(){checkBadges(true);renderStreak();renderGoals();renderDay();renderHabits();renderChips();renderReview();renderSum();lastSave()}
 renderAll();
 }
 </script>
