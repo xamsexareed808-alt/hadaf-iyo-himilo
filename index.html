@@ -172,23 +172,6 @@ footer dd{margin:0;overflow-wrap:anywhere}
 .qprev details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
 .qprev summary{cursor:pointer;padding:12px 16px;font-weight:600}
 .qprev details p{margin:0;padding:0 16px 14px;color:var(--soft)}
-.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.pfeat{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px}
-.pfeat li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
-.pfeat .pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c)}
-.pfeat .pi svg{width:22px;height:22px}
-.pfeat b{display:block}
-.pfeat span{color:var(--soft);font-size:15px}
-.pmock{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 50px -30px rgba(15,40,76,.7);display:grid;gap:12px}
-.pmock .row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.pmock .bar{height:10px;border-radius:99px;background:var(--tint);overflow:hidden}
-.pmock .bar i{display:block;height:100%;border-radius:99px}
-.pmock .dd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.pmock .dd i{aspect-ratio:1;border-radius:9px;border:2px solid var(--line)}
-.pmock .dd i.on{background:var(--green);border-color:var(--green)}
-.pmock small{color:var(--soft)}
-.pmock .st{color:var(--gold);letter-spacing:2px;font-size:20px}
-@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}.plan .btn{width:100%}}
 @media(max-width:860px){.qwk{grid-template-columns:minmax(0,1fr)}.qcard .cta-row .btn{flex:1 1 100%}}
 @media(max-width:760px){.aibox{grid-template-columns:minmax(0,1fr);text-align:center}.aibox .ico{margin-inline:auto}.aibox .btn{width:100%}}
 @media(max-width:900px){.levels{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -204,7 +187,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="logo-sm.png" alt="" width="36" height="36">Hadaf iyo Himilo</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Fur menu-ga" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="links" id="links"><a href="#barnaamijka">Barnaamijka</a><a href="#heerarka">Heerarka</a><a href="#kulanka">Kulanka toddobaadka</a><a href="#suaasha">Su'aasha toddobaadka</a><a href="#jadwal">Jadwalkayga</a><a href="#waalidka">Waalidka</a><a href="#kaaliye">Kaaliyaha AI</a><a href="#xiriir">Xiriir</a><a class="cta" href="#diiwaangelin">Diiwaangelin</a></div>
+  <div class="links" id="links"><a href="#barnaamijka">Barnaamijka</a><a href="#heerarka">Heerarka</a><a href="#kulanka">Kulanka toddobaadka</a><a href="#suaasha">Su'aasha toddobaadka</a><a href="#waalidka">Waalidka</a><a href="#kaaliye">Kaaliyaha AI</a><a href="#xiriir">Xiriir</a><a class="cta" href="#diiwaangelin">Diiwaangelin</a></div>
 </div></nav>
 
 <header class="band hero"><div class="wrap">
@@ -269,28 +252,6 @@ footer dd{margin:0;overflow-wrap:anywhere}
       <div class="qhow" style="background:var(--card);border:1px solid var(--line)"><h3>Sida loo jawaabo</h3><ol><li>Akhri su'aasha iyo tilmaamaha.</li><li>Kala dood qoyskaaga ama saaxiibkaa.</li><li>Riix badhanka oo jawaabtaada ku qor foomka.</li></ol><p style="margin:10px 0 0;color:var(--soft);font-size:15px">Jawaabaha lama daabaco, magacyadana website-ka kuma muuqdaan.</p></div>
       <div class="qprev" id="qPrev"></div>
     </div>
-  </div>
-</div></section>
-
-<section class="band" id="jadwal"><div class="wrap plan">
-  <div>
-    <h2>Jadwalkayga Sannadka</h2>
-    <p class="lead">Jadwal shakhsi ah oo aad naftaada u buuxiso: deji hadafyadaada, la soco hab-dhaqankaaga, oo bil kasta dib u eeg naftaada.</p>
-    <ul class="pfeat">
-      <li><span class="pi" style="--c:#1e7a46"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><div><b>Hadafyadayda</b><span>3 hadaf (diin, waxbarasho, shakhsi) iyo tallaabo bil kasta.</span></div></li>
-      <li><span class="pi" style="--c:#2a5d96"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2 2 4-4"/></svg></span><div><b>Hab-dhaqanka toddobaadka</b><span>Quraan, akhris, jimicsi… maalin kasta calaamadee, xiddigo hel.</span></div></li>
-      <li><span class="pi" style="--c:#d9a62e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4M12 8v4l3 2"/></svg></span><div><b>Dib-u-eegista bisha</b><span>Maxaan ku guuleystay? Maxaan hagaajinayaa?</span></div></li>
-    </ul>
-    <a class="btn gold" href="jadwal.html">Fur jadwalkayga</a>
-    <p style="margin:12px 0 0;color:var(--soft);font-size:15px">Waa sir: xogtu waxay ku jirtaa taleefankaaga oo keliya. Cidna looma diro.</p>
-  </div>
-  <div class="pmock" aria-hidden="true">
-    <div class="row"><span>Diinta</span><span style="color:#1e7a46">58%</span></div><div class="bar"><i style="width:58%;background:#1e7a46"></i></div>
-    <div class="row"><span>Waxbarashada</span><span style="color:#2a5d96">42%</span></div><div class="bar"><i style="width:42%;background:#2a5d96"></i></div>
-    <div class="row"><span>Shakhsi</span><span style="color:#a77810">25%</span></div><div class="bar"><i style="width:25%;background:#d9a62e"></i></div>
-    <div class="row" style="margin-top:6px"><span>Quraan akhris</span><small>5/7</small></div>
-    <div class="dd"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></div>
-    <div class="row"><span class="st">★★★★☆</span><small>Toddobaadkan 71%</small></div>
   </div>
 </div></section>
 
