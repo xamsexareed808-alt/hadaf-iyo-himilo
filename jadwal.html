@@ -10,9 +10,9 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="logo-sm.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="jadwal.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hadaf iyo Himilo">
+<meta name="apple-mobile-web-app-title" content="Jadwalkayga">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,10 +197,73 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
 .addrow select{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 10px;font-size:16px}
 .pdca{display:inline-block;font-style:normal;background:var(--c,var(--navy));color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;margin-right:6px;letter-spacing:.03em;vertical-align:1px}
 .prev{background:var(--tint);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--soft);margin:0 0 6px}
+.appbar{display:grid;gap:8px;margin:12px auto 0}
+.appbar:empty{display:none}
+.ban{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.ban .em{font-size:24px;line-height:1;flex:none}
+.ban p{margin:0;flex:1;font-weight:600}
+.ban p small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.ban .btn{padding:9px 14px;font-size:14px}
+.ban .x{border:0;background:transparent;color:var(--soft);font-size:20px;width:32px;height:32px;cursor:pointer;flex:none}
+.ban.nudge{border-color:var(--gold);background:light-dark(#fff6dc,#1d355c)}
+.steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:700 14px/26px Inter,sans-serif;text-align:center}
+.shareic{display:inline-block;vertical-align:-4px;width:20px;height:20px;color:#2a7ae2}
+.ok{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--green);margin:0}
+.timefld{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-weight:700}
+.timefld input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:17px}
+.pray{border-top:6px solid var(--green)}
+.pray h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 17px Inter,sans-serif;margin-bottom:4px}
+.pray h3 small{font-weight:600;color:var(--soft);font-size:13px;text-align:right}
+.pnext{font-size:14px;color:var(--soft);margin:0 0 10px;min-height:1.3em}
+.pnext b{color:var(--ink)}
+.plist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pr5{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:7px 2px 6px;display:grid;justify-items:center;gap:1px;cursor:pointer;font-size:12px;font-weight:700;color:var(--soft);line-height:1.2}
+.pr5 i{font:700 15px Inter,sans-serif;font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+.pr5 em{font-style:normal;font-size:10.5px;font-weight:600}
+.pr5 .tk{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;margin-top:3px}
+.pr5 .tk svg{width:13px;height:13px;opacity:0}
+.pr5.nx{border-color:var(--gold)}
+.pr5[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#d9efe1}
+.pr5[aria-pressed=true] i{color:#fff}
+.pr5[aria-pressed=true] .tk{border-color:#fff;background:#fff;color:var(--green)}
+.pr5[aria-pressed=true] .tk svg{opacity:1}
+.pr5:disabled{cursor:default;opacity:.55}
+.psub{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--soft);margin:8px 0 0}
+.adjg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.adjg label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--soft);text-align:center}
+.adjg select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 2px;font-size:15px;text-align:center}
+details.rama{border:1px solid var(--line);border-top:6px solid #6b4f9e;border-radius:18px;background:var(--card);margin:0 0 14px}
+details.rama>summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;gap:10px;align-items:center}
+details.rama>summary::-webkit-details-marker{display:none}
+details.rama>summary b{font:700 19px Lora,serif;display:block}
+details.rama>summary small{color:var(--soft);font-size:13.5px;font-weight:600}
+details.rama>summary::after{content:"＋";margin-left:auto;color:var(--goldtx);font-size:18px}
+details.rama[open]>summary::after{content:"－"}
+.rbody{padding:0 16px 16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--tint);border-radius:12px;padding:4px;margin:4px 0 10px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:9px 2px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px rgba(15,40,76,.5)}
+.rgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.rd{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 0;font:700 15px Lora,serif;cursor:pointer;color:var(--ink)}
+.rd[aria-pressed=true]{background:#6b4f9e;border-color:#6b4f9e;color:#fff}
+.rd.today{border-color:var(--gold)}
+.rd:disabled{opacity:.4;cursor:default}
+.rcount{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.rcount span{background:var(--tint);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--soft);font:600 11px Inter,sans-serif}
+.chart text.v{fill:var(--ink);font-weight:700;font-size:12px}
+.chart .b{fill:var(--green)}.chart .b.sel{fill:var(--gold)}
+.chart .hit{fill:transparent;cursor:pointer}
+.cap{font-size:13.5px;color:var(--soft);margin:6px 0 0;min-height:1.3em;text-align:center}
+.cap b{color:var(--ink)}
 @media(max-width:420px){.mrow{grid-template-columns:72px minmax(0,1fr) 42px;padding:7px 10px}.tabs button{font-size:11.5px;padding:10px 1px}.sm{font-size:9.5px}.data .btns{grid-template-columns:minmax(0,1fr)}}
 @media print{
  :root{color-scheme:light}
- nav,.tabs,.saved,.addrow,.wis,.timer,details.tip,.cue select,.del,.weeknav,.iconbtn,#p-xog,.noprint,.private{display:none!important}
+ nav,.tabs,.saved,.addrow,.wis,.appbar,#salaad,details.rama,.wchart,.timer,details.tip,.cue select,.del,.weeknav,.iconbtn,#p-xog,.noprint,.private{display:none!important}
  body{background:#fff;font-size:12px}
  header.top{background:#fff;color:#13315c;padding:0 0 10px;border-bottom:3px solid #d9a62e}
  header.top p{color:#4b5b72}
@@ -242,6 +305,7 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
 
 <div class="pad"><div class="wrap sum" id="sum"></div></div>
 <div class="pad"><div class="wrap wis" id="wis" aria-live="polite"></div></div>
+<div class="pad"><div class="wrap appbar" id="appbar"></div></div>
 
 <div class="tabs pad"><div class="wrap" role="tablist" id="tabs">
   <button role="tab" data-t="hadaf">Hadafyada</button>
@@ -261,6 +325,7 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
    <ul><li><b>S · Cayiman:</b> si cad u sheeg waxa aad rabto.</li><li><b>M · La cabbiri karo:</b> tiro ku jirto (juz, bog, %).</li><li><b>A · La gaari karo:</b> awooddaada iyo waqtigaaga ku jira.</li><li><b>R · Muhiim:</b> ku xiran himiladaada iyo diintaada.</li><li><b>T · Waqti leh:</b> taariikh dhammaad leh.</li></ul>
    <p style="margin:8px 0 0">Tusaale: <i>"Waxaan xifdinayaa Juz Camma iyo Tabaarak (2 juz) ka hor dhammaadka Juun."</i></p>
   </div></details>
+  <div id="ramadan"></div>
   <div id="goals"></div>
 </section>
 
@@ -272,6 +337,7 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
     <b id="dLabel"></b>
     <button class="iconbtn" id="dNext" type="button" aria-label="Maalinta xigta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
+  <div id="salaad"></div>
   <div id="tasks"></div>
   <div class="card timer" id="timer">
     <h3 style="margin-bottom:10px">Saacadda diiradda (Pomodoro)</h3>
@@ -299,17 +365,21 @@ details.tip ul{margin:6px 0 0;padding-left:18px}details.tip li{margin:3px 0}
    <div class="badges" id="badges"></div></div>
   <div id="habits"></div>
   <form id="addHabit"><div class="addrow"><input id="newHabit" type="text" maxlength="40" placeholder="Hab-dhaqan cusub, tusaale: Adkaar" aria-label="Hab-dhaqan cusub"><button class="btn navy" type="submit">Ku dar</button></div><div class="addrow cuerow"><select id="newCue" aria-label="Goorma?"></select></div></form>
+  <div id="wreview" style="margin-top:18px"></div>
 </section>
 
 <section class="panel" id="p-bil" role="tabpanel" hidden>
   <h2>Dib-u-eegista bisha</h2>
   <p class="lead">Wareegga 4-ta tallaabo (PDCA): bilowga bisha <b>Qorshee</b>, kadib <b>Samee</b>, dhammaadka <b>Hubi</b>, oo go'aanso waxa aad <b>Hagaajinayso</b>. Bisha xigta halkaas ka bilow.</p>
+  <div class="card" id="ychart"></div>
   <div class="mchips noprint" id="mchips" role="tablist" aria-label="Bilaha"></div>
   <div id="review"></div>
 </section>
 
 <section class="panel data" id="p-xog" role="tabpanel" hidden>
-  <h2>Keydi oo daabac</h2>
+  <h2>Keydi, xasuusin oo daabac</h2>
+  <div class="card" id="appCard"></div>
+  <div class="card" id="remCard"></div>
   <div class="card">
     <h3 style="margin-bottom:4px">Wadaag horumarkaaga</h3>
     <p class="hint" style="margin:0 0 12px">Kaarku wuxuu muujinayaa tirooyin keliya. Hadafyadaada iyo qoraalkaaga laguma darayo.</p>
@@ -395,9 +465,9 @@ const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 const fresh=()=>({v:1,magac:"",sannad:today.getMonth()===11?today.getFullYear()+1:today.getFullYear(),
  hadaf:Object.fromEntries(GOALS.map(g=>[g.k,{hadaf:"",sabab:"",smart:{},bilo:Array.from({length:12},()=>({t:"",ok:false}))}])),
- caado:DEF_HABITS.map(([n,cue])=>({id:uid(),n,cue})),calaamad:{},dib:{},maalin:{},abaal:[],kaydkii:null});
+ caado:DEF_HABITS.map(([n,cue])=>({id:uid(),n,cue})),calaamad:{},dib:{},maalin:{},abaal:[],kaydkii:null,salaad:{},salaadAdj:{},ramadan:{},hijriAdj:0,wdib:{},xasuus:{saac:"20:00"}});
 const valid=o=>o&&typeof o==='object'&&o.hadaf&&Array.isArray(o.caado)&&o.calaamad&&typeof o.calaamad==='object';
-const norm=o=>{const f=fresh();const x=Object.assign(f,o);GOALS.forEach(g=>{const h=x.hadaf[g.k]=Object.assign({hadaf:"",sabab:"",bilo:[]},x.hadaf[g.k]||{});h.bilo=Array.from({length:12},(_,i)=>Object.assign({t:"",ok:false},h.bilo[i]||{}));h.smart=Object.assign({},h.smart||{})});x.dib=x.dib||{};x.maalin=(x.maalin&&typeof x.maalin==='object')?x.maalin:{};x.abaal=Array.isArray(x.abaal)?x.abaal:[];return x};
+const norm=o=>{const f=fresh();const x=Object.assign(f,o);GOALS.forEach(g=>{const h=x.hadaf[g.k]=Object.assign({hadaf:"",sabab:"",bilo:[]},x.hadaf[g.k]||{});h.bilo=Array.from({length:12},(_,i)=>Object.assign({t:"",ok:false},h.bilo[i]||{}));h.smart=Object.assign({},h.smart||{})});x.dib=x.dib||{};x.maalin=(x.maalin&&typeof x.maalin==='object')?x.maalin:{};x.abaal=Array.isArray(x.abaal)?x.abaal:[];['salaad','salaadAdj','ramadan','wdib'].forEach(k=>{if(!x[k]||typeof x[k]!=='object'||Array.isArray(x[k]))x[k]={}});x.hijriAdj=[-1,0,1].includes(x.hijriAdj)?x.hijriAdj:0;x.xasuus=Object.assign({saac:"20:00"},x.xasuus||{});if(!/^\d\d:\d\d$/.test(x.xasuus.saac))x.xasuus.saac="20:00";return x};
 let S;try{const raw=JSON.parse(localStorage.getItem(KEY));S=valid(raw)?norm(raw):fresh()}catch(e){S=fresh()}
 
 let tSaved;const toast=(m)=>{const el=document.getElementById('saved');el.textContent=m||'Waa la keydiyay ✓';el.classList.add('show');clearTimeout(tSaved);tSaved=setTimeout(()=>el.classList.remove('show'),1300)};
@@ -490,6 +560,7 @@ function renderHabits(){
  document.getElementById('wMsg').textContent=!S.caado.length?'Ku dar hab-dhaqan hoose.':p>=80?'Masha Allah! Sii wad, waad joogtaynaysaa.':p>=50?'Waad fiican tahay. Wax yar ayaa kuu dhiman.':p>0?'Bilow wanaagsan. Tallaabo yar maalin kasta.':'Maanta ka bilow: hal tallaabo oo yar.';
  document.getElementById('habits').innerHTML=S.caado.map(h=>{const n=ds.filter(d=>(S.calaamad[iso(d)]||[]).includes(h.id)).length;
   return `<div class="card habit" data-h="${h.id}"><div class="hhead"><h3>${esc(h.n)}</h3><span class="cnt">${n}/7</span><button class="del" type="button" data-del aria-label="Tirtir ${esc(h.n)}">${TRASH}</button></div><label class="cue">Goorma?<select data-cue aria-label="Goorma ${esc(h.n)}">${cueOpts(h.cue)}</select></label><div class="days">${ds.map(d=>{const k=iso(d),on=(S.calaamad[k]||[]).includes(h.id),fut=d>today;return `<button type="button" class="day${+d===+today?' today':''}${fut?' future':''}" data-d="${k}" aria-pressed="${on}" ${fut?'disabled':''} aria-label="${DAYS[d.getDay()]} ${d.getDate()}">${DSHORT[d.getDay()]}<i>${d.getDate()}</i></button>`}).join('')}</div></div>`}).join('');
+ renderWeekReview();renderBar();
 }
 document.getElementById('habits').addEventListener('click',e=>{const card=e.target.closest('[data-h]');if(!card)return;const id=card.dataset.h;
  if(e.target.closest('[data-del]')){const h=S.caado.find(x=>x.id===id);if(confirm(`Ma tirtiraysaa "${h.n}"?`)){S.caado=S.caado.filter(x=>x.id!==id);Object.keys(S.calaamad).forEach(k=>{S.calaamad[k]=S.calaamad[k].filter(x=>x!==id);if(!S.calaamad[k].length)delete S.calaamad[k]});save();renderHabits()}return}
@@ -513,6 +584,7 @@ function renderReview(){
   ${QS.map(q=>`<label class="fld"><span><em class="pdca" style="--c:${q.c}">${q.p}</em>${q.q}</span>${q.k==='qorshe'&&prevFix?`<div class="prev">Bishii hore waxaad tiri waan hagaajinayaa: <b>${esc(prevFix)}</b></div>`:''}<textarea data-q="${q.k}" rows="3" placeholder="${esc(q.ph)}">${esc(r[q.k]||'')}</textarea></label>`).join('')}
   <div class="fld"><span>Sidee ayay bishu ahayd?</span><div class="rate">${[1,2,3,4,5].map(n=>`<button type="button" data-st="${n}" class="${(r.qiimeyn||0)>=n?'on':''}" aria-label="${n} xiddig">★</button>`).join('')}</div></div>
  </article>`;
+ renderYearChart();
 }
 const rv=document.getElementById('review');
 const rec=()=>S.dib[dibKey(selM)]=S.dib[dibKey(selM)]||{};
@@ -531,7 +603,7 @@ function renderDay(){
  document.getElementById('dLabel').textContent=(diff===0?'Maanta · ':diff===1?'Berri · ':diff===-1?'Shalay · ':'')+DAYS[dSel.getDay()]+' '+fmtD(dSel);
  let i0=0;document.getElementById('tasks').innerHTML=TG.map(g=>{const rows=h.slice(i0,i0+g.n).map((x,j)=>{const i=i0+j;return `<div class="trow"><button type="button" class="chk" data-tk="${i}" aria-pressed="${x.ok}" aria-label="Waa la dhammeeyay">${CHECK}</button><input type="text" data-tt="${i}" maxlength="80" value="${esc(x.t)}" placeholder="${esc(g.ph)}"></div>`}).join('');const done=h.slice(i0,i0+g.n).filter(x=>x.ok).length;i0+=g.n;
   return `<article class="card tgroup" style="--c:${g.c}"><h3>${g.n} · ${g.t}<small>${done}/${g.n}</small></h3>${rows}</article>`}).join('');
- renderPomos();
+ renderPomos();renderPrayer();
 }
 const tasksEl=document.getElementById('tasks');
 tasksEl.addEventListener('input',e=>{const i=e.target.dataset.tt;if(i===undefined)return;const k=iso(dSel);dayRec(k).h[+i].t=e.target.value;tidy(k);save()});
@@ -609,7 +681,161 @@ shSend.onclick=async()=>{if(!shBlob)return;const name='horumarkayga-'+iso(today)
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(shBlob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 
-function renderAll(){checkBadges(true);renderStreak();renderGoals();renderDay();renderHabits();renderChips();renderReview();renderSum();lastSave()}
+// ---------- prayer times (Burco, calculated on the phone; nothing is sent)
+const LAT=9.5221,LNG=45.5336,TZ=3;
+const PR=[{k:"f",t:"Subax",a:"Fajr"},{k:"d",t:"Duhur",a:"Dhuhr"},{k:"a",t:"Casar",a:"Asr"},{k:"m",t:"Maqrib",a:"Maghrib"},{k:"i",t:"Cishe",a:"Isha"}];
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,fix=(a,b)=>a-b*Math.floor(a/b);
+function sunP(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*Math.sin(rad(g))+.02*Math.sin(rad(2*g)),360),e=23.439-.00000036*D,RA=fix(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,24);
+ return {dec:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:q/15-RA}}
+// Muslim World League (Fajr 18°, Cishe 17°), Casar Shaafici
+function prayTimes(date){let Y=date.getFullYear(),M=date.getMonth()+1;const Dd=date.getDate();if(M<=2){Y--;M+=12}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
+ const jd=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+Dd+B-1524.5-LNG/(15*24);
+ const mid=t=>fix(12-sunP(jd+t).eqt,24);
+ const ang=(a,t,ccw)=>{const s=sunP(jd+t),T=deg(Math.acos((-Math.sin(rad(a))-Math.sin(rad(s.dec))*Math.sin(rad(LAT)))/(Math.cos(rad(s.dec))*Math.cos(rad(LAT)))))/15;return mid(t)+(ccw?-T:T)};
+ const asr=t=>{const s=sunP(jd+t);return ang(-deg(Math.atan(1/(1+Math.tan(rad(Math.abs(LAT-s.dec)))))),t)};
+ const h={f:ang(18,5/24,true),sh:ang(.833,6/24,true),d:mid(.5),a:asr(13/24),m:ang(.833,18/24),i:ang(17,18/24)};
+ const out={};Object.keys(h).forEach(k=>{out[k]=Math.round((h[k]+TZ-LNG/15)*60)+(k==='d'||k==='m'?1:0)+(+(S.salaadAdj||{})[k]||0)});return out}
+const hm=m=>{m=fix(m,1440);const H=Math.floor(m/60),mi=m%60;return ((H+11)%12+1)+':'+pad(mi)+(H<12?' GH':' GD')};
+const dur=m=>m>=60?Math.floor(m/60)+' saac iyo '+(m%60)+' daqiiqo':m+' daqiiqo';
+let prayIv=0;
+function renderPrayer(){
+ const k=iso(dSel),t=prayTimes(dSel),got=S.salaad[k]||[],isT=+dSel===+today,fut=dSel>today;
+ const nowM=new Date().getHours()*60+new Date().getMinutes();
+ let nx=null;if(isT){nx=PR.find(p=>t[p.k]>nowM)||null}
+ const hj=hijri(dSel);
+ document.getElementById('salaad').innerHTML=`<article class="card pray">
+  <h3>🕌 Salaadaha ${isT?'maanta':'maalintan'}<small>Burco${hj?'<br>'+hj.d+' '+HMON[hj.m-1]+' '+hj.y:''}</small></h3>
+  <p class="pnext">${isT?(nx?`Salaadda xigta: <b>${nx.t}</b> · ${dur(t[nx.k]-nowM)} kadib`:'Salaadaha maanta waa dhammaadeen. Alle ha aqbalo 🤲'):fut?'Waqtiyada salaadda maalintaas':'Calaamadee salaadaha aad tukatay'}</p>
+  <div class="plist">${PR.map(p=>`<button type="button" class="pr5${nx&&nx.k===p.k?' nx':''}" data-pr="${p.k}" aria-pressed="${got.includes(p.k)}" ${fut?'disabled':''} aria-label="${p.t} ${hm(t[p.k])}">${p.t}<i>${hm(t[p.k]).replace(/ G[HD]/,'')}</i><em>${t[p.k]<720?'GH':'GD'}</em><span class="tk">${CHECK}</span></button>`).join('')}</div>
+  <div class="psub"><span>☀️ Qorrax ka soo bax: ${hm(t.sh)}</span><span>${got.length}/5 la tukaday</span></div>
+  <details class="tip" style="margin:10px 0 0"><summary>Waqtiyadu ma saxsan yihiin?</summary><div>Waqtiyadan waxaa lagu xisaabiyay taleefankaaga (habka Muslim World League, Casarka Shaafici), Burco. Ku hubi masjidka xaafaddaada; haddii ay kala duwan yihiin, halkan ku hagaaji (daqiiqado):
+   <div class="adjg">${['f','d','a','m','i'].map((q,i)=>`<label>${PR[i].t}<select data-adj="${q}">${[-10,-5,-4,-3,-2,-1,0,1,2,3,4,5,10].map(v=>`<option value="${v}"${(+(S.salaadAdj[q]||0))===v?' selected':''}>${v>0?'+'+v:v}</option>`).join('')}</select></label>`).join('')}</div>
+   <p style="margin:8px 0 0">Talo: maalinta u qaybi 5 qaybood oo salaad kasta ku bilaabata. Hawsha weyn ku samee inta u dhexeysa Subax iyo Duhur.</p></div></details>
+ </article>`;
+ clearInterval(prayIv);if(isT)prayIv=setInterval(()=>{if(!document.hidden&&document.getElementById('p-maanta').hidden===false)renderPrayerNext()},30000);
+}
+function renderPrayerNext(){const el=document.querySelector('#salaad .pnext');if(!el||+dSel!==+today)return;const t=prayTimes(today),n=new Date().getHours()*60+new Date().getMinutes(),nx=PR.find(p=>t[p.k]>n);
+ el.innerHTML=nx?`Salaadda xigta: <b>${nx.t}</b> · ${dur(t[nx.k]-n)} kadib`:'Salaadaha maanta waa dhammaadeen. Alle ha aqbalo 🤲';
+ document.querySelectorAll('#salaad .pr5').forEach(b=>b.classList.toggle('nx',!!nx&&b.dataset.pr===nx.k))}
+const salEl=document.getElementById('salaad');
+salEl.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b||b.disabled)return;const k=iso(dSel),arr=S.salaad[k]=S.salaad[k]||[],i=arr.indexOf(b.dataset.pr);
+ if(i<0)arr.push(b.dataset.pr);else arr.splice(i,1);if(!arr.length)delete S.salaad[k];save(true);renderPrayer();if((S.salaad[k]||[]).length===5)toast('Masha Allah! 5-ta salaadood 🕌')});
+salEl.addEventListener('change',e=>{const q=e.target.dataset.adj;if(!q)return;const v=+e.target.value;if(v)S.salaadAdj[q]=v;else delete S.salaadAdj[q];save();const op=salEl.querySelector('details').open;renderPrayer();salEl.querySelector('details').open=op});
+
+// ---------- hijri date & Ramadan
+const HMON=["Muxarram","Safar","Rabiicul Awwal","Rabiicul Aakhir","Jumaada Al-uula","Jumaada Al-aakhira","Rajab","Shacbaan","Ramadaan","Shawwaal","Dul-Qacda","Dul-Xijja"];
+let hijF=null;try{hijF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});if(!/umalqura/.test(hijF.resolvedOptions().calendar))hijF=new Intl.DateTimeFormat('en-u-ca-islamic-nu-latn',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){hijF=null}
+function hijri(d){if(!hijF)return null;try{const x=new Date(d);x.setDate(x.getDate()-(S.hijriAdj||0));const p={};hijF.formatToParts(x).forEach(o=>p[o.type]=parseInt(o.value,10));return p.month?{d:p.day,m:p.month,y:p.year||p.relatedYear}:null}catch(e){return null}}
+let ramMemo={};function ramInfo(){const mk=S.hijriAdj||0;if(mk in ramMemo)return ramMemo[mk];return ramMemo[mk]=ramCalc()}
+function ramCalc(){const h=hijri(today);if(!h)return null;
+ if(h.m===9)return {y:h.y,day:h.d,start:null,left:0};
+ const d=new Date(today);for(let i=1;i<400;i++){d.setDate(d.getDate()+1);const x=hijri(d);if(x&&x.m===9&&x.d===1)return {y:x.y,day:0,start:new Date(d),left:i}}return null}
+const RT=[{k:"soon",t:"🌙 Soon",n:"Soon"},{k:"tara",t:"🕌 Taraawiix",n:"Taraawiix"},{k:"juz",t:"📖 Juz",n:"Juz Quraan"}];
+let ramT='soon';
+function renderRamadan(){const box=document.getElementById('ramadan');const R=ramInfo();if(!R){box.innerHTML='';return}
+ const was=box.querySelector('details');const r=S.ramadan[R.y]||{};const hd=r.hadaf||{};
+ const sub=R.day?`Maanta waa Ramadaan ${R.day} · Alle ha inaga aqbalo`:`Wuxuu bilaabanayaa qiyaastii ${fmtD(R.start)} ${R.start.getFullYear()} · ${R.left} maalmood kadib`;
+ const open=was?was.open:(R.day>0||R.left<=30);
+ const cnt=k=>(r[k]||[]).length;
+ box.innerHTML=`<details class="rama"${open?' open':''}><summary><span style="font-size:30px">🌙</span><span><b>Hadafyada Ramadaan ${R.y}</b><small>${sub}</small></span></summary><div class="rbody">
+  <label class="fld"><span>Quraanka: imisa khatmi?</span><input type="text" data-rh="quraan" maxlength="80" value="${esc(hd.quraan||'')}" placeholder="Tusaale: 1 khatmi (1 juz maalintii)"></label>
+  <label class="fld"><span>Sadaqo iyo samafal</span><input type="text" data-rh="sadaqo" maxlength="80" value="${esc(hd.sadaqo||'')}" placeholder="Tusaale: Toddobaad kasta qof baahan caawi"></label>
+  <label class="fld"><span>Hadaf shakhsi ah</span><input type="text" data-rh="shakhsi" maxlength="80" value="${esc(hd.shakhsi||'')}" placeholder="Tusaale: Ka fogow taleefanka 2 saac maalintii"></label>
+  <div class="fld" style="margin-bottom:4px"><span>Calaamadee maalin kasta</span></div>
+  <div class="seg">${RT.map(x=>`<button type="button" data-rt="${x.k}" aria-pressed="${x.k===ramT}">${x.t}</button>`).join('')}</div>
+  <div class="rgrid">${Array.from({length:30},(_,i)=>{const n=i+1,on=(r[ramT]||[]).includes(n),dis=!R.day||n>R.day;return `<button type="button" class="rd${n===R.day?' today':''}" data-rd="${n}" aria-pressed="${on}" ${dis?'disabled':''} aria-label="Maalinta ${n}">${n}</button>`}).join('')}</div>
+  ${R.day?'':'<p class="hint">Maalmaha waxaa la furayaa marka Ramadaan bilaabmo. Hadda qor hadafyadaada si aad isugu diyaariso.</p>'}
+  <div class="rcount">${RT.map(x=>`<span>${x.n}: ${cnt(x.k)}/30</span>`).join('')}</div>
+  <div class="fld" style="margin:12px 0 0"><span>Taariikhda hijriga ma khaldan tahay?</span><div class="seg" style="margin:4px 0 0">${[[-1,'1 maalin ka hor'],[0,'Sida ay tahay'],[1,'1 maalin kadib']].map(([v,l])=>`<button type="button" data-hadj="${v}" aria-pressed="${(S.hijriAdj||0)===v}">${l}</button>`).join('')}</div><p class="hint" style="margin-top:6px">Haddii Ramadaanka Burco uu bilaabmo maalin ka duwan, halkan beddel.</p></div>
+ </div></details>`}
+const ramEl=document.getElementById('ramadan');
+const ramRec=()=>{const R=ramInfo();const r=S.ramadan[R.y]=S.ramadan[R.y]||{};return r};
+ramEl.addEventListener('input',e=>{const k=e.target.dataset.rh;if(!k)return;const r=ramRec();r.hadaf=r.hadaf||{};r.hadaf[k]=e.target.value;save()});
+ramEl.addEventListener('click',e=>{const t=e.target.closest('[data-rt]');if(t){ramT=t.dataset.rt;renderRamadan();return}
+ const a=e.target.closest('[data-hadj]');if(a){S.hijriAdj=+a.dataset.hadj;save();renderRamadan();renderPrayer();return}
+ const b=e.target.closest('[data-rd]');if(!b||b.disabled)return;const r=ramRec(),arr=r[ramT]=r[ramT]||[],n=+b.dataset.rd,i=arr.indexOf(n);if(i<0)arr.push(n);else arr.splice(i,1);save(true);renderRamadan();if(arr.length===30)toast('Masha Allah! 30/30 🌙')});
+
+// ---------- charts (single series, one hue; tap a bar for its value)
+function barChart(data,sel,aria){const W=320,H=150,L=30,B=22,T=16,n=data.length,gw=(W-L)/n,bw=Math.min(26,gw*.62);const y=v=>T+(H-T-B)*(1-v/100);
+ let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+ [0,50,100].forEach(v=>{s+=`<line class="gl" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`});
+ data.forEach((d,i)=>{const cx=L+gw*i+gw/2;if(d.v!==null){const top=y(Math.max(d.v,0)),h=Math.max(0,y(0)-top);if(h>0){const r=Math.min(4,h);s+=`<path class="b${i===sel?' sel':''}" d="M${cx-bw/2},${y(0)}V${top+r}Q${cx-bw/2},${top} ${cx-bw/2+r},${top}H${cx+bw/2-r}Q${cx+bw/2},${top} ${cx+bw/2},${top+r}V${y(0)}Z"/>`}
+  if(i===sel)s+=`<text class="v" x="${cx}" y="${top-5}" text-anchor="middle">${d.v}%</text>`}
+  s+=`<text x="${cx}" y="${H-5}" text-anchor="middle"${i===sel?' style="fill:var(--ink);font-weight:700"':''}>${esc(d.l)}</text><rect class="hit" data-bi="${i}" x="${L+gw*i}" y="0" width="${gw}" height="${H}"><title>${esc(d.full||d.l)}: ${d.v===null?'—':d.v+'%'}</title></rect>`});
+ return s+'</svg>'}
+
+// ---------- weekly review
+const wkSal=s=>{const ds=weekDays(s).filter(d=>d<=today);let n=0;ds.forEach(d=>n+=(S.salaad[iso(d)]||[]).length);return {n,of:ds.length*5}};
+const rangeStats=ds=>{let t=0,p=0,sal=0;ds.forEach(d=>{const m=S.maalin[iso(d)];if(m){t+=(m.h||[]).filter(x=>x.ok).length;p+=m.p||0}sal+=(S.salaad[iso(d)]||[]).length});return {t,p,sal}};
+function renderWeekReview(){const box=document.getElementById('wreview');
+ const W8=Array.from({length:8},(_,i)=>{const s=weekStart(today);s.setDate(s.getDate()-7*(7-i));return s});
+ const sel=W8.findIndex(s=>+s===+wk);
+ const data=W8.map((s,i)=>({l:i===7?'Hadda':fmtD(s).replace(' ',''),full:'Toddobaadka '+fmtD(s),v:weekPct(s)}));
+ const st=rangeStats(weekDays(wk).filter(d=>d<=today)),ws=wkSal(wk),r=S.wdib[iso(wk)]||{};
+ box.innerHTML=`<article class="card wchart" data-wr>
+  <h3 style="margin-bottom:2px">Dib-u-eegista toddobaadka</h3>
+  <p class="hint" style="margin:0 0 8px">Hab-dhaqankaaga 8-dii toddobaad ee u dambeeyay. Riix tiir si aad u aragto.</p>
+  ${barChart(data,sel,'Hab-dhaqanka 8 toddobaad')}
+  <p class="cap" data-cap>${sel>=0?`<b>${esc(data[sel].full)}</b>: ${data[sel].v}%`:''}</p>
+  <div class="mstat" style="margin-top:10px"><span>🕌 Salaad: ${ws.n}/${ws.of}</span><span>✓ Hawlo: ${st.t}</span><span>🍅 ${st.p}</span></div>
+  <label class="fld"><span>Maxaa si fiican u dhacay toddobaadkan?</span><textarea data-w="fiican" rows="2" placeholder="Hal ama laba shay…">${esc(r.fiican||'')}</textarea></label>
+  <label class="fld" style="margin:0"><span>Maxaan toddobaadka xiga hagaajinayaa?</span><textarea data-w="hagaaji" rows="2" placeholder="Hal tallaabo oo cad…">${esc(r.hagaaji||'')}</textarea></label>
+ </article>`;
+ box._data=data;box._weeks=W8}
+const wrEl=document.getElementById('wreview');
+wrEl.addEventListener('input',e=>{const k=e.target.dataset.w;if(!k)return;const r=S.wdib[iso(wk)]=S.wdib[iso(wk)]||{};r[k]=e.target.value;if(!r.fiican&&!r.hagaaji)delete S.wdib[iso(wk)];save()});
+wrEl.addEventListener('click',e=>{const b=e.target.closest('[data-bi]');if(!b)return;wk=new Date(wrEl._weeks[+b.dataset.bi]);renderHabits()});
+
+// ---------- year chart (monthly review)
+function renderYearChart(){const y=+S.sannad;const data=MONTHS.map((m,i)=>{const v=monthHabitPct(y,i);return {l:m.slice(0,1)+(i===5||i===6?m.slice(1,3):''),full:m+' '+y,v:v===null?null:v}});
+ data.forEach((d,i)=>{d.l=['Jan','Feb','Mar','Abr','May','Jun','Luu','Ago','Seb','Okt','Nof','Dis'][i]});
+ const ds=[],last=new Date(y,selM+1,0).getDate();for(let d=1;d<=last;d++){const dt=new Date(y,selM,d);if(dt>today)break;ds.push(dt)}const st=rangeStats(ds);
+ document.getElementById('ychart').innerHTML=`<h3 style="margin-bottom:2px">Sannadka ${esc(y)} oo kooban</h3><p class="hint" style="margin:0 0 8px">Hab-dhaqankaaga bil kasta. Riix tiir si aad bishaas u furto.</p>${barChart(data,selM,'Hab-dhaqanka bil kasta '+y)}
+  <p class="cap"><b>${MONTHS[selM]}</b>: ${data[selM].v===null?'weli ma bilaabmin':data[selM].v+'% hab-dhaqan'}${ds.length?` · 🕌 ${st.sal}/${ds.length*5} salaad · ✓ ${st.t} hawlood · 🍅 ${st.p}`:''}</p>`}
+document.getElementById('ychart').addEventListener('click',e=>{const b=e.target.closest('[data-bi]');if(!b)return;selM=+b.dataset.bi;renderChips();renderReview()});
+
+// ---------- app (PWA) install + offline
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderApp()});
+window.addEventListener('appinstalled',()=>{instEv=null;toast('App-ka waa la rakibay ✓');renderApp()});
+const UIK=KEY+'-ui';const ui=(()=>{try{return JSON.parse(localStorage.getItem(UIK))||{}}catch(e){return {}}})();const uiSave=()=>{try{localStorage.setItem(UIK,JSON.stringify(ui))}catch(e){}};
+const SHAREIC='<svg class="shareic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function renderApp(){const c=document.getElementById('appCard');
+ c.innerHTML=`<h3 style="margin-bottom:4px">📲 Ka dhig app taleefankaaga</h3>`+(standalone?`<p class="ok">${CHECK.replace('<svg','<svg width="20" height="20"')} Waxaad isticmaalaysaa app-ka. Internet la\'aanna wuu shaqeynayaa.</p>`:
+ `<p class="hint" style="margin:0 0 6px">Jadwalka ku dar Home Screen-ka: wuxuu u furmayaa sida app, internet la\'aanna wuu shaqeynayaa.</p>`+(instEv?`<button class="btn gold" type="button" data-inst>Ku dar Home Screen</button>`:
+ `<ol class="steps"><li><span>Bogga ku fur <b>Safari</b> (iPhone).</span></li><li><span>Hoos ka riix badhanka <b>Share</b> ${SHAREIC}</span></li><li><span>Dooro <b>Add to Home Screen</b> (Ku dar shaashadda hore).</span></li><li><span>Riix <b>Add</b>. Astaanta <b>Jadwalkayga</b> ayaa soo baxaysa.</span></li></ol>`));
+ renderBar()}
+document.getElementById('appCard').addEventListener('click',async e=>{if(!e.target.closest('[data-inst]')||!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(_){}instEv=null;renderApp()});
+function renderBar(){const bar=document.getElementById('appbar');let h='';
+ if(!standalone&&!ui.noApp)h+=`<div class="ban"><span class="em">📲</span><p>Ka dhig app<small>Ku dar Home Screen, offline-na wuu shaqeeyaa</small></p><button class="btn navy" type="button" data-goapp>Sidee?</button><button class="x" type="button" data-noapp aria-label="Xir">×</button></div>`;
+ h+=nudgeHtml();bar.innerHTML=h}
+document.getElementById('appbar').addEventListener('click',e=>{if(e.target.closest('[data-noapp]')){ui.noApp=1;uiSave();renderBar();return}
+ if(e.target.closest('[data-goapp]')){show('xog');document.getElementById('appCard').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(e.target.closest('[data-gohab]')){show('caado');document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})}});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw-jadwal.js',{scope:'./jadwal'}).catch(()=>{});
+
+// ---------- daily reminder (calendar) + in-app nudge
+const SITE='https://xamsexareed808-alt.github.io/hadaf-iyo-himilo/jadwal.html';
+function icsText(saac){const [H,M]=saac.split(':');const st=new Date(today);if(new Date().getHours()*60+new Date().getMinutes()>=(+H)*60+(+M))st.setDate(st.getDate()+1);
+ const ds=st.getFullYear()+pad(st.getMonth()+1)+pad(st.getDate());const n=new Date();const stamp=n.getUTCFullYear()+pad(n.getUTCMonth()+1)+pad(n.getUTCDate())+'T'+pad(n.getUTCHours())+pad(n.getUTCMinutes())+'00Z';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hadaf iyo Himilo//Jadwalkayga//SO','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:hh-jadwal-xasuusin-'+H+M+'@hadaf-iyo-himilo','DTSTAMP:'+stamp,'DTSTART:'+ds+'T'+H+M+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:📒 Jadwalkayga: calaamadee maanta','DESCRIPTION:Fur Jadwalkayga oo calaamadee hab-dhaqankaaga iyo salaadaha maanta. Tallaabo yar ayaa bilow ah.','URL:'+SITE,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Jadwalkayga: calaamadee maanta','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+function renderRem(){const c=document.getElementById('remCard');const sa=S.xasuus.saac;
+ c.innerHTML=`<h3 style="margin-bottom:4px">⏰ Xasuusin maalin kasta</h3>
+  <p class="hint" style="margin:0 0 12px">Calendar-ka taleefankaaga ayaa ku xasuusinaya maalin kasta, xitaa haddii app-ku xiran yahay.</p>
+  <label class="timefld">Saacadda: <input type="time" id="remT" value="${sa}"></label>
+  <a class="btn gold" id="remGo" href="${sa==='20:00'?'jadwal-xasuusin-8pm.ics':'#'}">📅 Ku dar Calendar-ka</a>
+  <ol class="steps"><li><span>Riix <b>Ku dar Calendar-ka</b>.</span></li><li><span>iPhone-ku wuxuu furayaa Calendar. Riix <b>Add All</b> (ama <b>Add to Calendar</b>).</span></li><li><span>Maalin kasta ${hm(+sa.slice(0,2)*60+ +sa.slice(3)).replace('GD','habeennimo').replace('GH','subaxnimo')} ayaa ogeysiis kuu imanaya.</span></li></ol>
+  <details class="tip" style="margin:12px 0 0"><summary>Maxaa ogeysiis toos ah u jirin?</summary><div>iPhone-ku wuxuu oggol yahay ogeysiis (push) keliya haddii server uu soo diro. Jadwalkani server ma laha si xogtaadu u ahaato sir, sidaas darteed Calendar-ka ayaa ah habka ugu kalsoonida badan. Si aad u joojiso: Calendar → riix dhacdada → <b>Delete Event</b> → <b>Delete All Future Events</b>.</div></details>`}
+const remEl=document.getElementById('remCard');
+remEl.addEventListener('change',e=>{if(e.target.id!=='remT')return;const v=e.target.value;if(/^\d\d:\d\d$/.test(v)){S.xasuus.saac=v;save();renderRem();renderNudge()}});
+remEl.addEventListener('click',e=>{const a=e.target.closest('#remGo');if(!a||S.xasuus.saac==='20:00')return;e.preventDefault();
+ const blob=new Blob([icsText(S.xasuus.saac)],{type:'text/calendar'});const u=URL.createObjectURL(blob);const x=document.createElement('a');x.href=u;x.download='jadwal-xasuusin.ics';document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(u);x.remove()},1500)});
+function nudgeHtml(){const [H,M]=S.xasuus.saac.split(':').map(Number);const n=new Date();if(n.getHours()*60+n.getMinutes()<H*60+M)return '';if(!S.caado.length||hasDay(iso(today)))return '';
+ return `<div class="ban nudge"><span class="em">🌙</span><p>Weli maanta waxba ma calaamadin<small>Hal daqiiqo: calaamadee waxa aad maanta samaysay</small></p><button class="btn gold" type="button" data-gohab>Calaamadee</button></div>`}
+function renderNudge(){renderBar()}
+
+function renderAll(){checkBadges(true);renderStreak();renderRamadan();renderGoals();renderDay();renderHabits();renderChips();renderReview();renderSum();renderApp();renderRem();renderNudge();lastSave()}
 renderAll();
 }
 </script>

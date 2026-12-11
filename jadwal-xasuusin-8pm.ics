@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hadaf iyo Himilo//Jadwalkayga//SO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Jadwalkayga
+BEGIN:VEVENT
+UID:hh-jadwal-xasuusin-2000@hadaf-iyo-himilo
+DTSTAMP:20261211T000000Z
+DTSTART:20270101T200000
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:📒 Jadwalkayga: calaamadee maanta
+DESCRIPTION:Fur Jadwalkayga oo calaamadee hab-dhaqankaaga iyo salaadaha maanta. Tallaabo yar ayaa bilow ah.
+URL:https://xamsexareed808-alt.github.io/hadaf-iyo-himilo/jadwal.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jadwalkayga: calaamadee maanta
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

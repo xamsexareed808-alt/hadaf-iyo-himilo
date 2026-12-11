@@ -1,0 +1,16 @@
+{
+ "name": "Jadwalkayga · Hadaf iyo Himilo",
+ "short_name": "Jadwalkayga",
+ "description": "Jadwalkaaga sannadka: hadafyada, maanta, salaadaha, hab-dhaqanka iyo dib-u-eegista. Xogtu waxay ku jirtaa taleefankaaga oo keliya.",
+ "lang": "so",
+ "id": "./jadwal.html",
+ "start_url": "./jadwal.html?app=1",
+ "scope": "./jadwal",
+ "display": "standalone",
+ "background_color": "#fbf7ee",
+ "theme_color": "#13315c",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+ ]
+}
