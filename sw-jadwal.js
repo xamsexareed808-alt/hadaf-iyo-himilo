@@ -1,7 +1,7 @@
 // Service worker for Jadwalkayga (planner) only: offline + app-like start.
 // Scope is ./jadwal so it never touches the rest of the site.
-const C='hh-jadwal-v1';
-const CORE=['jadwal.html','jadwal.webmanifest','logo-sm.png','logo.png','apple-touch-icon.png','icon-192.png','icon-512.png'];
+const C='hh-jadwal-v2';
+const CORE=['jadwal.html','firebase-jadwal.js','jadwal.webmanifest','logo-sm.png','logo.png','apple-touch-icon.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('hh-jadwal-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
