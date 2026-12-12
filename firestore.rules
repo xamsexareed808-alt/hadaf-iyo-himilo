@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isTeacher() {
+      return signedIn() && request.auth.token.email_verified == true &&
+        exists(/databases/$(database)/documents/macallimiin/$(request.auth.token.email));
+    }
+    match /ardayda/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isTeacher());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['magac','fasal','email','xog','kooban','updated'])
+        && request.resource.data.fasal in ['rabic','thalith-a','thalith-b']
+        && request.resource.data.xog is string
+        && request.resource.data.xog.size() < 400000;
+      allow delete: if signedIn() && request.auth.uid == uid;
+      match /faallo/{fid} {
+        allow read: if signedIn() && (request.auth.uid == uid || isTeacher());
+        allow create, delete: if isTeacher();
+      }
+    }
+    match /macallimiin/{email} {
+      allow read: if signedIn() && request.auth.token.email == email;
+      allow write: if false;
+    }
+  }
+}

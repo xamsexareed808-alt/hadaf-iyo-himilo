@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bogga macallinka · Hadaf iyo Himilo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#13315c">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="logo-sm.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0d1f3a);--card:light-dark(#fff,#13294a);--ink:light-dark(#13315c,#eef2f8);--soft:light-dark(#4b5b72,#b3c0d3);--navy:#13315c;--gold:#d9a62e;--green:#1e7a46;--red:light-dark(#b3362a,#f2a197);--line:light-dark(#e6dcc5,#27416a);--tint:light-dark(#f2ead6,#162d50);--goldtx:light-dark(#a77810,#f3c64d)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;margin:0;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.15;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+nav{position:sticky;top:0;z-index:20;background:#0f284c;color:#fff;padding:10px max(4vw,14px);padding-top:max(10px,env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px}
+nav a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 17px Lora,serif}
+nav img{border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+nav .who{margin-left:auto;font-size:13px;color:#c7d3e6;text-align:right;line-height:1.25}
+nav .who button{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 10px;font-size:12.5px;margin-top:3px;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.lead{color:var(--soft);margin:4px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.kpi b{display:block;font:700 26px Lora,serif}
+.kpi span{font-size:12.5px;color:var(--soft);font-weight:600}
+.kpi.warn b{color:var(--red)}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tools{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.tools input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;border:2px solid transparent;cursor:pointer;font:700 14.5px Inter,sans-serif;white-space:nowrap;text-decoration:none}
+.btn.gold{background:var(--gold);color:#13315c}.btn.navy{background:var(--navy);color:#fff}.btn.line{border-color:var(--line);background:var(--card);color:var(--ink)}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;cursor:pointer;width:100%;text-align:left;border:1px solid var(--line);border-left:6px solid var(--c,var(--green));background:var(--card);border-radius:14px;padding:11px 14px;margin:0 0 8px}
+.st b{font-size:16px;overflow-wrap:anywhere}
+.st .ago{font-size:12.5px;font-weight:700;color:var(--c);text-align:right;white-space:nowrap}
+.st .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);font-weight:600}
+.st small{color:var(--soft);font-weight:600}
+.empty{color:var(--soft);text-align:center;padding:24px 0}
+.back{background:none;border:0;color:var(--goldtx);font-weight:700;padding:6px 0;cursor:pointer;margin:0 0 6px}
+.dh{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.dh h2{font-size:26px}
+.dh span{color:var(--soft);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{background:var(--tint);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.goal{border-top:5px solid var(--c)}
+.goal h3{font:700 16px Inter,sans-serif;display:flex;justify-content:space-between;gap:8px}
+.goal p{margin:6px 0}
+.goal .q{color:var(--soft);font-size:14px}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;margin-top:6px;font-size:13.5px}
+.ms span.ok{color:var(--green);font-weight:700}
+.rv{border-left:4px solid var(--line);padding:2px 0 2px 10px;margin:8px 0}
+.rv b{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.03em;display:block}
+.rv p{margin:2px 0 0;white-space:pre-wrap}
+.hab{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,22px);gap:4px;align-items:center;font-size:13.5px;margin:4px 0}
+.hab i{width:22px;height:22px;border-radius:6px;background:var(--tint);display:block}
+.hab i.on{background:var(--green)}
+.fa{background:var(--tint);border-radius:12px;padding:9px 12px;margin:0 0 8px;font-size:14.5px;display:flex;gap:8px}
+.fa p{margin:0;flex:1;white-space:pre-wrap}
+.fa small{display:block;color:var(--soft);font-weight:600;font-size:12px}
+.fa button{border:0;background:none;color:var(--soft);cursor:pointer;font-size:16px}
+textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:80px;resize:vertical}
+#gate{min-height:70vh;display:grid;place-items:center;text-align:center}
+#gate img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 4px var(--gold);background:#fff}
+#gate h1{margin:16px 0 8px;font-size:28px}
+#gate p{color:var(--soft);max-width:36ch;margin:0 auto 16px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f2937;border:1px solid #d6d9df;border-radius:14px;padding:13px 20px;font:700 16px Inter,sans-serif;cursor:pointer}
+.gbtn svg{width:22px;height:22px}
+.err{color:var(--red);min-height:1.3em}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;transition:.25s;pointer-events:none;z-index:30}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<nav><a href="jadwal.html"><img src="logo-sm.png" alt="" width="32" height="32">Bogga macallinka</a><div class="who" id="who"></div></nav>
+<main id="main"><div id="gate"><div><img src="logo-sm.png" alt=""><p style="margin-top:16px">Waa la furayaa…</p></div></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="firebase-jadwal.js" defer></script>
+<script>
+{
+const FASAL={"rabic":"الرابع","thalith-a":"الثالث أ","thalith-b":"الثالث ب"};
+const GOALS=[{k:"diin",t:"Diinta",c:"#1e7a46"},{k:"waxbarasho",t:"Waxbarashada",c:"#2a5d96"},{k:"shakhsi",t:"Shakhsi",c:"#d9a62e"}];
+const MONTHS=["Janaayo","Febraayo","Maarso","Abriil","May","Juun","Luulyo","Agoosto","Sebtembar","Oktoobar","Nofembar","Disembar"];
+const DSH=["Axd","Isn","Sal","Arb","Kha","Jim","Sab"];
+const QS=[["qorshe","Qorshee"],["guul","Samee"],["adag","Hubi"],["hagaaji","Hagaaji"],["mahad","Shukri"]];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,'0');const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const weekStart=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+1)%7));return x};
+const main=document.getElementById('main');
+let tT;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),1600)};
+const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+let U=null,ALL=[],cls='all',onlyLate=false,q='',myName='';
+const daysAgo=t=>t?Math.floor((today-new Date(new Date(t).getFullYear(),new Date(t).getMonth(),new Date(t).getDate()))/864e5):999;
+const agoTxt=n=>n>=999?'Weli ma furin':n===0?'Maanta':n===1?'Shalay':n+' maalmood kahor';
+const agoCol=n=>n<=2?'var(--green)':n<=6?'var(--goldtx)':'var(--red)';
+function gate(msg,btn){main.innerHTML=`<div id="gate"><div><img src="logo-sm.png" alt=""><h1>Bogga macallinka</h1><p>${msg}</p>${btn?`<button class="gbtn" id="gIn" type="button">${GICON}Ku gal Google</button>`:''}<p class="err" id="gErr"></p></div></div>`;
+ const b=document.getElementById('gIn');if(b)b.onclick=async()=>{b.disabled=true;try{await HHFB.signIn()}catch(e){b.disabled=false;document.getElementById('gErr').textContent='Lama gelin karo ('+(e.code||'khalad')+').'}}}
+function who(){document.getElementById('who').innerHTML=U?`${esc(U.email)}<br><button type="button" id="out">Ka bax</button>`:'';const o=document.getElementById('out');if(o)o.onclick=()=>HHFB.signOut()}
+async function onUser(u){U=u;who();if(!u){gate('Ku gal akoonka Google-ka ee laguu diiwaangeliyay macallin ahaan.',true);return}
+ gate('Waa la hubinayaa…');const ok=await HHFB.isTeacher(u.email);
+ if(ok!==true){gate(`Akoonka <b>${esc(u.email)}</b> kuma jiro liiska macallimiinta. Maamulaha barnaamijka la xiriir, ama akoon kale ku gal.<br><small style="opacity:.7">Sabab: ${typeof ok==='string'?esc(ok):'document-ka macallimiin/'+esc(String(u.email).toLowerCase())+' lama helin'}</small>`,true);return}
+ myName=u.displayName||u.email;await load()}
+async function load(){gate('Xogta ardayda ayaa la soo dejinayaa…');try{ALL=(await HHFB.listStudents()).map(parse)}catch(e){gate('Xogta lama soo dejin karo ('+esc(e.code||e.message)+'). Bogga dib u fur.');return}
+ const h=location.hash.slice(1);if(h&&ALL.find(s=>s.uid===h))detail(h);else list()}
+function parse(r){let x={};try{x=JSON.parse(r.xog||'{}')}catch(e){}const k=r.kooban||{};return {uid:r.uid,magac:r.magac||'(magac la\'aan)',fasal:r.fasal,email:r.email,updated:r.updated,k,x,ago:daysAgo(r.updated)}}
+function list(){location.hash='';const L=ALL.filter(s=>(cls==='all'||s.fasal===cls)&&(!onlyLate||s.ago>=7)&&(!q||(s.magac+' '+s.email).toLowerCase().includes(q)));
+ L.sort((a,b)=>b.ago-a.ago||a.magac.localeCompare(b.magac));
+ const base=ALL.filter(s=>cls==='all'||s.fasal===cls);const act=base.filter(s=>s.ago<7).length;const avg=base.length?Math.round(base.reduce((a,s)=>a+(s.k.toddobaad||0),0)/base.length):0;
+ main.innerHTML=`<h2 style="font-size:28px">Ardayda</h2><p class="lead">Jadwalka ardayda iyo horumarkooda. Kuwa aan furin 7 maalmood ama ka badan ayaa kor ku jira.</p>
+ <div class="seg" id="cls">${[['all','Dhammaan'],...Object.entries(FASAL)].map(([k,t])=>`<button type="button" data-c="${k}" aria-pressed="${k===cls}">${t} <small>(${k==='all'?ALL.length:ALL.filter(s=>s.fasal===k).length})</small></button>`).join('')}</div>
+ <div class="kpis"><div class="kpi"><b>${base.length}</b><span>arday</span></div><div class="kpi"><b>${act}</b><span>firfircoon (7 maalmood)</span></div><div class="kpi ${base.length-act?'warn':''}"><b>${base.length-act}</b><span>aan furin 7+ maalmood</span></div></div>
+ <div class="tools"><input id="q" type="search" placeholder="Raadi magac…" value="${esc(q)}" aria-label="Raadi"><button class="btn ${onlyLate?'navy':'line'}" id="late" type="button">⚠ 7+</button><button class="btn line" id="csv" type="button">CSV</button><button class="btn line" id="rf" type="button" aria-label="Cusbooneysii">↻</button></div>
+ <p class="lead" style="margin:-4px 0 10px;font-size:13.5px">Celceliska hab-dhaqanka toddobaadka: <b>${avg}%</b></p>
+ <div id="lst">${L.length?L.map(s=>`<button class="st" type="button" data-u="${esc(s.uid)}" style="--c:${agoCol(s.ago)}"><b>${esc(s.magac)} <small>· ${FASAL[s.fasal]||''}</small></b><span class="ago">${agoTxt(s.ago)}</span>
+  <span class="meta"><span>🔥 ${s.k.streak||0}</span><span>📅 ${s.k.toddobaad||0}%</span><span>🎯 ${s.k.hadaf||0}%</span><span>🕌 ${s.k.salaad||0}/${s.k.salaadOf||0}</span><span>📖 ${s.k.dib||0} dib-u-eegis</span></span></button>`).join(''):'<p class="empty">Arday weli ma jiro.</p>'}</div>`;
+ main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;list()});
+ document.getElementById('late').onclick=()=>{onlyLate=!onlyLate;list()};
+ document.getElementById('rf').onclick=load;
+ const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;list();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
+ document.getElementById('csv').onclick=csv;
+ document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-u]');if(b)detail(b.dataset.u)}}
+function csv(){const rows=[['Magac','Fasal','Email','Markii ugu dambeysay','Streak','Toddobaad %','Hadaf %','Salaad','Dib-u-eegis','Hadafka diinta','Hadafka waxbarashada','Hadafka shakhsi']];
+ ALL.forEach(s=>rows.push([s.magac,FASAL[s.fasal]||'',s.email,s.updated?iso(new Date(s.updated)):'',s.k.streak||0,s.k.toddobaad||0,s.k.hadaf||0,(s.k.salaad||0)+'/'+(s.k.salaadOf||0),s.k.dib||0,...(s.k.hadafyo||['','',''])]));
+ const t='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='ardayda-jadwalka-'+iso(today)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+async function detail(uid){const s=ALL.find(x=>x.uid===uid);if(!s)return list();location.hash=uid;const x=s.x||{};window.scrollTo(0,0);
+ const ws=weekStart(today),days=Array.from({length:7},(_,i)=>{const d=new Date(ws);d.setDate(d.getDate()+i);return d});
+ const hab=(x.caado||[]).map(h=>`<div class="hab"><span>${esc(h.n)}</span>${days.map(d=>`<i class="${((x.calaamad||{})[iso(d)]||[]).includes(h.id)?'on':''}" title="${DSH[d.getDay()]} ${d.getDate()}"></i>`).join('')}</div>`).join('');
+ const goals=GOALS.map(g=>{const h=(x.hadaf||{})[g.k]||{};const b=(h.bilo||[]).map((m,i)=>m&&m.t&&m.t.trim()?`<span class="${m.ok?'ok':''}">${m.ok?'✓':'○'} ${MONTHS[i].slice(0,3)}: ${esc(m.t)}</span>`:'').join('');const sm=Object.values(h.smart||{}).filter(Boolean).length;
+  return `<article class="card goal" style="--c:${g.c}"><h3>${g.t}<small style="color:var(--soft)">SMART ${sm}/5</small></h3><p>${h.hadaf?esc(h.hadaf):'<span class="q">Weli lama qorin</span>'}</p>${h.sabab?`<p class="q">Sababta: ${esc(h.sabab)}</p>`:''}${b?`<div class="ms">${b}</div>`:''}</article>`}).join('');
+ const wk=Object.entries(x.wdib||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4).map(([k,r])=>`<div class="rv"><b>Toddobaadka ${esc(k)}</b>${r.fiican?`<p>✓ ${esc(r.fiican)}</p>`:''}${r.hagaaji?`<p>→ ${esc(r.hagaaji)}</p>`:''}</div>`).join('');
+ const mo=Object.entries(x.dib||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,3).map(([k,r])=>{const [y,m]=k.split('-');return `<div class="rv"><b>${MONTHS[+m-1]} ${y}${r.qiimeyn?' · '+'★'.repeat(r.qiimeyn):''}</b>${QS.map(([qk,ql])=>r[qk]?`<p><i>${ql}:</i> ${esc(r[qk])}</p>`:'').join('')}</div>`}).join('');
+ main.innerHTML=`<button class="back" type="button" id="bk">← Ardayda</button>
+ <div class="dh"><div><h2>${esc(s.magac)}</h2><span>${FASAL[s.fasal]||''} · ${esc(s.email)}</span></div></div>
+ <div class="chips"><span style="color:${agoCol(s.ago)}">⏱ ${agoTxt(s.ago)}</span><span>🔥 ${s.k.streak||0} (ugu dheer ${s.k.best||0})</span><span>📅 ${s.k.toddobaad||0}% toddobaad</span><span>🎯 ${s.k.hadaf||0}% hadaf</span><span>🕌 ${s.k.salaad||0}/${s.k.salaadOf||0}</span><span>🏅 ${s.k.abaal||0}/8</span></div>
+ <section class="card"><h3 style="margin-bottom:8px">💬 Faallo u dir ardayga</h3><div id="fl"><p class="q" style="color:var(--soft)">…</p></div><textarea id="ft" maxlength="600" placeholder="Tusaale: Masha Allah, toddobaadkan waad dadaashay! Hadafka waxbarashada tallaabo bileed u qor."></textarea><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn gold" id="fs" type="button">Dir</button></div><p class="q" style="color:var(--soft);font-size:13px;margin:6px 0 0">Ardaygu wuxuu arkayaa marka uu jadwalka furo.</p></section>
+ <h3 style="margin:16px 0 8px">Hadafyada</h3>${goals}
+ <section class="card"><h3 style="margin-bottom:6px">Hab-dhaqanka toddobaadkan</h3>${hab||'<p class="q" style="color:var(--soft)">Ma jiro</p>'}<div class="hab" style="color:var(--soft);font-size:11px"><span></span>${days.map(d=>`<span style="text-align:center">${DSH[d.getDay()].slice(0,2)}</span>`).join('')}</div></section>
+ <section class="card"><h3>Dib-u-eegista toddobaadka</h3>${wk||'<p class="q" style="color:var(--soft)">Weli ma jirto</p>'}</section>
+ <section class="card"><h3>Dib-u-eegista bisha</h3>${mo||'<p class="q" style="color:var(--soft)">Weli ma jirto</p>'}</section>`;
+ document.getElementById('bk').onclick=()=>list();
+ const fl=document.getElementById('fl');
+ const showF=async()=>{let F=[];try{F=await HHFB.getFaallo(uid)}catch(e){}fl.innerHTML=F.length?F.map(f=>`<div class="fa"><p><small>${esc(f.by||'')} · ${new Date(f.t).toLocaleDateString('so',{day:'numeric',month:'short',year:'numeric'})}</small>${esc(f.text)}</p><button type="button" data-del="${esc(f.id)}" aria-label="Tirtir">🗑</button></div>`).join(''):'<p style="color:var(--soft);font-size:14px;margin:0 0 8px">Weli faallo lama dirin.</p>'};
+ showF();
+ fl.onclick=async e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('Ma tirtiraysaa faalladan?'))return;await HHFB.delFaallo(uid,b.dataset.del);showF()};
+ document.getElementById('fs').onclick=async()=>{const t=document.getElementById('ft');const v=t.value.trim();if(!v)return;try{await HHFB.addFaallo(uid,v,myName);t.value='';toast('Faallada waa la diray ✓');showF()}catch(e){toast('Lama dirin: '+(e.code||''))}}}
+window.addEventListener('hashchange',()=>{if(!location.hash&&ALL.length&&document.getElementById('bk'))list()});
+let st=false;const start=()=>{if(st||!window.HHFB)return;st=true;HHFB.onUser(onUser)};
+window.addEventListener('hhfb-ready',start);start();
+}
+</script>
+</body>
+</html>
