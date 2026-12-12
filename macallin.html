@@ -107,7 +107,7 @@ function gate(msg,btn){main.innerHTML=`<div id="gate"><div><img src="logo-sm.png
 function who(){document.getElementById('who').innerHTML=U?`${esc(U.email)}<br><button type="button" id="out">Ka bax</button>`:'';const o=document.getElementById('out');if(o)o.onclick=()=>HHFB.signOut()}
 async function onUser(u){U=u;who();if(!u){gate('Ku gal akoonka Google-ka ee laguu diiwaangeliyay macallin ahaan.',true);return}
  gate('Waa la hubinayaa…');const ok=await HHFB.isTeacher(u.email);
- if(!ok){gate(`Akoonka <b>${esc(u.email)}</b> kuma jiro liiska macallimiinta. Maamulaha barnaamijka la xiriir, ama akoon kale ku gal.`,true);return}
+ if(ok!==true){gate(`Akoonka <b>${esc(u.email)}</b> kuma jiro liiska macallimiinta. Maamulaha barnaamijka la xiriir, ama akoon kale ku gal.<br><small style="opacity:.7">Sabab: ${typeof ok==='string'?esc(ok):'document-ka macallimiin/'+esc(String(u.email).toLowerCase())+' lama helin'}</small>`,true);return}
  myName=u.displayName||u.email;await load()}
 async function load(){gate('Xogta ardayda ayaa la soo dejinayaa…');try{ALL=(await HHFB.listStudents()).map(parse)}catch(e){gate('Xogta lama soo dejin karo ('+esc(e.code||e.message)+'). Bogga dib u fur.');return}
  const h=location.hash.slice(1);if(h&&ALL.find(s=>s.uid===h))detail(h);else list()}

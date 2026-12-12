@@ -37,7 +37,7 @@ window.HHFB = {
   saveStudent(uid, d) { return setDoc(doc(db, 'ardayda', uid), { ...d, updated: Date.now() }); },
   deleteStudent(uid) { return deleteDoc(doc(db, 'ardayda', uid)); },
   async listStudents() { const q = await getDocs(collection(db, 'ardayda')); return q.docs.map(d => ({ uid: d.id, ...d.data(), updated: ts(d.data().updated) })); },
-  async isTeacher(email) { try { return (await getDoc(doc(db, 'macallimiin', String(email).toLowerCase()))).exists(); } catch (e) { return false; } },
+  async isTeacher(email) { try { return (await getDoc(doc(db, 'macallimiin', String(email).toLowerCase()))).exists(); } catch (e) { return 'err:' + (e && (e.code || e.message) || '?'); } },
   async getFaallo(uid) { const q = await getDocs(query(collection(db, 'ardayda', uid, 'faallo'), orderBy('t', 'desc'), limit(20))); return q.docs.map(d => ({ id: d.id, ...d.data() })); },
   addFaallo(uid, text, by) { return addDoc(collection(db, 'ardayda', uid, 'faallo'), { text: String(text).slice(0, 600), by: String(by || '').slice(0, 80), t: Date.now() }); },
   delFaallo(uid, id) { return deleteDoc(doc(db, 'ardayda', uid, 'faallo', id)); }
