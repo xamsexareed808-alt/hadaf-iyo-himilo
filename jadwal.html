@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,600&family=Inter:wght@400;600;700&family=Amiri&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0d1f3a);--card:light-dark(#ffffff,#13294a);--ink:light-dark(#13315c,#eef2f8);--soft:light-dark(#4b5b72,#b3c0d3);--navy:#13315c;--gold:#d9a62e;--green:#1e7a46;--blue:#2a5d96;--line:light-dark(#e6dcc5,#27416a);--tint:light-dark(#f2ead6,#162d50);--goldtx:light-dark(#a77810,#f3c64d)}
 *{box-sizing:border-box;min-width:0}
@@ -149,6 +149,8 @@ details.months[open] summary::after{content:"－"}
 .wis small{display:block;font-size:12px;font-weight:700;color:var(--goldtx);text-transform:uppercase;letter-spacing:.05em}
 .wis p{margin:4px 0 2px;font:600 17px/1.4 Lora,Georgia,serif}
 .wis cite{font-style:normal;font-size:13px;color:var(--soft)}
+.wis .ar{margin:6px 0 4px;font:400 22px/1.9 Amiri,'Traditional Arabic',serif;text-align:right;color:var(--ink,inherit)}
+.wis .ar.qr{font-family:'Amiri Quran',Amiri,'Traditional Arabic',serif;font-size:23px;line-height:2.1}
 .streak{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .streak .fire{font-size:34px;line-height:1}
 .streak b{font:700 21px Lora,serif;display:block}
@@ -465,21 +467,21 @@ const QS=[
 const SMART=[{k:"s",l:"S",t:"Cayiman",q:"Si cad ma u sheegtay waxa aad rabto?"},{k:"m",l:"M",t:"La cabbiri karo",q:"Tiro ma ku jirtaa (juz, bog, %)?"},{k:"a",l:"A",t:"La gaari karo",q:"Awooddaada iyo waqtigaaga ma ku jiraa?"},{k:"r",l:"R",t:"Muhiim",q:"Ma ku xiran yahay himiladaada?"},{k:"t",l:"T",t:"Waqti leh",q:"Ma leeyahay taariikh dhammaad?"}];
 const CUES=["Kadib salaadda Subax","Kadib salaadda Duhur","Kadib salaadda Casar","Kadib salaadda Maqrib","Kadib salaadda Cishe","Kadib quraacda","Kadib dugsiga","Ka hor hurdada"];
 const WIS=[
- {t:"Hubaal, dhibta waxaa la socota fudayd.",c:"Qur'aan · Suuradda Ash-Sharx 94:6"},
- {t:"Alle ma beddelo xaalka qoom ilaa ay iyagu beddelaan waxa naftooda ku jira.",c:"Qur'aan · Suuradda Ar-Racd 13:11"},
- {t:"Rabbiyow, cilmi ii kordhi.",c:"Qur'aan · Suuradda Daahaa 20:114"},
- {t:"Alle naf kuma waajibiyo wax aan awooddeeda ahayn.",c:"Qur'aan · Suuradda Al-Baqara 2:286"},
- {t:"Insaanku ma helo wax aan ahayn waxa uu ku dadaalay.",c:"Qur'aan · Suuradda An-Najm 53:39"},
- {t:"Markaad go'aansato, Alle isku hallee.",c:"Qur'aan · Suuradda Aal Cimraan 3:159"},
- {t:"Ma sinnaan kuwa wax yaqaan iyo kuwa aan wax aqoon?",c:"Qur'aan · Suuradda Az-Zumar 39:9"},
- {t:"Waqtiga ayaa lagu dhaartay: insaanku khasaare ayuu ku jiraa, marka laga reebo kuwa rumeeyay, camal wanaagsan falay, xaqa iyo samirka isu dardaarmay.",c:"Qur'aan · Suuradda Al-Casr 103:1-3"},
- {t:"Camalka Alle ugu jecel yahay waa kan la joogteeyo, xitaa haddii uu yar yahay.",c:"Xadiis · Al-Bukhaari 6464, Muslim 783"},
- {t:"Camalladu waxay ku xiran yihiin niyadda.",c:"Xadiis · Al-Bukhaari 1, Muslim 1907"},
- {t:"Qofkii mara waddo uu cilmi ku raadinayo, Alle wuxuu u fududeeyaa waddo jannada loo maro.",c:"Xadiis · Muslim 2699"},
- {t:"Mu'minka xoogga leh ayaa ka khayr badan kan daciifka ah. Ku dadaal waxa ku anfacaya, Alle kaalmo weydiiso, hana tabardarroon.",c:"Xadiis · Muslim 2664"},
- {t:"Laba nicmo ayaa dad badan ku khasaaraan: caafimaadka iyo waqtiga firaaqada.",c:"Xadiis · Al-Bukhaari 6412"},
- {t:"Kan idiinku khayr badan waa kan Qur'aanka barta oo bara.",c:"Xadiis · Al-Bukhaari 5027"},
- {t:"Qofka maalinta Qiyaamaha cagihiisu ma dhaqaaqaan ilaa laga weydiiyo cimrigiisa meel uu ku dhammeeyay iyo cilmigiisa waxa uu ku falay.",c:"Xadiis · At-Tirmidi 2417"}
+ {a:"إِنَّ مَعَ ٱلۡعُسۡرِ یُسۡرࣰا",q:1,t:"Hubaal, dhibta waxaa la socota fudayd.",c:"Qur'aan · Suuradda Ash-Sharx 94:6"},
+ {a:"إِنَّ ٱللَّهَ لَا یُغَیِّرُ مَا بِقَوۡمٍ حَتَّىٰ یُغَیِّرُوا۟ مَا بِأَنفُسِهِمۡۗ",q:1,t:"Alle ma beddelo xaalka qoom ilaa ay iyagu beddelaan waxa naftooda ku jira.",c:"Qur'aan · Suuradda Ar-Racd 13:11"},
+ {a:"وَقُل رَّبِّ زِدۡنِی عِلۡمࣰا",q:1,t:"Rabbiyow, cilmi ii kordhi.",c:"Qur'aan · Suuradda Daahaa 20:114"},
+ {a:"لَا یُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ",q:1,t:"Alle naf kuma waajibiyo wax aan awooddeeda ahayn.",c:"Qur'aan · Suuradda Al-Baqara 2:286"},
+ {a:"وَأَن لَّیۡسَ لِلۡإِنسَـٰنِ إِلَّا مَا سَعَىٰ",q:1,t:"Insaanku ma helo wax aan ahayn waxa uu ku dadaalay.",c:"Qur'aan · Suuradda An-Najm 53:39"},
+ {a:"فَإِذَا عَزَمۡتَ فَتَوَكَّلۡ عَلَى ٱللَّهِۚ",q:1,t:"Markaad go'aansato, Alle isku hallee.",c:"Qur'aan · Suuradda Aal Cimraan 3:159"},
+ {a:"قُلۡ هَلۡ یَسۡتَوِی ٱلَّذِینَ یَعۡلَمُونَ وَٱلَّذِینَ لَا یَعۡلَمُونَۗ",q:1,t:"Ma sinnaan kuwa wax yaqaan iyo kuwa aan wax aqoon?",c:"Qur'aan · Suuradda Az-Zumar 39:9"},
+ {a:"وَٱلۡعَصۡرِ ۝١ إِنَّ ٱلۡإِنسَـٰنَ لَفِی خُسۡرٍ ۝٢ إِلَّا ٱلَّذِینَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوۡا۟ بِٱلۡحَقِّ وَتَوَاصَوۡا۟ بِٱلصَّبۡرِ ۝٣",q:1,t:"Waqtiga ayaa lagu dhaartay: insaanku khasaare ayuu ku jiraa, marka laga reebo kuwa rumeeyay, camal wanaagsan falay, xaqa iyo samirka isu dardaarmay.",c:"Qur'aan · Suuradda Al-Casr 103:1-3"},
+ {a:"أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ",q:0,t:"Camalka Alle ugu jecel yahay waa kan la joogteeyo, xitaa haddii uu yar yahay.",c:"Xadiis · Al-Bukhaari 6464, Muslim 783"},
+ {a:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",q:0,t:"Camalladu waxay ku xiran yihiin niyadda.",c:"Xadiis · Al-Bukhaari 1, Muslim 1907"},
+ {a:"وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",q:0,t:"Qofkii mara waddo uu cilmi ku raadinayo, Alle wuxuu u fududeeyaa waddo jannada loo maro.",c:"Xadiis · Muslim 2699"},
+ {a:"الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ وَفِي كُلٍّ خَيْرٌ احْرِصْ عَلَى مَا يَنْفَعُكَ وَاسْتَعِنْ بِاللَّهِ وَلاَ تَعْجِزْ",q:0,t:"Mu'minka xoogga leh ayaa ka khayr badan kan daciifka ah. Ku dadaal waxa ku anfacaya, Alle kaalmo weydiiso, hana tabardarroon.",c:"Xadiis · Muslim 2664"},
+ {a:"نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ، الصِّحَّةُ وَالْفَرَاغُ",q:0,t:"Laba nicmo ayaa dad badan ku khasaaraan: caafimaadka iyo waqtiga firaaqada.",c:"Xadiis · Al-Bukhaari 6412"},
+ {a:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",q:0,t:"Kan idiinku khayr badan waa kan Qur'aanka barta oo bara.",c:"Xadiis · Al-Bukhaari 5027"},
+ {a:"لاَ تَزُولُ قَدَمَا عَبْدٍ يَوْمَ الْقِيَامَةِ حَتَّى يُسْأَلَ عَنْ عُمْرِهِ فِيمَا أَفْنَاهُ وَعَنْ عِلْمِهِ فِيمَا فَعَلَ وَعَنْ مَالِهِ مِنْ أَيْنَ اكْتَسَبَهُ وَفِيمَا أَنْفَقَهُ وَعَنْ جِسْمِهِ فِيمَا أَبْلاَهُ",q:0,t:"Qofka maalinta Qiyaamaha cagihiisu ma dhaqaaqaan ilaa laga weydiiyo cimrigiisa meel uu ku dhammeeyay iyo cilmigiisa waxa uu ku falay.",c:"Xadiis · At-Tirmidi 2417"}
 ];
 const BADGES=[
  {k:"bilow",e:"🌱",t:"Tallaabada koowaad"},{k:"s7",e:"🔥",t:"7 maalmood isku xiga"},{k:"s30",e:"🏅",t:"30 maalmood isku xiga"},{k:"smart",e:"🎯",t:"Hadaf SMART ah"},
@@ -522,7 +524,7 @@ function renderStreak(){const st=streaks();document.getElementById('stNow').text
  document.getElementById('badges').innerHTML=BADGES.map(b=>`<div class="badge${e.includes(b.k)?' on':''}"><i aria-hidden="true">${b.e}</i>${b.t}</div>`).join('')}
 // ---------- daily wisdom
 (()=>{const doy=Math.floor((today-new Date(today.getFullYear(),0,0))/864e5);const w=WIS[doy%WIS.length];
- document.getElementById('wis').innerHTML=`<small>Xikmadda maanta</small><p>“${esc(w.t)}”</p><cite>${esc(w.c)}</cite>`})();
+ document.getElementById('wis').innerHTML=`<small>Xikmadda maanta</small><p class="ar${w.q?' qr':''}" dir="rtl" lang="ar">${w.q?'﴿'+esc(w.a)+'﴾':'«'+esc(w.a)+'»'}</p><p>“${esc(w.t)}”</p><cite>${esc(w.c)}</cite>`})();
 
 // ---------- summary
 const goalPct=k=>{const b=S.hadaf[k].bilo.filter(x=>x.t.trim());return b.length?Math.round(100*b.filter(x=>x.ok).length/b.length):0};
