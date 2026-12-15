@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Horumarkayga · Hadaf iyo Himilo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#13315c">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="logo-sm.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0d1f3a);--card:light-dark(#fff,#13294a);--ink:light-dark(#13315c,#eef2f8);--soft:light-dark(#4b5b72,#b3c0d3);--navy:#13315c;--gold:#d9a62e;--green:light-dark(#1e7a46,#5cc48a);--amber:light-dark(#a77810,#f3c64d);--red:light-dark(#b3362a,#f2a197);--line:light-dark(#e6dcc5,#27416a);--tint:light-dark(#f2ead6,#162d50);--goldtx:light-dark(#a77810,#f3c64d);--bar1:light-dark(#b9c2cf,#5b6f8f);--bar2:light-dark(#13315c,#f3c64d)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;margin:0;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+nav{position:sticky;top:0;z-index:20;background:#0f284c;color:#fff;padding:10px max(4vw,14px);padding-top:max(10px,env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px}
+nav a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 17px Lora,serif}
+nav img{border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+nav .who{margin-left:auto;font-size:12.5px;color:#c7d3e6;text-align:right;line-height:1.25;overflow-wrap:anywhere}
+nav .who button{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 10px;font-size:12.5px;margin-top:3px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.card h3{font-size:19px;margin:0 0 10px}
+.lead{color:var(--soft);margin:4px 0 14px}
+.small{font-size:13px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;border:2px solid transparent;cursor:pointer;font:700 15px Inter,sans-serif;text-decoration:none}
+.btn.gold{background:var(--gold);color:#13315c}.btn.navy{background:var(--navy);color:#fff}.btn.line{border-color:var(--line);background:var(--card);color:var(--ink)}.btn.green{background:#1e7a46;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#gate{min-height:72vh;display:grid;place-items:center;text-align:center}
+#gate img.logo{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 4px var(--gold);background:#fff}
+#gate h1{margin:16px 0 8px;font-size:30px}
+#gate p{color:var(--soft);max-width:38ch;margin:0 auto 16px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f2937;border:1px solid #d6d9df;border-radius:14px;padding:14px 22px;font:700 17px Inter,sans-serif;cursor:pointer}
+.gbtn svg{width:22px;height:22px}
+.err{color:var(--red);min-height:1.3em}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(1turn)}}
+/* arday */
+.hello{display:flex;gap:16px;align-items:center}
+.ring{flex:none;width:112px;height:112px;position:relative}
+.ring svg{width:112px;height:112px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 26px Lora,serif}
+.ring b small{display:block;font:600 11.5px Inter,sans-serif;color:var(--soft);margin-top:-30px}
+.hello h2{font-size:26px;overflow-wrap:anywhere}
+.chip{display:inline-block;background:var(--tint);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;margin:6px 0}
+.ar{font-family:"Noto Naskh Arabic","Geeza Pro",Tahoma,serif}
+.msg{margin:8px 0 0;font-weight:600}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.k{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:9px 11px;background:var(--card)}
+.k b{display:block;font-size:13px;color:var(--soft)}
+.k span{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.k i{font-style:normal;font-weight:700;font-size:13px;color:var(--c)}
+details{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--card)}
+summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--goldtx)}
+details[open] summary::after{content:"－"}
+.qa{padding:0 14px 12px}
+.qa p{margin:0 0 10px}
+.qa .q{font-size:13.5px;color:var(--soft);font-weight:600;margin:0 0 2px}
+.qa .a{white-space:pre-wrap;background:var(--tint);border-radius:10px;padding:8px 11px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--soft);font-weight:600;margin:0 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.gq{margin:0 0 12px}
+.gq p{margin:0 0 4px;font-size:14px}
+.bar{display:grid;grid-template-columns:52px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:12.5px;color:var(--soft);margin:3px 0}
+.bar .tr{height:12px;background:var(--tint);border-radius:4px;overflow:hidden}
+.bar .tr span{display:block;height:100%;border-radius:0 4px 4px 0}
+.bar b{color:var(--ink);font-size:13px;text-align:right}
+.delta{font-weight:700}
+/* macallin */
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.kpi b{display:block;font:700 24px Lora,serif}
+.kpi span{font-size:12px;color:var(--soft);font-weight:600}
+.kpi.warn b{color:var(--red)}
+.alarm{background:light-dark(#fdeceb,#4a1f1f);border:1px solid var(--red);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.alarm b{color:var(--red)}
+.tools{display:flex;gap:8px;margin:0 0 12px}
+.tools input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;cursor:pointer;width:100%;text-align:left;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--card);border-radius:14px;padding:11px 14px;margin:0 0 8px}
+.st b{font-size:16px;overflow-wrap:anywhere}
+.st .s{font-size:12.5px;font-weight:700;color:var(--c);text-align:right;white-space:nowrap}
+.st .meta{grid-column:1/-1;font-size:13px;color:var(--soft);font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px}
+.back{background:none;border:0;color:var(--goldtx);font-weight:700;padding:6px 0;cursor:pointer;margin:0 0 6px;font-size:15px}
+.flag{background:light-dark(#fff3e0,#3d2c10);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14.5px}
+.empty{color:var(--soft);text-align:center;padding:20px 0}
+footer{text-align:center;color:var(--soft);font-size:12.5px;padding:8px 0 0}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hello{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<nav><a href="./"><img src="logo-sm.png" alt="" width="32" height="32">Horumarkayga</a><div class="who" id="who"></div></nav>
+<main id="main"><div id="gate"><div><div class="spin"></div><p>Waa la furayaa…</p></div></div></main>
+<script src="kulamada.js"></script>
+<script src="firebase-jadwal.js" defer></script>
+<script>
+{
+/* Link-ga Web App-ka Apps Script (Deploy → Web app → URL). */
+const API="";
+const WA="https://wa.me/252637555644";
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const main=document.getElementById('main');
+const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const ORD=n=>n+'aad';
+const TITLE={};(window.KULAMADA||[]).forEach(k=>{TITLE[k.h+'·'+k.k]=k.t||''});
+const kName=(h,k)=>'Heer '+h+' · Kulanka '+ORD(k);
+const fmtD=s=>{const d=new Date(s);if(isNaN(d))return '';const M=["Jan","Feb","Mar","Abr","May","Jun","Lul","Ago","Seb","Okt","Nof","Dis"];return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const isAr=s=>/[؀-ۿ]/.test(s);
+const nm=s=>isAr(s)?`<span class="ar" dir="rtl" lang="ar">${esc(s)}</span>`:esc(s);
+const avg=a=>a&&a.length?a.reduce((p,q)=>p+q,0)/a.length:null;
+const r1=x=>Math.round(x*10)/10;
+let U=null,D=null,cls='all',q='',view=null;
+
+function gate(msg,btn,extra){main.innerHTML=`<div id="gate"><div><img class="logo" src="logo-sm.png" alt=""><h1>Horumarkayga</h1><p>${msg}</p>${btn?`<button class="gbtn" id="gIn" type="button">${GICON}Ku gal Gmail-kaaga</button>`:''}${extra||''}<p class="err" id="gErr"></p></div></div>`;
+ const b=document.getElementById('gIn');if(b)b.onclick=async()=>{b.disabled=true;try{await HHFB.signIn()}catch(e){b.disabled=false;document.getElementById('gErr').textContent='Lama gelin karo ('+(e.code||'khalad')+'). Bogga ku fur Chrome ama Safari.'}}}
+function loading(m){main.innerHTML=`<div id="gate"><div><div class="spin"></div><p>${m}</p></div></div>`}
+function who(){document.getElementById('who').innerHTML=U?`${esc(U.email)}<br><button type="button" id="out">Ka bax</button>`:'';const o=document.getElementById('out');if(o)o.onclick=()=>{D=null;HHFB.signOut()}}
+
+async function onUser(u){U=u;who();
+ if(!u){gate('Ku gal Gmail-kii aad ku diiwaangelisay. Waxaad arki doontaa kulamadaada, jawaabahaaga iyo koritaankaaga. Cid kale ma arki karto xogtaada.',true);return}
+ if(!API){gate('Boggan dhowaan ayuu furmayaa. Mahadsanid samirkaaga!',false);return}
+ await load()}
+async function load(){loading('Xogtaada ayaa la soo dejinayaa…');
+ try{const t=await HHFB.user().getIdToken();const r=await fetch(API,{method:'POST',body:JSON.stringify({idToken:t})});D=await r.json()}catch(e){D=null}
+ if(!D||!D.ok){gate('Xogta lama soo dejin karo hadda. Bogga dib u fur, ama mar dambe isku day.',false,`<p><button class="btn gold" id="rt" type="button">Isku day mar kale</button></p>`);const b=document.getElementById('rt');if(b)b.onclick=load;return}
+ if(D.role==='macallin')teacher();else if(D.role==='arday')student();else notFound()}
+
+function notFound(){gate(`Gmail-kan <b>${esc(D.email)}</b> weli laguma xirin arday. Haddii aad Gmail kale ku diiwaangelisay, ka bax oo kaas ku gal. Haddii kale macallinka la xiriir.`,false,
+ `<p class="row" style="justify-content:center"><a class="btn green" href="${WA}" target="_blank" rel="noopener">Macallinka la xiriir (WhatsApp)</a><button class="btn line" type="button" onclick="HHFB.signOut()">Gmail kale ku gal</button></p>`)}
+
+/* ---------- qaybaha la wadaago ---------- */
+function ringSvg(p){const R=48,C=2*Math.PI*R;return `<svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--tint)" stroke-width="12"/><circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}"/></svg>`}
+function status(done,tot){const m=tot-done;if(!tot)return['Kulamadu weli ma furmin','var(--soft)'];if(m===0)return['✅ Waad la socotaa','var(--green)'];if(m<=2)return['🟡 Wax yar ayaad ka dambaysaa','var(--amber)'];if(done===0)return['⚪ Weli ma bilaabin','var(--soft)'];return['🔴 Waad ka dambaysaa','var(--red)']}
+function kulanGrid(s,cols){return `<div class="kgrid">${cols.map(([key,h,k])=>{const ok=s.done.includes(key);return `<div class="k" style="--c:${ok?'var(--green)':'var(--red)'}"><b>${kName(h,k)}</b><span>${esc(TITLE[key]||'')}</span><i>${ok?'✓ Waa la buuxiyay':'○ Weli lama buuxin'}</i></div>`}).join('')}</div>`}
+function growth(s,cabQ){const c=s.cab;if(!c)return '<p class="small">Weli cabbir lama buuxin. Marka aad buuxiso foomka "Cabbirka Hore", halkan ayaa lagu arki doonaa.</p>';
+ return Object.keys(c).sort().map(h=>{const x=c[h],qs=(cabQ&&cabQ[h])||[];const ho=avg(x.hore),da=avg(x.dambe);
+  const head=`<p style="margin:0 0 6px;font-weight:700">Heer ${h}: ${ho!=null?'Hore '+r1(ho):''}${da!=null?' → Dambe '+r1(da):''}${ho!=null&&da!=null?` <span class="delta" style="color:${da>=ho?'var(--green)':'var(--red)'}">(${da>=ho?'+':''}${r1(da-ho)})</span>`:''}</p>`;
+  const bars=qs.map((qt,i)=>{const a=x.hore?x.hore[i]:null,b=x.dambe?x.dambe[i]:null;return `<div class="gq"><p>${i+1}. ${esc(qt)}</p>${a!=null?`<div class="bar" title="Hore: ${a}/5"><span>Hore</span><div class="tr"><span style="width:${a*20}%;background:var(--bar1)"></span></div><b>${a}</b></div>`:''}${b!=null?`<div class="bar" title="Dambe: ${b}/5"><span>Dambe</span><div class="tr"><span style="width:${b*20}%;background:var(--bar2)"></span></div><b>${b}</b></div>`:''}</div>`}).join('');
+  const note=x.dambe?'':'<p class="small">"Cabbirka Dambe" wuxuu imaanayaa dhammaadka heerka. Markaas ayaad arki doontaa isbeddelkaaga.</p>';
+  return head+`<div class="legend"><span><i style="background:var(--bar1)"></i>Hore (bilowga)</span>${x.dambe?'<span><i style="background:var(--bar2)"></i>Dambe (dhammaadka)</span>':''}</div>`+bars+note}).join('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">')}
+function answers(ans,cols){if(!ans.length)return '<p class="small">Weli jawaab lagama helin. Marka aad foomka kulanka buuxiso, halkan ayay ka muuqan doontaa (cusboonaysiintu waxay qaadataa ilaa 4 saacadood).</p>';
+ const g={};ans.forEach(a=>{(g[a[0]]=g[a[0]]||[]).push(a)});
+ return Object.keys(g).sort((x,y)=>{const[a,b]=x.split('·').map(Number),[c,d]=y.split('·').map(Number);return a-c||b-d}).map(k=>{const[h,kk]=k.split('·').map(Number);
+  return `<details><summary><span>${kName(h,kk)}${TITLE[k]?' · '+esc(TITLE[k]):''}</span></summary><div class="qa">${g[k].map(a=>`<p class="q">${esc(a[1])}</p><p class="a">${esc(a[2])}</p>`).join('')}<p class="small">${fmtD(g[k][0][3])}</p></div></details>`}).join('')}
+
+/* ---------- ARDAYGA ---------- */
+function student(){const cols=D.meta.cols||[];
+ main.innerHTML=D.students.map(s=>{const done=s.done.length,tot=cols.length,p=tot?done/tot:0,[st,c]=status(done,tot);
+  return `<section class="card"><div class="hello"><div class="ring">${ringSvg(p)}<b>${done}/${tot}</b></div><div><p class="small" style="margin:0">Ku soo dhowow</p><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><p class="msg" style="color:${c}">${st}</p><p class="small" style="margin:4px 0 0">Kulamada furan: ${tot} · Waad buuxisay: ${done}</p></div></div></section>
+  <section class="card"><h3>Kulamadayda</h3>${tot?kulanGrid(s,cols):'<p class="small">Weli kulan lama furin.</p>'}${done<tot?`<p class="row" style="margin:12px 0 0"><a class="btn green" href="https://classroom.google.com/" target="_blank" rel="noopener">Fur Google Classroom oo buuxi</a></p>`:''}</section>
+  <section class="card"><h3>Koritaankayga</h3>${growth(s,D.meta.cabQ)}</section>
+  <section class="card"><h3>Jawaabahayga</h3>${answers(s.ans,cols)}</section>`}).join('')+
+ `<footer>Xogta waxaa la cusboonaysiiyay: ${fmtD(D.meta.updated)}<br>Cid kale ma arki karto xogtaada, macallinka mooyee. · <a href="${WA}" style="color:var(--goldtx)">Su'aal? WhatsApp</a></footer>`;window.scrollTo(0,0)}
+
+/* ---------- MACALLINKA ---------- */
+function tStatus(s,tot){if(s.deg.length)return['🚨 La hadal maanta','var(--red)',0];const m=tot-s.done.length;if(!tot)return['—','var(--soft)',4];if(m===0)return['✅ Wuu la socdaa','var(--green)',4];if(m<=2)return['🟡 Wax yar','var(--amber)',3];if(!s.done.length)return['⚪ Ma bilaabin','var(--soft)',1];return['🔴 Ka dambeeya','var(--red)',2]}
+function teacher(){view=null;const cols=D.meta.cols||[],tot=cols.length,ALL=D.students;
+ const FS=[...new Set(ALL.map(s=>s.f))].sort();
+ const base=ALL.filter(s=>cls==='all'||s.f===cls);
+ const pct=base.length&&tot?Math.round(100*base.reduce((a,s)=>a+s.done.length,0)/(base.length*tot)):0;
+ const behind=base.filter(s=>tot-s.done.length>2).length,flag=base.filter(s=>s.talo||s.dig.length||s.deg.length).length,urg=base.filter(s=>s.deg.length);
+ const L=base.filter(s=>!q||(s.n+' '+s.em.join(' ')).toLowerCase().includes(q)).map(s=>({s,t:tStatus(s,tot)})).sort((a,b)=>a.t[2]-b.t[2]||a.s.done.length-b.s.done.length||a.s.n.localeCompare(b.s.n));
+ main.innerHTML=`<h2 style="font-size:28px">Dashboard-ka macallinka</h2><p class="lead">Fasallada oo dhan · ${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)}</p>
+ <div class="seg">${[['all','Dhammaan']].concat(FS.map(f=>[f,f])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'?'':'ar'}">${esc(t)}</bdi> <small>(${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length})</small></button>`).join('')}</div>
+ <div class="kpis"><div class="kpi"><b>${base.length}</b><span>arday</span></div><div class="kpi"><b>${pct}%</b><span>buuxinta</span></div><div class="kpi ${behind?'warn':''}"><b>${behind}</b><span>ka dambeeya (3+)</span></div><div class="kpi ${flag?'warn':''}"><b>${flag}</b><span>talo / digniin</span></div></div>
+ ${urg.length?`<div class="alarm"><b>🚨 La hadal maanta:</b> ${urg.map(s=>nm(s.n)).join('، ')}</div>`:''}
+ <div class="tools"><input id="q" type="search" placeholder="Raadi magac ama Gmail…" value="${esc(q)}" aria-label="Raadi"><button class="btn line" id="rf" type="button" aria-label="Cusboonaysii">↻</button></div>
+ <div id="lst">${L.length?L.map(({s,t},i)=>{const miss=cols.filter(c=>!s.done.includes(c[0])).map(c=>'K'+c[2]);
+  return `<button class="st" type="button" data-i="${ALL.indexOf(s)}" style="--c:${t[1]}"><b>${nm(s.n)}${s.list?'':' <small class="small">(liiska kuma jiro)</small>'}</b><span class="s">${t[0]}</span><span class="meta"><span class="ar" dir="rtl">${esc(s.f)}</span><span>${s.done.length}/${tot}</span>${miss.length?`<span>Maqan: ${miss.join(', ')}</span>`:''}${s.talo?`<span>⚑ Talo ${s.talo}</span>`:''}${s.dig.length||s.deg.length?'<span>⚠ Digniin</span>':''}${s.em.length?'':'<span>✉ Gmail la’aan</span>'}</span></button>`}).join(''):'<p class="empty">Arday lama helin.</p>'}</div>
+ <footer>Ardaydu ma arkaan talo, digniin, ama xogta arday kale.</footer>`;
+ main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;teacher()});
+ document.getElementById('rf').onclick=load;
+ const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;teacher();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
+ document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tDetail(+b.dataset.i)}}
+function tDetail(i){const s=D.students[i],cols=D.meta.cols||[],tot=cols.length,t=tStatus(s,tot);view=i;history.pushState({d:1},'');
+ main.innerHTML=`<button class="back" id="bk" type="button">← Ardayda oo dhan</button>
+ <section class="card"><div class="hello"><div class="ring">${ringSvg(tot?s.done.length/tot:0)}<b>${s.done.length}/${tot}</b></div><div><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><p class="msg" style="color:${t[1]}">${t[0]}</p><p class="small" style="margin:4px 0 0">${s.em.length?esc(s.em.join(', ')):'Gmail lama xirin: ardaygu app-ka ma geli karo. Ku dar "Isku-xir magacyada" ama "Ardayda dheeraadka".'}</p></div></div></section>
+ ${s.deg.length||s.dig.length||s.talo?`<div class="flag">${s.deg.length?`<p style="margin:0 0 4px"><b style="color:var(--red)">🚨 Erayo culus:</b> ${esc(s.deg.join(', '))}</p>`:''}${s.dig.length?`<p style="margin:0 0 4px"><b>⚠ Erayada digniinta:</b> ${esc(s.dig.join(', '))}</p>`:''}${s.talo?`<p style="margin:0"><b>⚑ Talo:</b> ${s.talo} jawaabood ayaa la calaamadiyay</p>`:''}</div>`:''}
+ <section class="card"><h3>Kulamada</h3>${tot?kulanGrid(s,cols):'<p class="small">Weli kulan lama furin.</p>'}</section>
+ <section class="card"><h3>Koritaanka</h3>${growth(s,D.meta.cabQ)}</section>
+ <section class="card"><h3>Jawaabaha (${s.ans.length})</h3>${answers(s.ans,cols)}</section>`;
+ window.scrollTo(0,0);document.getElementById('bk').onclick=()=>history.back()}
+addEventListener('popstate',()=>{if(D&&D.role==='macallin'&&view!=null)teacher()});
+
+function start(){HHFB.onUser(onUser)}
+if(window.HHFB)start();else addEventListener('hhfb-ready',start,{once:true});
+}
+</script>
+</body>
+</html>
