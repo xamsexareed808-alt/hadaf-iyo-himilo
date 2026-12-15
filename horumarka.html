@@ -140,7 +140,7 @@ async function load(){loading('Xogtaada ayaa la soo dejinayaa…');
  if(!D||!D.ok){gate('Xogta lama soo dejin karo hadda. Bogga dib u fur, ama mar dambe isku day.',false,`<p><button class="btn gold" id="rt" type="button">Isku day mar kale</button></p>`);const b=document.getElementById('rt');if(b)b.onclick=load;return}
  if(D.role==='macallin')teacher();else if(D.role==='arday')student();else notFound()}
 
-function notFound(){const t=`Assalaamu calaykum macallin. App-ka Horumarkayga ma gali karo.\nMagacayga: \nFasalkayga: \nGmail: ${D.email}`;
+function notFound(){const t=`Assalaamu calaykum macallin. App-ka Horumarkayga ma gali karo.\nMagacayga: \nFasalkayga: \n\n(Hoostan ha beddelin)\n${D.email}`;
  gate(`Gmail-kan weli laguma xirin arday:<br><b style="display:block;font-size:19px;margin:8px 0;overflow-wrap:anywhere;color:var(--ink)">${esc(D.email)}</b>Riix badhanka cagaaran, ku qor <b>magacaaga</b> iyo <b>fasalkaaga</b>, kadib dir. Macallinku wuu ku xiri doonaa.<br><small>Haddii aad Gmail kale ku diiwaangelisay, riix "Gmail kale ku gal".</small>`,false,
  `<p class="row" style="justify-content:center"><a class="btn green" href="${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Macallinka u dir (WhatsApp)</a><button class="btn line" type="button" onclick="HHFB.signOut()">Gmail kale ku gal</button></p>`)}
 
