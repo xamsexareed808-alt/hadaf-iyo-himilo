@@ -314,7 +314,7 @@ const skel=t=>{t=String(t).toLowerCase().replace(/[ً-ٰٟ]/g,'');let o='';for(c
 const normA=t=>String(t).toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 function hit(s,q){const W=q.split(' ').filter(Boolean);return W.every(w=>hit1(s,w,W.length>1?1:2))}
 function hit1(s,q,mn){const t=normA(s.n+' '+s.em.join(' ')+' '+(s.f||''));if(t.includes(normA(q)))return true;const k=skel(q).replace(/ /g,'');return k.length>=mn&&skel(s.n).replace(/ /g,'').includes(k)}
-function teacher(){view=null;main.className='wide';const cols=D.meta.cols||[],tot=cols.length,ALL=D.students;
+function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[],tot=cols.length,ALL=D.students;
  const FS=[...new Set(ALL.map(s=>s.f))].sort((a,b)=>(!a)-(!b)||a.localeCompare(b));const fl=f=>f||'Fasal la’aan';
  const FL={all:'',full:I('ok',16)+' Kuwa buuxiyay dhammaan kulamada',behind:I('down',16)+' Kuwa ka dambeeya (3+ kulan maqan)',flag:I('flag',16)+' Kuwa leh talo ama digniin'};
  const fOk=s=>flt==='full'?tot&&s.done.length===tot:flt==='behind'?tot-s.done.length>2:flt==='flag'?(s.talo||s.dig.length||s.deg.length):true;
@@ -331,9 +331,9 @@ function teacher(){view=null;main.className='wide';const cols=D.meta.cols||[],to
   <span class="pb"><span style="width:${p}%"></span></span>
   ${s.talo||s.dig.length||s.deg.length||nw||!s.em.length||(s.tl&&s.tl.length)?`<span class="tags">${s.deg.length?`<em class="r">${I('urgent',13)} Erayo culus</em>`:''}${s.dig.length?`<em class="r">${I('alert',13)} Digniin</em>`:''}${s.talo?`<em class="a">${I('flag',13)} Talo ${s.talo}</em>`:''}${nw?`<em class="g">${I('bell',13)} Jawaab cusub</em>`:s.tl&&s.tl.length?`<em>${I('msg',13)} ${s.tl.length}</em>`:''}${s.em.length?'':`<em>${I('mail',13)} Gmail la’aan</em>`}</span>`:''}</button>`};
  const classes=FS.map(f=>{const a=ALL.filter(s=>s.f===f);return {f,n:a.length,p:pc(a),ok:a.filter(s=>tot&&s.done.length===tot).length,bh:a.filter(s=>tot-s.done.length>2).length}});
- main.innerHTML=`<div class="thead"><div><h2>Dashboard-ka macallinka</h2><p class="small" style="margin:4px 0 0">${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)} · 15-kii daqiiqoba mar</p></div><button class="btn line" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
+ const H=`<div class="thead"><div><h2>Dashboard-ka macallinka</h2><p class="small" style="margin:4px 0 0">${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)} · 15-kii daqiiqoba mar</p></div><button class="btn line" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
  <div class="seg">${[['all','Dhammaan']].concat(FS.map(f=>[f,fl(f)])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'||!k?'':'ar'}">${esc(t)}</bdi> <small>(${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length})</small></button>`).join('')}</div>
- <div class="tools stk"><label class="sbox">${I('search',18)}<input id="q" type="search" placeholder="Raadi arday: magac (Carabi ama Soomaali) ama Gmail…" value="${esc(qv)}" aria-label="Raadi"></label></div>${q?`<p class="small qres">${L.length} arday ayaa la helay</p>`:''}${q?'':`
+ <div class="tools stk"><label class="sbox">${I('search',18)}<input id="q" type="search" placeholder="Raadi arday: magac (Carabi ama Soomaali) ama Gmail…" value="${esc(qv)}" aria-label="Raadi"></label></div><div id="tb">${q?`<p class="small qres">${L.length} arday ayaa la helay</p>`:''}${q?'':`
  <div class="kpis">
   <button type="button" class="kpi" data-f="all" aria-pressed="${flt==='all'}"><span class="ic">${I('users',20)}</span><b>${base.length}</b><span>Arday</span></button>
   <button type="button" class="kpi" data-f="full" aria-pressed="${flt==='full'}"><span class="ic">${I('trend',20)}</span><b>${pct}%</b><span>Buuxinta · ${full} dhammeeyay</span><span class="pb"><span style="width:${pct}%"></span></span></button>
@@ -342,13 +342,14 @@ function teacher(){view=null;main.className='wide';const cols=D.meta.cols||[],to
  ${cls==='all'&&classes.length>1?`<section class="card"><h3 class="h3i">${I('grad',20)} Fasallada</h3><div class="cls2">${classes.map(c=>`<button type="button" class="crow2" data-c="${esc(c.f)}"><span class="${c.f?'ar':''}" dir="auto">${esc(fl(c.f))}</span><span class="pb big"><span style="width:${c.p}%"></span></span><b>${c.p}%</b><small>${c.n} arday · <i class="okc">${I('ok',12)} ${c.ok}</i> · <i class="bhc">${I('down',12)} ${c.bh}</i></small></button>`).join('')}</div></section>`:''}
  `}${flt!=='all'?`<div class="fnote"><span>${FL[flt]} (${L.length})</span><button type="button" id="fx">${I('x',15)} Dhammaan tus</button></div>`:''}
   <div id="lst">${L.length?GRP.filter(g=>byG[g[0]]).map(([k,t,c,ic])=>`<details class="grp" data-g="${k}" ${openG[k]||q||flt!=='all'?'open':''} style="--c:${c}"><summary><span class="gt"><span class="gi">${I(ic,18)}</span>${t}</span><span class="gr"><span class="cnt">${byG[k].length}</span><span class="chev">${I('chev',18)}</span></span></summary><div class="grid2">${byG[k].sort((a,b)=>a.done.length-b.done.length||a.n.localeCompare(b.n)).map(card).join('')}</div></details>`).join(''):'<p class="empty">Arday lama helin.</p>'}</div>
- <footer>Ardaydu ma arkaan talo, digniin, ama xogta arday kale.</footer>`;
+ <footer>Ardaydu ma arkaan talo, digniin, ama xogta arday kale.</footer></div>`;
+ const tb0=part&&document.getElementById('tb');if(tb0){const tmp=document.createElement('div');tmp.innerHTML=H;tb0.replaceWith(tmp.querySelector('#tb'))}else main.innerHTML=H;
  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;teacher();window.scrollTo(0,0)});
  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=flt===b.dataset.f?'all':b.dataset.f;teacher();const l=document.getElementById('lst');if(l&&flt!=='all')l.scrollIntoView({behavior:'smooth',block:'start'})});
  main.querySelectorAll('details.grp').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open?1:0});
  const fx=document.getElementById('fx');if(fx)fx.onclick=()=>{flt='all';teacher()};
  document.getElementById('rf').onclick=load;
- const qi=document.getElementById('q');qi.oninput=()=>{qv=qi.value;q=qv.trim().replace(/\s+/g,' ').toLowerCase();const p=qi.selectionStart;teacher();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
+ const qi=document.getElementById('q');qi.oninput=()=>{qv=qi.value;q=qv.trim().replace(/\s+/g,' ').toLowerCase();teacher(1)};
  document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tDetail(+b.dataset.i)}}
 function tDetail(i,keep){main.className='';const s=D.students[i],cols=D.meta.cols||[],tot=cols.length,t=tStatus(s,tot);view=i;if(!keep)history.pushState({d:1},'');
  main.innerHTML=`<button class="back" id="bk" type="button">← Ardayda oo dhan</button>
