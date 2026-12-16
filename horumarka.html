@@ -245,7 +245,7 @@ const isAr=s=>/[؀-ۿ]/.test(s);
 const nm=s=>isAr(s)?`<span class="ar" dir="rtl" lang="ar">${esc(s)}</span>`:esc(s);
 const avg=a=>a&&a.length?a.reduce((p,q)=>p+q,0)/a.length:null;
 const r1=x=>Math.round(x*10)/10;
-let U=null,D=null,cls='all',q='',qv='',view=null,flt='all';
+let qT=0,U=null,D=null,cls='all',q='',qv='',view=null,flt='all';
 
 function gate(msg,btn,extra){main.innerHTML=`<div id="gate"><div><img class="logo" src="logo-sm.png" alt=""><h1>Horumarkayga</h1><p>${msg}</p>${btn?`<button class="gbtn" id="gIn" type="button">${GICON}Ku gal Gmail-kaaga</button>`:''}${extra||''}<p class="err" id="gErr"></p></div></div>`;
  const b=document.getElementById('gIn');if(b)b.onclick=async()=>{b.disabled=true;try{await HHFB.signIn()}catch(e){b.disabled=false;document.getElementById('gErr').textContent='Lama gelin karo ('+(e.code||'khalad')+'). Bogga ku fur Chrome ama Safari.'}}}
@@ -349,7 +349,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
  main.querySelectorAll('details.grp').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open?1:0});
  const fx=document.getElementById('fx');if(fx)fx.onclick=()=>{flt='all';teacher()};
  document.getElementById('rf').onclick=load;
- const qi=document.getElementById('q');qi.oninput=()=>{qv=qi.value;q=qv.trim().replace(/\s+/g,' ').toLowerCase();teacher(1)};
+ const qi=document.getElementById('q');const go=()=>{clearTimeout(qT);qT=setTimeout(()=>{qv=qi.value;const nq=qv.trim().replace(/\s+/g,' ').toLowerCase();if(nq!==q){q=nq;teacher(1)}},250)};qi.oninput=e=>{qv=qi.value;if(!e.isComposing)go()};qi.addEventListener('compositionend',go);
  document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tDetail(+b.dataset.i)}}
 function tDetail(i,keep){main.className='';const s=D.students[i],cols=D.meta.cols||[],tot=cols.length,t=tStatus(s,tot);view=i;if(!keep)history.pushState({d:1},'');
  main.innerHTML=`<button class="back" id="bk" type="button">← Ardayda oo dhan</button>
