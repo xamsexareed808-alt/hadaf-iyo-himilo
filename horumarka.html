@@ -195,6 +195,8 @@ details.grp[open] .chev{transform:rotate(180deg)}
 .st2:active{background:var(--tint);border-color:var(--navy);border-top-color:var(--c);transform:scale(.985)}
 .tags em{display:inline-flex;align-items:center;gap:4px}
 
+.syncb{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:6px 12px;border-radius:99px;background:var(--tint);color:var(--goldtx);font-size:13.5px;font-weight:700}
+.syncb .i{animation:sp 1.2s linear infinite}
 .tags em.v{background:light-dark(#e8eef7,#1d3a63);color:light-dark(#13315c,#b9cdf0)}
 .vsc{color:light-dark(#13315c,#b9cdf0)}
 .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -261,9 +263,12 @@ async function onUser(u){U=u;who();
  if(!u){gate('Ku gal Gmail-kii aad ku diiwaangelisay. Waxaad arki doontaa kulamadaada, jawaabahaaga iyo koritaankaaga. Cid kale ma arki karto xogtaada.',true);main.insertAdjacentHTML('beforeend',faqHtml());return}
  if(!API){gate('Boggan dhowaan ayuu furmayaa. Mahadsanid samirkaaga!',false);return}
  await load()}
-async function api(b){const t=await HHFB.user().getIdToken();const r=await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:t})});return r.json()}
-async function load(sync){loading(sync?'Jawaabaha cusub ayaa la soo ururinayaa… (ilaa 1 daqiiqo)':'Xogtaada ayaa la soo dejinayaa…');
- try{D=await api(sync?{action:'sync'}:{})}catch(e){D=null}
+async function api(b,ms){const t=await HHFB.user().getIdToken();const c=new AbortController(),tm=ms?setTimeout(()=>c.abort(),ms):0;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:t}),signal:c.signal});return await r.json()}finally{clearTimeout(tm)}}
+let syncT=0;
+async function load(sync,quiet){if(!quiet)loading('Xogtaada ayaa la soo dejinayaa…');let N=null;
+ if(sync){try{N=await api({action:'sync'},25000)}catch(e){N=null}if(!N||!N.ok)N=null}
+ if(!N){try{N=await api({})}catch(e){N=null}}
+ if(quiet&&(!N||!N.ok))return;D=N;clearTimeout(syncT);if(D&&D.syncing)syncT=setTimeout(function f(){if(document.activeElement&&document.activeElement.id==='q'){syncT=setTimeout(f,15000);return}if(D&&D.role==='macallin'&&view==null)load(0,1)},90000);
  if(!D||!D.ok){gate('Xogta lama soo dejin karo hadda. Bogga dib u fur, ama mar dambe isku day.',false,`<p><button class="btn gold" id="rt" type="button">Isku day mar kale</button></p>`);const b=document.getElementById('rt');if(b)b.onclick=load;return}
  if(D.role==='macallin')teacher();else if(D.role==='arday')student();else notFound()}
 
@@ -336,7 +341,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   <span class="pb"><span style="width:${p}%"></span></span>
   ${s.talo||s.dig.length||s.deg.length||nw||!s.em.length||s.vis||(s.tl&&s.tl.length)?`<span class="tags">${s.deg.length?`<em class="r">${I('urgent',13)} Erayo culus</em>`:''}${s.dig.length?`<em class="r">${I('alert',13)} Digniin</em>`:''}${s.talo?`<em class="a">${I('flag',13)} Talo ${s.talo}</em>`:''}${nw?`<em class="g">${I('bell',13)} Jawaab cusub</em>`:s.tl&&s.tl.length?`<em>${I('msg',13)} ${s.tl.length}</em>`:''}${s.em.length?'':`<em>${I('mail',13)} Gmail la’aan</em>`}${s.vis?`<em class="v" title="Ugu dambeysay ${fmtD(s.vis[1])}">${I('eye',13)} ${s.vis[0]}×</em>`:''}</span>`:''}</button>`};
  const classes=FS.map(f=>{const a=ALL.filter(s=>s.f===f);return {f,n:a.length,p:pc(a),ok:a.filter(s=>tot&&s.done.length===tot).length,vs:a.filter(s=>s.vis).length,bh:a.filter(s=>tot-s.done.length>2).length}});
- const H=`<div class="thead"><div><h2>Dashboard-ka macallinka</h2><p class="small" style="margin:4px 0 0">${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)} · 5-tii daqiiqoba mar</p></div><button class="btn line" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
+ const H=`<div class="thead"><div><h2>Dashboard-ka macallinka</h2><p class="small" style="margin:4px 0 0">${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)} · 5-tii daqiiqoba mar</p>${D.syncing?`<p class="syncb">${I('refresh',15)} Jawaabaha cusub waa la soo ururinayaa. Bogga wuu isu cusboonaysiin doonaa 1–2 daqiiqo kadib.</p>`:''}</div><button class="btn line" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
  <div class="seg">${[['all','Dhammaan']].concat(FS.map(f=>[f,fl(f)])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'||!k?'':'ar'}">${esc(t)}</bdi> <small>(${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length})</small></button>`).join('')}</div>
  <div class="tools stk"><label class="sbox">${I('search',18)}<input id="q" type="search" placeholder="Raadi arday: magac (Carabi ama Soomaali) ama Gmail…" value="${esc(qv)}" aria-label="Raadi"></label></div><div id="tb">${q?`<p class="small qres">${L.length} arday ayaa la helay</p>`:''}${q?'':`
  <div class="kpis">
