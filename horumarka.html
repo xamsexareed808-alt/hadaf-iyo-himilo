@@ -175,6 +175,8 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
 .crow2:active small,.crow2:active i{color:#fff}
 .crow2 small i,.kpi .nb{font-style:normal;display:inline-flex;align-items:center;gap:3px}
 .okc{color:var(--green)}.bhc{color:var(--red)}
+.tools.stk{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 0 6px}
+.qres{margin:-2px 0 10px;font-weight:700}
 .sbox{flex:1;position:relative;display:flex;align-items:center}
 .sbox .i{position:absolute;left:13px;color:var(--soft);pointer-events:none}
 .sbox input{padding-left:40px;width:100%;transition:border-color .15s,box-shadow .15s}
@@ -306,6 +308,11 @@ const GRP=[['deg','La hadal maanta','var(--red)','urgent'],['flag','Talo ama dig
 const grpOf=(s,tot)=>{const m=tot-s.done.length;if(s.deg.length)return 'deg';if(s.talo||s.dig.length)return 'flag';if(tot&&!s.done.length)return 'none';if(m>2)return 'behind';if(m>0)return 'some';return 'ok'};
 let openG={deg:1,flag:1,none:1,behind:0,some:0,ok:0};
 function dots(s,cols){return `<span class="dots">${cols.map(c=>`<i class="${s.done.includes(c[0])?'on':''}" title="${kName(c[1],c[2])}">${c[2]}</i>`).join('')}</span>`}
+const AR={'ا':'a','أ':'a','إ':'a','آ':'a','ب':'b','ت':'t','ث':'t','ج':'j','ح':'h','خ':'h','د':'t','ذ':'t','ر':'r','ز':'s','س':'s','ش':'s','ص':'s','ض':'t','ط':'t','ظ':'t','ع':'','غ':'k','ف':'f','ق':'k','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'','و':'w','ي':'y','ى':'a','ء':'','ئ':'y','ؤ':'w'};
+const skel=t=>{t=String(t).toLowerCase().replace(/[ً-ٰٟ]/g,'');let o='';for(const ch of t)o+=ch in AR?AR[ch]:ch;
+ return o.replace(/kh/g,'h').replace(/sh/g,'s').replace(/dh/g,'t').replace(/x/g,'h').replace(/[dt]/g,'t').replace(/[gqk]/g,'k').replace(/[sz]/g,'s').replace(/[c'’`]/g,'').replace(/[aeiouwy]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/(.)\1+/g,'$1')};
+const normA=t=>String(t).toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function hit(s,q){const t=normA(s.n+' '+s.em.join(' ')+' '+(s.f||''));if(t.includes(normA(q)))return true;const k=skel(q).replace(/ /g,'');return k.length>=2&&skel(s.n).replace(/ /g,'').includes(k)}
 function teacher(){view=null;main.className='wide';const cols=D.meta.cols||[],tot=cols.length,ALL=D.students;
  const FS=[...new Set(ALL.map(s=>s.f))].sort((a,b)=>(!a)-(!b)||a.localeCompare(b));const fl=f=>f||'Fasal la’aan';
  const FL={all:'',full:I('ok',16)+' Kuwa buuxiyay dhammaan kulamada',behind:I('down',16)+' Kuwa ka dambeeya (3+ kulan maqan)',flag:I('flag',16)+' Kuwa leh talo ama digniin'};
@@ -315,7 +322,7 @@ function teacher(){view=null;main.className='wide';const cols=D.meta.cols||[],to
  const pct=pc(base);
  const behind=base.filter(s=>tot-s.done.length>2).length,flag=base.filter(s=>s.talo||s.dig.length||s.deg.length).length;
  const full=base.filter(s=>tot&&s.done.length===tot).length,news=base.filter(s=>s.tl&&s.tl.length&&s.tl[s.tl.length-1][1]==='arday').length;
- const L=base.filter(fOk).filter(s=>!q||(s.n+' '+s.em.join(' ')).toLowerCase().includes(q));
+ const L=(q?ALL:base).filter(fOk).filter(s=>!q||hit(s,q));
  const byG={};L.forEach(s=>{(byG[grpOf(s,tot)]=byG[grpOf(s,tot)]||[]).push(s)});
  const card=s=>{const t=tStatus(s,tot),p=tot?Math.round(100*s.done.length/tot):0,nw=s.tl&&s.tl.length&&s.tl[s.tl.length-1][1]==='arday';
   return `<button class="st2" type="button" data-i="${ALL.indexOf(s)}" style="--c:${t[1]}"><span class="nm">${nm(s.n)}${s.list?'':' <small class="small">(liiska kuma jiro)</small>'}</span><span class="pc">${s.done.length}/${tot}</span>
@@ -325,15 +332,15 @@ function teacher(){view=null;main.className='wide';const cols=D.meta.cols||[],to
  const classes=FS.map(f=>{const a=ALL.filter(s=>s.f===f);return {f,n:a.length,p:pc(a),ok:a.filter(s=>tot&&s.done.length===tot).length,bh:a.filter(s=>tot-s.done.length>2).length}});
  main.innerHTML=`<div class="thead"><div><h2>Dashboard-ka macallinka</h2><p class="small" style="margin:4px 0 0">${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)} · 15-kii daqiiqoba mar</p></div><button class="btn line" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
  <div class="seg">${[['all','Dhammaan']].concat(FS.map(f=>[f,fl(f)])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'||!k?'':'ar'}">${esc(t)}</bdi> <small>(${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length})</small></button>`).join('')}</div>
+ <div class="tools stk"><label class="sbox">${I('search',18)}<input id="q" type="search" placeholder="Raadi arday: magac (Carabi ama Soomaali) ama Gmail…" value="${esc(q)}" aria-label="Raadi"></label></div>${q?`<p class="small qres">${L.length} arday ayaa la helay</p>`:''}${q?'':`
  <div class="kpis">
   <button type="button" class="kpi" data-f="all" aria-pressed="${flt==='all'}"><span class="ic">${I('users',20)}</span><b>${base.length}</b><span>Arday</span></button>
   <button type="button" class="kpi" data-f="full" aria-pressed="${flt==='full'}"><span class="ic">${I('trend',20)}</span><b>${pct}%</b><span>Buuxinta · ${full} dhammeeyay</span><span class="pb"><span style="width:${pct}%"></span></span></button>
   <button type="button" class="kpi ${behind?'warn':''}" data-f="behind" aria-pressed="${flt==='behind'}"><span class="ic">${I('clock',20)}</span><b>${behind}</b><span>Ka dambeeya (3+)</span></button>
   <button type="button" class="kpi ${flag?'warn':''}" data-f="flag" aria-pressed="${flt==='flag'}"><span class="ic">${I('msg',20)}</span><b>${flag}</b><span>Talo / digniin${news?` · <i class="nb">${I('bell',12)} ${news}</i>`:''}</span></button></div>
  ${cls==='all'&&classes.length>1?`<section class="card"><h3 class="h3i">${I('grad',20)} Fasallada</h3><div class="cls2">${classes.map(c=>`<button type="button" class="crow2" data-c="${esc(c.f)}"><span class="${c.f?'ar':''}" dir="auto">${esc(fl(c.f))}</span><span class="pb big"><span style="width:${c.p}%"></span></span><b>${c.p}%</b><small>${c.n} arday · <i class="okc">${I('ok',12)} ${c.ok}</i> · <i class="bhc">${I('down',12)} ${c.bh}</i></small></button>`).join('')}</div></section>`:''}
- ${flt!=='all'?`<div class="fnote"><span>${FL[flt]} (${L.length})</span><button type="button" id="fx">${I('x',15)} Dhammaan tus</button></div>`:''}
- <div class="tools"><label class="sbox">${I('search',18)}<input id="q" type="search" placeholder="Raadi magac ama Gmail…" value="${esc(q)}" aria-label="Raadi"></label></div>
- <div id="lst">${L.length?GRP.filter(g=>byG[g[0]]).map(([k,t,c,ic])=>`<details class="grp" data-g="${k}" ${openG[k]||q||flt!=='all'?'open':''} style="--c:${c}"><summary><span class="gt"><span class="gi">${I(ic,18)}</span>${t}</span><span class="gr"><span class="cnt">${byG[k].length}</span><span class="chev">${I('chev',18)}</span></span></summary><div class="grid2">${byG[k].sort((a,b)=>a.done.length-b.done.length||a.n.localeCompare(b.n)).map(card).join('')}</div></details>`).join(''):'<p class="empty">Arday lama helin.</p>'}</div>
+ `}${flt!=='all'?`<div class="fnote"><span>${FL[flt]} (${L.length})</span><button type="button" id="fx">${I('x',15)} Dhammaan tus</button></div>`:''}
+  <div id="lst">${L.length?GRP.filter(g=>byG[g[0]]).map(([k,t,c,ic])=>`<details class="grp" data-g="${k}" ${openG[k]||q||flt!=='all'?'open':''} style="--c:${c}"><summary><span class="gt"><span class="gi">${I(ic,18)}</span>${t}</span><span class="gr"><span class="cnt">${byG[k].length}</span><span class="chev">${I('chev',18)}</span></span></summary><div class="grid2">${byG[k].sort((a,b)=>a.done.length-b.done.length||a.n.localeCompare(b.n)).map(card).join('')}</div></details>`).join(''):'<p class="empty">Arday lama helin.</p>'}</div>
  <footer>Ardaydu ma arkaan talo, digniin, ama xogta arday kale.</footer>`;
  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;teacher();window.scrollTo(0,0)});
  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=flt===b.dataset.f?'all':b.dataset.f;teacher();const l=document.getElementById('lst');if(l&&flt!=='all')l.scrollIntoView({behavior:'smooth',block:'start'})});
