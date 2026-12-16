@@ -12,11 +12,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;600;700&family=Cairo:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0d1f3a);--card:light-dark(#fff,#13294a);--ink:light-dark(#13315c,#eef2f8);--soft:light-dark(#4b5b72,#b3c0d3);--navy:#13315c;--gold:#d9a62e;--green:light-dark(#1e7a46,#5cc48a);--amber:light-dark(#a77810,#f3c64d);--red:light-dark(#b3362a,#f2a197);--line:light-dark(#e6dcc5,#27416a);--tint:light-dark(#f2ead6,#162d50);--goldtx:light-dark(#a77810,#f3c64d);--bar1:light-dark(#b9c2cf,#5b6f8f);--bar2:light-dark(#13315c,#f3c64d)}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;margin:0;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Cairo,system-ui,-apple-system,sans-serif;margin:0;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.15;margin:0}
 button,input{font:inherit;color:inherit}
 nav{position:sticky;top:0;z-index:20;background:#0f284c;color:#fff;padding:10px max(4vw,14px);padding-top:max(10px,env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px}
@@ -49,7 +49,7 @@ main{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 48px}
 .ring b small{display:block;font:600 11.5px Inter,sans-serif;color:var(--soft);margin-top:-30px}
 .hello h2{font-size:26px;overflow-wrap:anywhere}
 .chip{display:inline-block;background:var(--tint);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;margin:6px 0}
-.ar{font-family:"Noto Naskh Arabic","Geeza Pro",Tahoma,serif}
+.ar{font-family:Cairo,"Geeza Pro",Tahoma,sans-serif}
 .msg{margin:8px 0 0;font-weight:600}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .k{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:9px 11px;background:var(--card)}
@@ -192,6 +192,7 @@ details.grp[open] .chev{transform:rotate(180deg)}
 .st2:hover{border-color:var(--gold);border-top-color:var(--c);transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(19,49,92,.55)}
 .st2:active{background:var(--tint);border-color:var(--navy);border-top-color:var(--c);transform:scale(.985)}
 .tags em{display:inline-flex;align-items:center;gap:4px}
+
 .tags em.a{background:light-dark(#fff3d6,#3d2c10);color:var(--goldtx)}
 @media(hover:none){.kpi:hover,.st2:hover{transform:none;box-shadow:none}.kpi:not([aria-pressed=true]):hover,.st2:hover{border-color:var(--line)}.st2:hover{border-top-color:var(--c)}.seg button:not([aria-pressed=true]):hover,.btn.line:hover,details.grp>summary:hover{background:var(--card)}}
 .st2:active{background:var(--tint);border-color:var(--navy);border-top-color:var(--c)}
@@ -320,7 +321,7 @@ function teacher(){view=null;main.className='wide';const cols=D.meta.cols||[],to
   return `<button class="st2" type="button" data-i="${ALL.indexOf(s)}" style="--c:${t[1]}"><span class="nm">${nm(s.n)}${s.list?'':' <small class="small">(liiska kuma jiro)</small>'}</span><span class="pc">${s.done.length}/${tot}</span>
   <span class="ln"><span class="chip2 ${s.f?'ar':''}" dir="auto">${esc(fl(s.f))}</span>${dots(s,cols)}</span>
   <span class="pb"><span style="width:${p}%"></span></span>
-  ${s.talo||s.dig.length||s.deg.length||nw||!s.em.length||(s.tl&&s.tl.length)?`<span class="tags">${s.deg.length?`<em class="r">${I('urgent',13)} Erayo culus</em>`:''}${s.dig.length?`<em class="a">${I('alert',13)} Digniin</em>`:''}${s.talo?`<em class="a">${I('flag',13)} Talo ${s.talo}</em>`:''}${nw?`<em class="g">${I('bell',13)} Jawaab cusub</em>`:s.tl&&s.tl.length?`<em>${I('msg',13)} ${s.tl.length}</em>`:''}${s.em.length?'':`<em>${I('mail',13)} Gmail la’aan</em>`}</span>`:''}</button>`};
+  ${s.talo||s.dig.length||s.deg.length||nw||!s.em.length||(s.tl&&s.tl.length)?`<span class="tags">${s.deg.length?`<em class="r">${I('urgent',13)} Erayo culus</em>`:''}${s.dig.length?`<em class="r">${I('alert',13)} Digniin</em>`:''}${s.talo?`<em class="a">${I('flag',13)} Talo ${s.talo}</em>`:''}${nw?`<em class="g">${I('bell',13)} Jawaab cusub</em>`:s.tl&&s.tl.length?`<em>${I('msg',13)} ${s.tl.length}</em>`:''}${s.em.length?'':`<em>${I('mail',13)} Gmail la’aan</em>`}</span>`:''}</button>`};
  const classes=FS.map(f=>{const a=ALL.filter(s=>s.f===f);return {f,n:a.length,p:pc(a),ok:a.filter(s=>tot&&s.done.length===tot).length,bh:a.filter(s=>tot-s.done.length>2).length}});
  main.innerHTML=`<div class="thead"><div><h2>Dashboard-ka macallinka</h2><p class="small" style="margin:4px 0 0">${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)} · 15-kii daqiiqoba mar</p></div><button class="btn line" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
  <div class="seg">${[['all','Dhammaan']].concat(FS.map(f=>[f,fl(f)])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'||!k?'':'ar'}">${esc(t)}</bdi> <small>(${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length})</small></button>`).join('')}</div>
