@@ -111,6 +111,41 @@ details[open] summary::after{content:"－"}
 .talo.hi{border:2px solid var(--gold)}
 .sugg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .sugg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+/* dashboard */
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.thead h2{font-size:30px}
+.kpi{display:flex;flex-direction:column;align-items:center;gap:2px}
+.kpi .ic{font-size:18px}
+.kpi .pb{width:80%;margin-top:6px}
+.pb{display:block;height:7px;background:var(--tint);border-radius:99px;overflow:hidden}
+.pb>span{display:block;height:100%;background:var(--gold);border-radius:99px}
+.pb.big{height:12px}
+.cls2{display:grid;gap:8px}
+.crow2{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;grid-template-areas:"n b p" ". s s";gap:4px 10px;align-items:center;width:100%;background:none;border:0;padding:8px 4px;border-radius:10px;cursor:pointer;text-align:left}
+.crow2:hover{background:var(--tint)}
+.crow2>span:first-child{grid-area:n;font-weight:700;font-size:15px}
+.crow2 .pb{grid-area:b}.crow2 b{grid-area:p;text-align:right}.crow2 small{grid-area:s;color:var(--soft);font-size:12.5px;font-weight:600}
+details.grp{background:none;border:0;margin:0 0 10px}
+details.grp>summary{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:11px 14px;font-size:16px}
+details.grp>summary::after{content:none}
+.cnt{background:var(--c);color:#fff;border-radius:99px;padding:1px 10px;font-size:13px;min-width:28px;text-align:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;margin-top:8px}
+.st2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;width:100%;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:11px 13px}
+.st2:hover{box-shadow:0 4px 14px -8px rgba(0,0,0,.35)}
+.st2:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.st2 .nm{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.st2 .pc{font:700 15px Lora,serif;color:var(--c)}
+.st2 .ln,.st2 .pb,.st2 .tags{grid-column:1/-1}
+.st2 .ln{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip2{background:var(--tint);border-radius:99px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.dots{display:inline-flex;gap:4px;flex-wrap:wrap}
+.dots i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:1.5px solid var(--line);color:var(--soft)}
+.dots i.on{background:var(--green);border-color:var(--green);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags em{font-style:normal;font-size:12px;font-weight:700;background:var(--tint);border-radius:99px;padding:2px 8px}
+.tags em.r{background:light-dark(#fdeceb,#4a1f1f);color:var(--red)}
+.tags em.g{background:light-dark(#fff3d6,#3d2c10);color:var(--goldtx)}
+@media(min-width:900px){main.wide{max-width:1180px}}
 footer{text-align:center;color:var(--soft);font-size:12.5px;padding:8px 0 0}
 @media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hello{flex-direction:column;text-align:center}}
 </style>
@@ -186,7 +221,7 @@ async function sendTalo(btn,body,after){const ta=btn.closest('.talo').querySelec
  btn.disabled=true;msg.textContent='Waa la dirayaa…';try{const r=await api({...body,text});if(!r||!r.ok)throw 0;D=r;after()}catch(e){btn.disabled=false;msg.textContent='Lama dirin. Isku day mar kale.'}}
 
 /* ---------- ARDAYGA ---------- */
-function student(keep){const cols=D.meta.cols||[];
+function student(keep){main.className='';const cols=D.meta.cols||[];
  main.innerHTML=D.students.map((s,si)=>{const done=s.done.length,tot=cols.length,p=tot?done/tot:0,[st,c]=status(done,tot);
   return `<section class="card"><div class="hello"><div class="ring">${ringSvg(p)}<b>${done}/${tot}</b></div><div><p class="small" style="margin:0">Ku soo dhowow</p><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><p class="msg" style="color:${c}">${st}</p><p class="small" style="margin:4px 0 0">Kulamada furan: ${tot} · Waad buuxisay: ${done}</p></div></div>${(()=>{const nx=cols.find(c=>!s.done.includes(c[0])&&fUrl(c[0]));return nx?`<a class="btn gold" style="width:100%;margin-top:14px;font-size:17px;padding:14px" href="${fUrl(nx[0])}" target="_blank" rel="noopener">✍️ Buuxi ${kName(nx[1],nx[2])}</a><p class="small" style="text-align:center;margin:6px 0 0">Ku buuxi isla Gmail-kan, kadib riix <b>Submit</b>. Halkan wuxuu ka muuqanayaa 15 daqiiqo gudahood.</p>`:tot&&done>=tot?'<p class="msg" style="text-align:center;color:var(--green);margin-top:12px">🎉 Mashaa Allaah! Kulamada furan oo dhan waad buuxisay.</p>':''})()}</section>
   ${s.tl&&s.tl.length?`<section class="card talo hi" data-i="${si}"><h3>💬 Talada macallinka</h3><p class="small" style="margin:-4px 0 10px">Fariimahan adiga iyo macallinka oo keliya ayaa arka.</p>${thread(s.tl,'arday')}<textarea aria-label="Ka jawaab macallinka" placeholder="Ka jawaab macallinka…" maxlength="2000"></textarea><div class="row"><button class="btn gold" type="button" data-send="${si}">Dir jawaabta</button><span class="err"></span></div></section>`:''}
@@ -202,31 +237,47 @@ function student(keep){const cols=D.meta.cols||[];
 
 /* ---------- MACALLINKA ---------- */
 function tStatus(s,tot){if(s.deg.length)return['🚨 La hadal maanta','var(--red)',0];const m=tot-s.done.length;if(!tot)return['—','var(--soft)',4];if(m===0)return['✅ Wuu la socdaa','var(--green)',4];if(m<=2)return['🟡 Wax yar','var(--amber)',3];if(!s.done.length)return['⚪ Ma bilaabin','var(--soft)',1];return['🔴 Ka dambeeya','var(--red)',2]}
-function teacher(){view=null;const cols=D.meta.cols||[],tot=cols.length,ALL=D.students;
+const GRP=[['deg','🚨 La hadal maanta','var(--red)'],['flag','⚑ Talo ama digniin','var(--amber)'],['none','⚪ Weli ma bilaabin','var(--soft)'],['behind','🔴 Ka dambeeya (3+ maqan)','var(--red)'],['some','🟡 Wax yar ka dambeeya','var(--amber)'],['ok','✅ La socda','var(--green)']];
+const grpOf=(s,tot)=>{const m=tot-s.done.length;if(s.deg.length)return 'deg';if(s.talo||s.dig.length)return 'flag';if(tot&&!s.done.length)return 'none';if(m>2)return 'behind';if(m>0)return 'some';return 'ok'};
+let openG={deg:1,flag:1,none:1,behind:0,some:0,ok:0};
+function dots(s,cols){return `<span class="dots">${cols.map(c=>`<i class="${s.done.includes(c[0])?'on':''}" title="${kName(c[1],c[2])}">${c[2]}</i>`).join('')}</span>`}
+function teacher(){view=null;main.className='wide';const cols=D.meta.cols||[],tot=cols.length,ALL=D.students;
  const FS=[...new Set(ALL.map(s=>s.f))].sort((a,b)=>(!a)-(!b)||a.localeCompare(b));const fl=f=>f||'Fasal la’aan';
  const FL={all:'',full:'✅ Kuwa buuxiyay dhammaan kulamada',behind:'🔴 Kuwa ka dambeeya (3+ kulan maqan)',flag:'⚑ Kuwa leh talo ama digniin'};
  const fOk=s=>flt==='full'?tot&&s.done.length===tot:flt==='behind'?tot-s.done.length>2:flt==='flag'?(s.talo||s.dig.length||s.deg.length):true;
  const base=ALL.filter(s=>cls==='all'||s.f===cls);
- const pct=base.length&&tot?Math.round(100*base.reduce((a,s)=>a+s.done.length,0)/(base.length*tot)):0;
- const behind=base.filter(s=>tot-s.done.length>2).length,flag=base.filter(s=>s.talo||s.dig.length||s.deg.length).length,urg=base.filter(s=>s.deg.length);
- const full=base.filter(s=>tot&&s.done.length===tot).length;
- const L=base.filter(fOk).filter(s=>!q||(s.n+' '+s.em.join(' ')).toLowerCase().includes(q)).map(s=>({s,t:tStatus(s,tot)})).sort((a,b)=>a.t[2]-b.t[2]||a.s.done.length-b.s.done.length||a.s.n.localeCompare(b.s.n));
- main.innerHTML=`<h2 style="font-size:28px">Dashboard-ka macallinka</h2><p class="lead">Fasallada oo dhan · ${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)}</p>
+ const pc=a=>a.length&&tot?Math.round(100*a.reduce((x,s)=>x+s.done.length,0)/(a.length*tot)):0;
+ const pct=pc(base);
+ const behind=base.filter(s=>tot-s.done.length>2).length,flag=base.filter(s=>s.talo||s.dig.length||s.deg.length).length;
+ const full=base.filter(s=>tot&&s.done.length===tot).length,news=base.filter(s=>s.tl&&s.tl.length&&s.tl[s.tl.length-1][1]==='arday').length;
+ const L=base.filter(fOk).filter(s=>!q||(s.n+' '+s.em.join(' ')).toLowerCase().includes(q));
+ const byG={};L.forEach(s=>{(byG[grpOf(s,tot)]=byG[grpOf(s,tot)]||[]).push(s)});
+ const card=s=>{const t=tStatus(s,tot),p=tot?Math.round(100*s.done.length/tot):0,nw=s.tl&&s.tl.length&&s.tl[s.tl.length-1][1]==='arday';
+  return `<button class="st2" type="button" data-i="${ALL.indexOf(s)}" style="--c:${t[1]}"><span class="nm">${nm(s.n)}${s.list?'':' <small class="small">(liiska kuma jiro)</small>'}</span><span class="pc">${s.done.length}/${tot}</span>
+  <span class="ln"><span class="chip2 ${s.f?'ar':''}" dir="auto">${esc(fl(s.f))}</span>${dots(s,cols)}</span>
+  <span class="pb"><span style="width:${p}%"></span></span>
+  ${s.talo||s.dig.length||s.deg.length||nw||!s.em.length||(s.tl&&s.tl.length)?`<span class="tags">${s.deg.length?'<em class="r">🚨 Erayo culus</em>':''}${s.dig.length?'<em>⚠ Digniin</em>':''}${s.talo?`<em>⚑ Talo ${s.talo}</em>`:''}${nw?'<em class="g">🔔 Jawaab cusub</em>':s.tl&&s.tl.length?`<em>💬 ${s.tl.length}</em>`:''}${s.em.length?'':'<em>✉ Gmail la’aan</em>'}</span>`:''}</button>`};
+ const classes=FS.map(f=>{const a=ALL.filter(s=>s.f===f);return {f,n:a.length,p:pc(a),ok:a.filter(s=>tot&&s.done.length===tot).length,bh:a.filter(s=>tot-s.done.length>2).length}});
+ main.innerHTML=`<div class="thead"><div><h2>Dashboard-ka macallinka</h2><p class="small" style="margin:4px 0 0">${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)} · 15-kii daqiiqoba mar</p></div><button class="btn line" id="rf" type="button">↻ Cusboonaysii</button></div>
  <div class="seg">${[['all','Dhammaan']].concat(FS.map(f=>[f,fl(f)])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'||!k?'':'ar'}">${esc(t)}</bdi> <small>(${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length})</small></button>`).join('')}</div>
- <div class="kpis"><button type="button" class="kpi" data-f="all" aria-pressed="${flt==='all'}"><b>${base.length}</b><span>arday</span></button><button type="button" class="kpi" data-f="full" aria-pressed="${flt==='full'}"><b>${pct}%</b><span>buuxinta · ${full} dhammeeyay</span></button><button type="button" class="kpi ${behind?'warn':''}" data-f="behind" aria-pressed="${flt==='behind'}"><b>${behind}</b><span>ka dambeeya (3+)</span></button><button type="button" class="kpi ${flag?'warn':''}" data-f="flag" aria-pressed="${flt==='flag'}"><b>${flag}</b><span>talo / digniin</span></button></div>
- ${flt!=='all'?`<div class="fnote"><span>${FL[flt]} (${base.filter(fOk).length})</span><button type="button" id="fx">✕ Dhammaan tus</button></div>`:''}
- ${urg.length?`<div class="alarm"><b>🚨 La hadal maanta:</b> ${urg.map(s=>nm(s.n)).join('، ')}</div>`:''}
- <div class="tools"><input id="q" type="search" placeholder="Raadi magac ama Gmail…" value="${esc(q)}" aria-label="Raadi"><button class="btn line" id="rf" type="button" aria-label="Cusboonaysii">↻</button></div>
- <div id="lst">${L.length?L.map(({s,t},i)=>{const miss=cols.filter(c=>!s.done.includes(c[0])).map(c=>'K'+c[2]);
-  return `<button class="st" type="button" data-i="${ALL.indexOf(s)}" style="--c:${t[1]}"><b>${nm(s.n)}${s.list?'':' <small class="small">(liiska kuma jiro)</small>'}</b><span class="s">${t[0]}</span><span class="meta"><span class="${s.f?'ar':''}" dir="auto">${esc(fl(s.f))}</span><span>${s.done.length}/${tot}</span>${miss.length?`<span>Maqan: ${miss.join(', ')}</span>`:''}${s.talo?`<span>⚑ Talo ${s.talo}</span>`:''}${s.dig.length||s.deg.length?'<span>⚠ Digniin</span>':''}${s.em.length?'':'<span>✉ Gmail la’aan</span>'}${s.tl&&s.tl.length?(s.tl[s.tl.length-1][1]==='arday'?'<span style="color:var(--goldtx)">🔔 Jawaab cusub</span>':`<span>💬 ${s.tl.length}</span>`):''}</span></button>`}).join(''):'<p class="empty">Arday lama helin.</p>'}</div>
+ <div class="kpis">
+  <button type="button" class="kpi" data-f="all" aria-pressed="${flt==='all'}"><span class="ic">👥</span><b>${base.length}</b><span>Arday</span></button>
+  <button type="button" class="kpi" data-f="full" aria-pressed="${flt==='full'}"><span class="ic">📈</span><b>${pct}%</b><span>Buuxinta · ${full} dhammeeyay</span><span class="pb"><span style="width:${pct}%"></span></span></button>
+  <button type="button" class="kpi ${behind?'warn':''}" data-f="behind" aria-pressed="${flt==='behind'}"><span class="ic">⏳</span><b>${behind}</b><span>Ka dambeeya (3+)</span></button>
+  <button type="button" class="kpi ${flag?'warn':''}" data-f="flag" aria-pressed="${flt==='flag'}"><span class="ic">💬</span><b>${flag}</b><span>Talo / digniin${news?` · 🔔 ${news}`:''}</span></button></div>
+ ${cls==='all'&&classes.length>1?`<section class="card"><h3>Fasallada</h3><div class="cls2">${classes.map(c=>`<button type="button" class="crow2" data-c="${esc(c.f)}"><span class="${c.f?'ar':''}" dir="auto">${esc(fl(c.f))}</span><span class="pb big"><span style="width:${c.p}%"></span></span><b>${c.p}%</b><small>${c.n} arday · ✅ ${c.ok} · 🔴 ${c.bh}</small></button>`).join('')}</div></section>`:''}
+ ${flt!=='all'?`<div class="fnote"><span>${FL[flt]} (${L.length})</span><button type="button" id="fx">✕ Dhammaan tus</button></div>`:''}
+ <div class="tools"><input id="q" type="search" placeholder="🔍 Raadi magac ama Gmail…" value="${esc(q)}" aria-label="Raadi"></div>
+ <div id="lst">${L.length?GRP.filter(g=>byG[g[0]]).map(([k,t,c])=>`<details class="grp" data-g="${k}" ${openG[k]||q||flt!=='all'?'open':''} style="--c:${c}"><summary><span>${t}</span><span class="cnt">${byG[k].length}</span></summary><div class="grid2">${byG[k].sort((a,b)=>a.done.length-b.done.length||a.n.localeCompare(b.n)).map(card).join('')}</div></details>`).join(''):'<p class="empty">Arday lama helin.</p>'}</div>
  <footer>Ardaydu ma arkaan talo, digniin, ama xogta arday kale.</footer>`;
- main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;teacher()});
+ main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;teacher();window.scrollTo(0,0)});
  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=flt===b.dataset.f?'all':b.dataset.f;teacher();const l=document.getElementById('lst');if(l&&flt!=='all')l.scrollIntoView({behavior:'smooth',block:'start'})});
+ main.querySelectorAll('details.grp').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open?1:0});
  const fx=document.getElementById('fx');if(fx)fx.onclick=()=>{flt='all';teacher()};
  document.getElementById('rf').onclick=load;
  const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;teacher();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
  document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tDetail(+b.dataset.i)}}
-function tDetail(i,keep){const s=D.students[i],cols=D.meta.cols||[],tot=cols.length,t=tStatus(s,tot);view=i;if(!keep)history.pushState({d:1},'');
+function tDetail(i,keep){main.className='';const s=D.students[i],cols=D.meta.cols||[],tot=cols.length,t=tStatus(s,tot);view=i;if(!keep)history.pushState({d:1},'');
  main.innerHTML=`<button class="back" id="bk" type="button">← Ardayda oo dhan</button>
  <section class="card"><div class="hello"><div class="ring">${ringSvg(tot?s.done.length/tot:0)}<b>${s.done.length}/${tot}</b></div><div><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><p class="msg" style="color:${t[1]}">${t[0]}</p><p class="small" style="margin:4px 0 0">${s.em.length?esc(s.em.join(', ')):'Gmail lama xirin: ardaygu app-ka ma geli karo. Ku dar "Isku-xir magacyada" ama "Ardayda dheeraadka".'}</p></div></div></section>
  ${s.deg.length||s.dig.length||s.talo?`<div class="flag">${s.deg.length?`<p style="margin:0 0 4px"><b style="color:var(--red)">🚨 Erayo culus:</b> ${esc(s.deg.join(', '))}</p>`:''}${s.dig.length?`<p style="margin:0 0 4px"><b>⚠ Erayada digniinta:</b> ${esc(s.dig.join(', '))}</p>`:''}${s.talo?`<p style="margin:0"><b>⚑ Talo:</b> ${s.talo} jawaabood ayaa la calaamadiyay</p>`:''}</div>`:''}
