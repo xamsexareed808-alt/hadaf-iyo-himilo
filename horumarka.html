@@ -206,6 +206,9 @@ details.grp[open] .chev{transform:rotate(180deg)}
 .cqs{display:grid;gap:2px}.cq{display:grid;grid-template-columns:minmax(120px,190px) 1fr 30px;gap:10px;align-items:center;background:none;border:0;border-radius:10px;padding:6px 4px;cursor:pointer;text-align:left;font-size:13.5px;font-weight:600}
 .cq .pb>span{background:var(--red)}.cq b{text-align:right}.cq:hover{background:var(--tint)}.cq[aria-pressed=true]{background:var(--sel);color:var(--selt)}
 .tags em.h{background:light-dark(#eaf4ec,#173a28);color:var(--green)}
+.pvb{margin:0 0 12px 10px;display:inline-flex;gap:6px;align-items:center}
+main button:disabled,main textarea:disabled,main input:disabled{opacity:.55;cursor:not-allowed}
+.pvbar{position:sticky;top:8px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--navy,#1F3A5F);color:#fff;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px}.pvbar .btn{padding:8px 14px}
 .hbig{display:flex;gap:12px;align-items:center;margin-top:8px}.hbig .he{font-size:38px;width:60px;height:60px;display:grid;place-items:center;background:var(--tint);border-radius:16px;flex:none}.hbig b{font:700 21px Lora,serif}
 .hchips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hchips2 span{font-size:13px;font-weight:600;background:var(--tint);border-radius:99px;padding:3px 10px}
 .hmain{font-size:17px;margin:8px 0 0}.hq{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--tint);border-radius:8px;font-style:italic}
@@ -381,7 +384,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
  const qi=document.getElementById('q');const go=()=>{clearTimeout(qT);qT=setTimeout(()=>{qv=qi.value;const nq=qv.trim().replace(/\s+/g,' ').toLowerCase();if(nq!==q){q=nq;teacher(1)}},250)};qi.oninput=e=>{qv=qi.value;if(!e.isComposing)go()};qi.addEventListener('compositionend',go);
  document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tDetail(+b.dataset.i)}}
 function tDetail(i,keep){main.className='';const s=D.students[i],cols=D.meta.cols||[],tot=cols.length,t=tStatus(s,tot);view=i;if(!keep)history.pushState({d:1},'');
- main.innerHTML=`<button class="back" id="bk" type="button">← Ardayda oo dhan</button>
+ main.innerHTML=`<button class="back" id="bk" type="button">← Ardayda oo dhan</button><button class="btn line pvb" id="pv" type="button">${I('eye',18)} U eeg sida ardaygu u arko</button>
  <section class="card"><div class="hello"><div class="ring">${ringSvg(tot?s.done.length/tot:0)}<b>${s.done.length}/${tot}</b></div><div><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><p class="msg" style="color:${t[1]}">${t[0]}</p><p class="small" style="margin:4px 0 0">${s.em.length?esc(s.em.join(', ')):'Gmail lama xirin: ardaygu app-ka ma geli karo. Ku dar "Isku-xir magacyada" ama "Ardayda dheeraadka".'}</p></div></div></section>
  ${s.deg.length||s.dig.length||s.talo?`<div class="flag">${s.deg.length?`<p style="margin:0 0 4px"><b style="color:var(--red)">🚨 Erayo culus:</b> ${esc(s.deg.join(', '))}</p>`:''}${s.dig.length?`<p style="margin:0 0 4px"><b>⚠ Erayada digniinta:</b> ${esc(s.dig.join(', '))}</p>`:''}${s.talo?`<p style="margin:0"><b>⚑ Talo:</b> ${s.talo} jawaabood ayaa la calaamadiyay</p>`:''}</div>`:''}
  ${s.hd?`<section class="card"><h3 class="h3i">${I('flag',20)} Hadafka iyo caqabadaha</h3>${s.hd.h?`<p class="hmain">${HDI[s.hd.h]||'⭐'} <b>${esc(s.hd.h)}</b>${s.hd.o.length?` <span class="small">· ${esc(s.hd.o.join(', '))}</span>`:''}</p>`:''}${s.hd.w?`<blockquote class="hq">“${esc(s.hd.w)}”</blockquote>`:''}${s.hd.c.length?`<p class="small" style="margin:8px 0 4px;font-weight:700">Caqabadaha:</p><div class="tags">${s.hd.c.map(c=>`<em class="r">${esc(c)}</em>`).join('')}</div>`:''}${s.hd.m?`<p class="small" style="margin:8px 0 0"><b>Qoraalkaaga:</b> ${esc(s.hd.m)}</p>`:''}</section>`:''}
@@ -390,10 +393,15 @@ function tDetail(i,keep){main.className='';const s=D.students[i],cols=D.meta.col
  <section class="card"><h3>Kulamada</h3>${tot?kulanGrid(s,cols):'<p class="small">Weli kulan lama furin.</p>'}</section>
  <section class="card"><h3>Koritaanka</h3>${growth(s,D.meta.cabQ)}</section>
  <section class="card"><h3>Jawaabaha (${s.ans.length})</h3>${answers(s.ans,cols)}</section>`;
- if(!keep)window.scrollTo(0,0);document.getElementById('bk').onclick=()=>history.back();
+ if(!keep)window.scrollTo(0,0);document.getElementById('bk').onclick=()=>history.back();document.getElementById('pv').onclick=()=>preview(i);
  const ta=main.querySelector('.talo textarea');main.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{ta.value=(ta.value?ta.value+'\n':'')+SUG[+b.dataset.sg];ta.focus()});
  const key=s.f+'|'+s.n;document.getElementById('tSend').onclick=e=>sendTalo(e.currentTarget,{action:'talo',key},()=>{const j=D.students.findIndex(x=>x.f+'|'+x.n===key);if(j>=0){tDetail(j,'sent');const c=main.querySelector('.talo');if(c)c.scrollIntoView({block:'start'})}else teacher()})}
-addEventListener('popstate',()=>{if(D&&D.role==='macallin'&&view!=null)teacher()});
+function preview(i){const T=D,s=T.students[i];
+ D={...T,role:'arday',_T:T,students:[{tl:s.tl||[],f:s.f,n:s.n,done:s.done,cab:s.cab,ans:s.ans.map(a=>a.slice(0,4)),wa:s.wa||'',hd:s.hd?{h:s.hd.h,o:s.hd.o,c:s.hd.c,w:s.hd.w}:null}]};
+ student();main.insertAdjacentHTML('afterbegin',`<div class="pvbar"><span>${I('eye',18)} Waxaad u eegaysaa sida <b>${nm(s.n)}</b> u arko. Badhamada halkan ma shaqeeyaan.</span><button class="btn gold" id="pvx" type="button">← Ku noqo</button></div>`);
+ main.querySelectorAll('textarea,input,button:not(#pvx)').forEach(x=>x.disabled=true);window.scrollTo(0,0);
+ document.getElementById('pvx').onclick=()=>{D=T;tDetail(i,1);window.scrollTo(0,0)}}
+addEventListener('popstate',()=>{if(D&&D._T){D=D._T;teacher();return}if(D&&D.role==='macallin'&&view!=null)teacher()});
 
 function start(){HHFB.onUser(onUser)}
 if(window.HHFB)start();else addEventListener('hhfb-ready',start,{once:true});
