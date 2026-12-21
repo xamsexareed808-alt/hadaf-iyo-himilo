@@ -189,6 +189,18 @@ footer dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:480px){.btns .btn{flex:1 1 100%}.stats b{font-size:24px}}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.badge .disc{animation:rise 1s ease-out both}@keyframes rise{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}}
+.hmz{background:linear-gradient(150deg,#13315c,#0f284c 60%,#1b3f73);color:#fff;position:relative;overflow:hidden}
+.hmz::after{content:"";position:absolute;right:-160px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(217,166,46,.28),transparent 70%);pointer-events:none}
+.hmz .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,64px);align-items:center;position:relative;z-index:1}
+.hmz h2{color:#fff}.hmz .lead{color:#c7d3e6}
+.hmz-new{display:inline-block;background:rgba(217,166,46,.2);color:#f3c64d;border:1px solid rgba(217,166,46,.5);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:10px}
+.hmz-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hmz-f div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;transition:transform .18s,border-color .18s,background .18s}
+.hmz-f div:hover{transform:translateY(-3px);border-color:#d9a62e;background:rgba(217,166,46,.12)}
+.hmz-f b{display:block;font-size:16px;margin-bottom:2px}.hmz-f span{font-size:14.5px;color:#c7d3e6}
+.hmz-b{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:22px 0 0}.hmz-b span{color:#f3c64d;font-weight:600;font-size:15px}
+.hmz-p{display:flex;justify-content:center}.hmz-p img{width:260px;height:auto;border-radius:34px;border:10px solid #0a1a33;box-shadow:0 0 0 2px #d9a62e,0 30px 60px -25px rgba(0,0,0,.7)}
+@media(max-width:760px){.hmz .wrap{grid-template-columns:minmax(0,1fr)}.hmz-f{grid-template-columns:minmax(0,1fr)}.hmz-p img{width:220px}}
 </style>
 </head>
 <body>
@@ -196,7 +208,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="logo-sm.png" alt="" width="36" height="36">Hadaf iyo Himilo</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Fur menu-ga" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="links" id="links"><a href="#barnaamijka">Barnaamijka</a><a href="#heerarka">Heerarka</a><a href="#kulanka">Kulanka toddobaadka</a><a href="#suaasha">Su'aasha toddobaadka</a><a href="#waalidka">Waalidka</a><a href="#kaaliye">Kaaliyaha AI</a><a href="#xiriir">Xiriir</a><a class="cls-link" href="#classroom">Classroom</a><a href="horumarka.html">Horumarkayga</a><a class="cta" href="#diiwaangelin">Diiwaangelin</a></div>
+  <div class="links" id="links"><a href="#barnaamijka">Barnaamijka</a><a href="#heerarka">Heerarka</a><a href="#kulanka">Kulanka toddobaadka</a><a href="#suaasha">Su'aasha toddobaadka</a><a href="#waalidka">Waalidka</a><a href="#kaaliye">Kaaliyaha AI</a><a href="#xiriir">Xiriir</a><a class="cls-link" href="#classroom">Classroom</a><a href="#horumarkayga">Horumarkayga</a><a class="cta" href="#diiwaangelin">Diiwaangelin</a></div>
 </div></nav>
 
 <header class="band hero"><div class="wrap">
@@ -243,6 +255,23 @@ footer dd{margin:0;overflow-wrap:anywhere}
   <p class="lead">Hawlaha kulan kasta waxaa lagu soo gudbiyaa Google Classroom. Dooro fasalkaaga oo riix badhanka. Ku gal Gmail-kii aad ku diiwaangelisay.</p>
   <div class="cls"><div class="ccard"><p class="ar" dir="rtl" lang="ar">فصل الرابع</p><a class="btn green" href="https://classroom.google.com/?cjc=lz3dwn6e" target="_blank" rel="noopener">Ku biir fasalkan</a></div><div class="ccard"><p class="ar" dir="rtl" lang="ar">فصل الثالث أ</p><a class="btn green" href="https://classroom.google.com/?cjc=5htekrdn" target="_blank" rel="noopener">Ku biir fasalkan</a></div><div class="ccard"><p class="ar" dir="rtl" lang="ar">فصل الثالث ب</p><a class="btn green" href="https://classroom.google.com/?cjc=osfodqdn" target="_blank" rel="noopener">Ku biir fasalkan</a></div></div>
   <div class="crow"><p>Horay ma ugu biirtay? Si toos ah u fur Classroom-kaaga.</p><a class="btn navy" href="https://classroom.google.com/" target="_blank" rel="noopener">Fur Google Classroom</a><a class="btn gold" href="horumarka.html">📊 Horumarkayga</a><a class="btn line" href="https://wa.me/252637555644" target="_blank" rel="noopener">Dhibaato? WhatsApp</a></div>
+</div></section>
+<section class="band hmz" id="horumarkayga"><div class="wrap">
+  <div class="hmz-t">
+    <span class="hmz-new">✨ Cusub</span>
+    <h2>Horumarkayga</h2>
+    <p class="lead">Bogga gaarka ah ee arday kasta. Ku gal Gmail-kii aad ku diiwaangelisay, waxaadna arkaysaa xogtaada oo keliya.</p>
+    <div class="hmz-f">
+      <div><b>📈 Socdaalkayga</b><span>30-ka kulan: kuwa aad buuxisay iyo kuwa kaa haray.</span></div>
+      <div><b>🎯 Hadafkayga</b><span>Hadafkaaga iyo tallaabadaada xigta. Adigaa beddeli kara.</span></div>
+      <div><b>💪 Awoodaha iyo caqabadaha</b><span>Waxa aad ku fiican tahay iyo talo aad caqabadaha kaga gudubto.</span></div>
+      <div><b>🌱 Dabeecadahayga</b><span>Dabeecadda aad joojinayso iyo tan wanaagsan, kulan kasta.</span></div>
+      <div><b>💬 Macallinka iyo Darbiga</b><span>U qor macallinkaaga, la wadaag kooxdaada fikrado magac la'aan ah.</span></div>
+      <div><b>📓 Buuggayga</b><span>Ku qor fikradahaaga, qorshayaashaada iyo ducooyinkaaga. Ardayda kale ma arkaan.</span></div>
+    </div>
+    <p class="hmz-b"><a class="btn gold" href="horumarka.html">📊 Fur Horumarkayga</a><span>Abaalmarino 🏅 ayaad heli doontaa marka aad horumarto!</span></p>
+  </div>
+  <div class="hmz-p"><img src="img/horumarkayga-tusaale.webp" width="260" height="563" alt="Tusaale: bogga Horumarkayga ee ardayga, oo muujinaya kulamada la buuxiyey iyo fariinta macallinka" loading="lazy"></div>
 </div></section>
 <section class="band" id="kaydka"><div class="wrap">
   <h2>Kaydka kulamada</h2>
@@ -301,7 +330,9 @@ footer dd{margin:0;overflow-wrap:anywhere}
     <ul class="facts">
       <li>Bilowga barnaamijka: <span class="v">3 Nofembar 2026</span></li>
       <li>Kulan kasta: <span class="v">Salaasa, 5:00 subaxnimo ilaa 11:59 habeennimo</span></li>
-      <li>Fasaxa imtixaanka: <span class="v">28 Nofembar ilaa 12 Disembar 2026</span> (kulan lama furo)</li>
+      <li>Heerka 1aad: <span class="v">ilaa 19 Janaayo 2027</span></li>
+      <li>Heerka 2aad: <span class="v">26 Janaayo ilaa 30 Maarso 2027</span></li>
+      <li>Heerka 3aad: <span class="v">6 Abriil ilaa 8 Juun 2027</span></li>
       <li>Kaarka horumarka toddobaadlaha waalidka ayaa saxiixa</li>
     </ul>
     <p style="margin:22px 0 0"><a class="btn gold" href="https://wa.me/252637555644" target="_blank" rel="noopener">Su'aal? Nagala soo xiriir WhatsApp</a></p>
