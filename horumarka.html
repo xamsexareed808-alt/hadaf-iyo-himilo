@@ -387,6 +387,17 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .note header{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--soft);margin:0 0 6px}
 .note p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .note .row{gap:6px}
+.hstats button{font:inherit;color:inherit;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:8px 4px;text-align:center;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.hstats button:hover{transform:translateY(-3px);background:rgba(217,166,46,.18);border-color:#d9a62e;box-shadow:0 10px 22px -12px rgba(217,166,46,.8)}
+.hstats button:active{transform:translateY(0)}.hstats button:focus-visible,.rgo:focus-visible{outline:3px solid #f3c64d;outline-offset:2px}
+.rgo{background:none;border:0;padding:0;cursor:pointer;color:inherit;transition:transform .2s,filter .2s;border-radius:50%}.rgo:hover{transform:scale(1.06);filter:drop-shadow(0 0 10px rgba(217,166,46,.6))}
+.tabbar button{transition:background .15s,color .15s}.tabbar button:hover{background:var(--tint);color:var(--ink)}
+.peek{transition:transform .18s,box-shadow .18s}.peek:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+.jd{transition:transform .15s}a.jd:hover{transform:scale(1.15)}
+.bd{transition:transform .18s}.bd:hover{transform:translateY(-3px)}
+.btn{transition:transform .15s,filter .15s,box-shadow .15s}.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,166,46,.9)}100%{box-shadow:0 0 0 14px rgba(217,166,46,0)}}.flash{animation:flash 1s ease-out 2;border-radius:16px}
+@media(hover:none){.hstats button:hover,.peek:hover,.bd:hover,.btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -542,8 +553,8 @@ const TABS=[['home','home','Bogga'],['hadaf','target','Hadafka'],['chat','msg','
 function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(toast._t);toast._t=setTimeout(()=>el.className='',2400)}
 function heroHtml(s,cols){const done=s.done.length,tot=cols.length,p=tot?done/tot:0,[st]=status(done,tot),words=(s.ans||[]).reduce((q,a)=>q+wc(a[2]),0),nb=badges(s,cols).filter(b=>b.on).length;
  const nx=cols.find(c=>!s.done.includes(c[0])&&fUrl(c[0]));
- return `<section class="hero"><div class="hero-t"><div class="ring">${ringSvg(p)}<b>${done}/${tot}</b></div><div><p class="hi">Ku soo dhowow 👋</p><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><p class="hst">${st}</p></div></div>
- <div class="hstats"><div><b>${done}</b><span>Kulan</span></div><div><b>${words}</b><span>Eray aad qortay</span></div><div><b>${nb}</b><span>Abaalmarin</span></div></div>
+ return `<section class="hero"><div class="hero-t"><button type="button" class="ring rgo" data-go="jrn" title="Arag socdaalkaaga">${ringSvg(p)}<b>${done}/${tot}</b></button><div><p class="hi">Ku soo dhowow 👋</p><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><p class="hst">${st}</p></div></div>
+ <div class="hstats"><button type="button" data-go="kul" title="Arag kulamadaada"><b>${done}</b><span>Kulan</span></button><button type="button" data-go="wch" title="Arag erayada kulan kasta"><b>${words}</b><span>Eray aad qortay</span></button><button type="button" data-go="bdg" title="Arag abaalmarinadaada"><b>${nb}</b><span>Abaalmarin</span></button></div>
  ${nx?`<a class="btn gold hcta" href="${fUrl(nx[0])}" target="_blank" rel="noopener">✍️ Buuxi ${kName(nx[1],nx[2])}</a><p class="hnote">Ku buuxi isla Gmail-kan, kadib riix <b>Submit</b>. Halkan wuxuu ka muuqanayaa 15 daqiiqo gudahood.</p>`:tot&&done>=tot?'<p class="hdone">🎉 Mashaa Allaah! Kulamada furan oo dhan waad buuxisay.</p>':''}</section>`}
 function peekHtml(m,unread){return `<section class="card peek${unread?' new':''}" data-tab="chat" role="button" tabindex="0"><div class="pk-h"><span class="pk-i">🎓</span><b>Macallinka</b>${unread?'<em>Cusub</em>':''}<time>${fmtD(m[0])}</time></div><p>${esc(m[2].length>170?m[2].slice(0,168)+'…':m[2])}</p><span class="pk-a">Akhri oo ka jawaab →</span></section>`}
 function journeyHtml(s,cols){const open=new Set(cols.map(c=>c[0]));let nx=null,up=null,all=0;
@@ -552,7 +563,7 @@ function journeyHtml(s,cols){const open=new Set(cols.map(c=>c[0]));let nx=null,u
    cells.push(!done&&isO&&u?`<a class="jd ${c}" href="${u}" target="_blank" rel="noopener" title="${lab}" aria-label="${lab}">${k}</a>`:`<span class="jd ${c}" role="img" title="${lab}" aria-label="${lab}">${k}</span>`)}
   all+=dn;return `<div class="jr"><div class="jr-h"><b>Heer ${h}</b><span>${HEERN[h-1]}</span><em>${dn}/10</em></div><div class="jt">${cells.join('')}</div></div>`}).join('');
  const g={};(s.ans||[]).forEach(a=>{g[a[0]]=(g[a[0]]||0)+wc(a[2])});const ks=Object.keys(g).filter(k=>g[k]>0).sort(kCmp),mx=Math.max(1,...ks.map(k=>g[k])),tw=ks.reduce((q,k)=>q+g[k],0);
- const chart=ks.length?`<div class="wch"><div class="wch-h"><b>✍️ Erayada aad qortay kulan kasta</b><span><b>${tw}</b> eray</span></div><div class="bars" role="img" aria-label="${esc(ks.map(k=>kName(...k.split('·').map(Number))+': '+g[k]+' eray').join(', '))}">${ks.map(k=>`<div class="bc"><small>${g[k]}</small><i style="height:${Math.max(3,Math.round(g[k]/mx*92))}px"></i></div>`).join('')}</div><div class="bx">${ks.map(k=>{const[h,kk]=k.split('·');return `<span>${h!=='1'?h+'·':''}K${kk}</span>`}).join('')}</div></div>`:'';
+ const chart=ks.length?`<div class="wch" id="wch"><div class="wch-h"><b>✍️ Erayada aad qortay kulan kasta</b><span><b>${tw}</b> eray</span></div><div class="bars" role="img" aria-label="${esc(ks.map(k=>kName(...k.split('·').map(Number))+': '+g[k]+' eray').join(', '))}">${ks.map(k=>`<div class="bc"><small>${g[k]}</small><i style="height:${Math.max(3,Math.round(g[k]/mx*92))}px"></i></div>`).join('')}</div><div class="bx">${ks.map(k=>{const[h,kk]=k.split('·');return `<span>${h!=='1'?h+'·':''}K${kk}</span>`}).join('')}</div></div>`:'';
  return `<section class="card" id="jrn"><div class="hc-top"><h3 class="h3i">📈 Socdaalkayga</h3><span class="pill">${all}/30 kulan</span></div><div class="pb big" style="margin:10px 0 4px"><span style="width:${(all/30*100).toFixed(1)}%"></span></div>${rows}
  <div class="jlg"><span><i style="background:var(--gold)"></i>La buuxiyey</span><span><i style="border:2px solid var(--red)"></i>Kaa haray (riix)</span><span><i style="border:2px dashed var(--soft)"></i>Weli ma furmin</span></div>
  ${up?`<p class="jnext">📅 Kulanka xiga: <b>${kName(...up.split('·').map(Number))}</b>${TITLE[up]?' · '+esc(TITLE[up]):''} · <b>${fmtDay((KD[up]||{}).fur)}</b></p>`:''}${chart}</section>`}
@@ -561,7 +572,7 @@ function habitsHtml(s){const H=habitData(s.ans||[]);
   return `<div class="hb"><div class="hb-h"><span class="hb-i">${ic}</span><div><small>${t}</small><b>${h.n?esc(h.n):'—'}</b></div></div>${h.st.length?`<div class="hb-s">${h.st.map(x=>{const kk=x.k.split('·')[1];return `<span class="hs ${x.ok?'ok':'no'}" title="${esc(kName(...x.k.split('·').map(Number))+': '+x.v)}" aria-label="${esc('Kulanka '+kk+': '+x.v)}"><i>${x.ok?'✓':noI}</i><small>K${kk}</small></span>`}).join('')}</div><p class="small" style="margin:6px 0 0"><b>${n}/${h.st.length}</b> kulan ${okL}</p>`:'<p class="small" style="margin:6px 0 0">Kulamada soo socda ayaad ka warbixin doontaa.</p>'}</div>`};
  const out=row('🚫','Dabeecadda xun ee aan joojinayo',H.bad,'waad joojisay','↺')+row('🌟','Dabeecadda wanaagsan ee aan joogteynayo',H.good,'waad wadday','✕')+row('⏰','Saacadda wax-ku-oolka ah',H.hour,'waad wadday','✕');
  return `<section class="card"><h3 class="h3i">🌱 Dabeecadahayga</h3>${out||'<p class="small">Buuxi Kulanka 1aad iyo 2aad si aad halkan ugu aragto dabeecadahaaga iyo sida aad ugu socoto.</p>'}</section>`}
-function badgesHtml(s,cols){const B=badges(s,cols);return `<section class="card"><div class="hc-top"><h3 class="h3i">🏅 Abaalmarinadayda</h3><span class="pill">${B.filter(b=>b.on).length}/${B.length}</span></div><div class="bdg">${B.map(b=>`<div class="bd${b.on?' on':''}" title="${esc(b.how)}"><i>${b.on?b.e:'🔒'}</i><b>${esc(b.n)}</b><small>${b.on?'✓ Waad heshay':esc(b.how)}</small></div>`).join('')}</div></section>`}
+function badgesHtml(s,cols){const B=badges(s,cols);return `<section class="card" id="bdg"><div class="hc-top"><h3 class="h3i">🏅 Abaalmarinadayda</h3><span class="pill">${B.filter(b=>b.on).length}/${B.length}</span></div><div class="bdg">${B.map(b=>`<div class="bd${b.on?' on':''}" title="${esc(b.how)}"><i>${b.on?b.e:'🔒'}</i><b>${esc(b.n)}</b><small>${b.on?'✓ Waad heshay':esc(b.how)}</small></div>`).join('')}</div></section>`}
 function hadafEdit(s){const h=(s.hd&&s.hd.h)||'';return `<div class="hedit" id="hedit"><p class="lbl" style="margin-top:4px">1. Dooro hadafkaaga ugu weyn</p><div class="htiles" role="radiogroup" aria-label="Hadafka ugu weyn">${Object.keys(HDI).map(k=>`<button type="button" role="radio" aria-checked="${k===h}" data-ht="${esc(k)}"><span>${HDI[k]}</span>${esc(k)}</button>`).join('')}</div>
  <label class="lbl" for="hw">2. Hadafkaaga erayadaada ku qor</label><textarea id="hw" maxlength="300" placeholder="Tusaale: Waxaan rabaa inaan noqdo macallimad Qur'aanka dhigta.">${esc((s.hd&&s.hd.w)||'')}</textarea>
  <label class="lbl" for="hn">3. Tallaabada xigta ee aad qaadaysid</label><input id="hn" maxlength="200" placeholder="Tusaale: Toddobaadkan waxaan xifdinayaa hal bog." value="${esc((s.hd&&s.hd.n)||'')}">
@@ -621,6 +632,7 @@ async function saveHadaf(b){const w=document.getElementById('hedit'),er=w.queryS
 function bindStudent(s){
  const on=(sel,f)=>main.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b));
  on('[data-tab]',b=>goTab(b.dataset.tab));main.querySelectorAll('.peek').forEach(p=>p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goTab('chat')}});
+ on('[data-go]',b=>{const g=b.dataset.go;if(g==='kul'){goTab('kul');return}const el=document.getElementById(g);if(el){const y=el.getBoundingClientRect().top+scrollY-(document.querySelector('nav')?.offsetHeight||60)-10;scrollTo({top:y,behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
  on('[data-si]',b=>{SI=+b.dataset.si;HEDIT=false;student()});
  on('[data-hed]',()=>{if(D._T)return;HEDIT=true;STAB='hadaf';student(true);const c=document.getElementById('hcard');if(c)c.scrollIntoView({block:'start'})});
  on('[data-hgo]',()=>{if(D._T)return;STAB='hadaf';sessionStorage.setItem('stab','hadaf');HEDIT=true;student()});
