@@ -456,6 +456,17 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .kpi:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 26px -16px rgba(0,0,0,.45)}
 .kpi b{font-size:28px!important}
 @media(hover:none){.kpi:hover{transform:none}}
+.tmeta button{font:inherit;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;color:#dbe3ef;transition:background .15s,border-color .15s,transform .15s,color .15s}
+.tmeta button:hover{background:rgba(217,166,46,.22);border-color:#d9a62e;color:#fff;transform:translateY(-2px)}
+.tmeta button[aria-expanded=true]{background:#d9a62e;border-color:#d9a62e;color:#13315c}
+.tmeta button:focus-visible{outline:3px solid #f3c64d;outline-offset:2px}
+.tpan{margin:12px 0 0;padding:12px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);display:grid;gap:6px;font-size:14px;color:#dbe3ef;max-width:720px}
+.tpan-h{margin:0 0 4px;font-size:13px;color:#c7d3e6}
+.tkr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;font:inherit;color:#fff;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;transition:background .15s,border-color .15s}
+.tkr:hover{background:rgba(217,166,46,.16);border-color:#d9a62e}
+.tkn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#d9a62e;color:#13315c;font-weight:800}
+.tkt b{display:block;font-size:13.5px}.tkt small{display:block;font-size:12px;color:#c7d3e6;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tkt .pb{background:rgba(255,255,255,.15)}
+.tkp{text-align:right}.tkp b{display:block;font:700 18px Lora,serif;color:#f3c64d}.tkp small{font-size:11.5px;color:#c7d3e6;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -517,7 +528,7 @@ function kooxHtml(){const G=kGroups();if(!LASTB.length)return '';const sel=G.fin
  <ol class="kxs"><li>WhatsApp fur → <b>⋮</b> → <b>New broadcast</b>.</li><li>Dooro ardayda kor ku qoran, kadib ✓.</li><li>Ku dheji fariinta oo dir.</li></ol><p class="small" style="margin:6px 0 0">Ogow: Broadcast-ku wuxuu gaadhaa oo keliya ardayda lambarkaaga taleefankooda ku kaydsaday.</p></div>`})():''}</section>`}
 function kRe(){const c=document.getElementById('kxc');if(c)c.outerHTML=kooxHtml()}
 function cpy(t,b){const ok=()=>{const o=b.textContent;b.textContent='✓ Waa la koobiyeeyey';setTimeout(()=>b.textContent=o,1800)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{});else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()}}
-let DF='pend';
+let DF='pend',TMP=null;
 const agoT=t=>{const d=new Date(t),m=(Date.now()-d)/6e4;if(isNaN(m))return '';if(m<2)return 'hadda';if(m<60)return Math.round(m)+' daqiiqo kahor';if(m<1440)return Math.round(m/60)+' saac kahor';if(m<2880)return 'shalay';if(m<10080)return Math.floor(m/1440)+' maalmood kahor';return fmtD(t).split(',')[0]};
 const hueOf=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const ini=n=>{const w=String(n||'').trim().split(/\s+/);return (w[0]||'?').charAt(0)+(w[1]?w[1].charAt(0):'')};
@@ -772,7 +783,9 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
  const FS=[...new Set(ALL.map(s=>s.f))].sort((a,b)=>(!a)-(!b)||a.localeCompare(b));const fl=f=>f||'Fasal la’aan';
  const FL={all:'',full:I('ok',16)+' Kuwa buuxiyay dhammaan kulamada',behind:I('down',16)+' Kuwa ka dambeeya (3+ kulan maqan)',vis:I('eye',16)+' Kuwa furay Horumarkayga',novis:I('eye',16)+' Kuwa aan weli furin Horumarkayga',flag:I('flag',16)+' Kuwa leh talo ama digniin'};
   if(flt.startsWith('hd:'))FL[flt]=I('flag',16)+' Hadafka: '+esc(flt.slice(3));if(flt.startsWith('cq:'))FL[flt]=I('alert',16)+' Caqabad: '+esc(flt.slice(3));
- const fOk=s=>flt==='full'?tot&&s.done.length===tot:flt==='behind'?tot-s.done.length>2:flt==='flag'?(s.talo||s.dig.length||s.deg.length):flt==='vis'?!!s.vis:flt==='novis'?!s.vis:flt.startsWith('hd:')?!!(s.hd&&(s.hd.h===flt.slice(3)||s.hd.o.includes(flt.slice(3)))):flt.startsWith('cq:')?!!(s.hd&&s.hd.c.includes(flt.slice(3))):true;
+ if(flt.startsWith('miss:')){const[h,k]=flt.slice(5).split('·').map(Number);FL[flt]=I('clock',16)+' Kuwa aan buuxin '+kName(h,k)}
+ const fOk=s=>flt.startsWith('miss:')?!s.done.includes(flt.slice(5)):fOk0(s);
+ const fOk0=s=>flt==='full'?tot&&s.done.length===tot:flt==='behind'?tot-s.done.length>2:flt==='flag'?(s.talo||s.dig.length||s.deg.length):flt==='vis'?!!s.vis:flt==='novis'?!s.vis:flt.startsWith('hd:')?!!(s.hd&&(s.hd.h===flt.slice(3)||s.hd.o.includes(flt.slice(3)))):flt.startsWith('cq:')?!!(s.hd&&s.hd.c.includes(flt.slice(3))):true;
  const base=ALL.filter(s=>cls==='all'||s.f===cls);
  const pc=a=>a.length&&tot?Math.round(100*a.reduce((x,s)=>x+s.done.length,0)/(a.length*tot)):0;
  const pct=pc(base);
@@ -786,7 +799,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   <span class="pb"><span style="width:${p}%"></span></span>
   ${s.talo||s.dig.length||s.deg.length||nw||!s.em.length||s.vis||(s.hd&&s.hd.h)||(s.tl&&s.tl.length)?`<span class="tags">${s.deg.length?`<em class="r">${I('urgent',13)} Erayo culus</em>`:''}${s.dig.length?`<em class="r">${I('alert',13)} Digniin</em>`:''}${s.talo?`<em class="a">${I('flag',13)} Talo ${s.talo}</em>`:''}${nw?`<em class="g">${I('bell',13)} Jawaab cusub</em>`:s.tl&&s.tl.length?`<em>${I('msg',13)} ${s.tl.length}</em>`:''}${s.em.length?'':`<em>${I('mail',13)} Gmail la’aan</em>`}${s.hd&&s.hd.h?`<em class="h">${HDI[s.hd.h]||'⭐'} ${esc(s.hd.h)}</em>`:''}${s.vis?`<em class="v" title="Ugu dambeysay ${fmtD(s.vis[1])}">${I('eye',13)} ${s.vis[0]}×</em>`:''}</span>`:''}</button>`};
  const classes=FS.map(f=>{const a=ALL.filter(s=>s.f===f);return {f,n:a.length,p:pc(a),ok:a.filter(s=>tot&&s.done.length===tot).length,vs:a.filter(s=>s.vis).length,bh:a.filter(s=>tot-s.done.length>2).length}});
- const H=`<section class="thero"><div class="thero-t"><div><p class="thi">Assalaamu calaykum, macallin 👋</p><h2>Dashboard-ka macallinka</h2><div class="tmeta"><span>📚 ${tot} kulan oo furan</span><span>🕒 La cusboonaysiiyay ${fmtD(D.meta.updated)}</span><span>🔄 5-tii daqiiqoba mar</span></div>${D.syncing?`<p class="syncb">${I('refresh',15)} Jawaabaha cusub waa la soo ururinayaa. Bogga wuu isu cusboonaysiin doonaa 1–2 daqiiqo kadib.</p>`:''}</div><button class="btn trf" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
+ const H=`<section class="thero"><div class="thero-t"><div><p class="thi">Assalaamu calaykum, macallin 👋</p><h2>Dashboard-ka macallinka</h2><div class="tmeta"><button type="button" data-tm="kul" aria-expanded="${TMP==='kul'}" title="Arag kulan kasta inta buuxisay">📚 ${tot} kulan oo furan ▾</button><button type="button" data-tm="rf" title="Hadda cusboonaysii">🕒 La cusboonaysiiyay ${fmtD(D.meta.updated)}</button><button type="button" data-tm="info" aria-expanded="${TMP==='info'}" title="Sida xogtu u cusboonaysato">🔄 5-tii daqiiqoba mar ⓘ</button></div>${TMP==='kul'?`<div class="tpan"><p class="tpan-h">Kulan kasta: inta buuxisay${cls==='all'?'':' ('+esc(fl(cls))+')'}. Riix kulan si aad u aragto ardayda aan buuxin.</p>${cols.map(([key,h,k])=>{const n=base.filter(x=>x.done.includes(key)).length,pp=base.length?Math.round(100*n/base.length):0;return `<button type="button" class="tkr" data-tk="${key}"><span class="tkn">K${k}</span><span class="tkt"><b>${kName(h,k)}</b><small>${esc(TITLE[key]||'')}</small><span class="pb"><span style="width:${pp}%"></span></span></span><span class="tkp"><b>${pp}%</b><small>${n}/${base.length} · ${base.length-n} ma buuxin</small></span></button>`}).join('')}</div>`:TMP==='info'?`<div class="tpan"><p style="margin:0">🔄 Marka arday foom buuxiyo, xogtu waxay is cusboonaysiisaa <b>5 daqiiqo gudahood</b>. Habeen kasta saacadda 2:00 waxaa la sameeyaa cusboonaysiin buuxda.</p><p style="margin:8px 0 0">Haddii aad hadda rabto, riix <b>Cusboonaysii</b>. Ogow: wixii aad Sheet-ka gacanta ku beddesho waxay u baahan yihiin Cusboonaysii.</p></div>`:''}${D.syncing?`<p class="syncb">${I('refresh',15)} Jawaabaha cusub waa la soo ururinayaa. Bogga wuu isu cusboonaysiin doonaa 1–2 daqiiqo kadib.</p>`:''}</div><button class="btn trf" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
  <div class="seg tseg">${[['all','Dhammaan']].concat(FS.map(f=>[f,fl(f)])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'||!k?'':'ar'}">${esc(t)}</bdi> <small>${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length}</small></button>`).join('')}</div></section>
  <div class="tools stk"><label class="sbox">${I('search',18)}<input id="q" type="search" placeholder="Raadi arday: magac (Carabi ama Soomaali) ama Gmail…" value="${esc(qv)}" aria-label="Raadi"></label></div><div id="tb">${q?`<p class="small qres">${L.length} arday ayaa la helay</p>`:''}${q?'':`
  <div class="kpis">
@@ -808,6 +821,8 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
  main.querySelectorAll('details.grp').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open?1:0});
  const fx=document.getElementById('fx');if(fx)fx.onclick=()=>{flt='all';teacher()};
  document.getElementById('rf').onclick=()=>load(1);
+ main.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{const v=b.dataset.tm;if(v==='rf'){load(1);return}TMP=TMP===v?null:v;teacher()});
+ main.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{flt='miss:'+b.dataset.tk;TMP=null;teacher();const l=document.getElementById('lst');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})});
  const qi=document.getElementById('q');const go=()=>{clearTimeout(qT);qT=setTimeout(()=>{qv=qi.value;const nq=qv.trim().replace(/\s+/g,' ').toLowerCase();if(nq!==q){q=nq;teacher(1)}},250)};qi.oninput=e=>{qv=qi.value;if(!e.isComposing)go()};qi.addEventListener('compositionend',go);
  document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tDetail(+b.dataset.i)}}
 function tDetail(i,keep){main.className='';const s=D.students[i],cols=D.meta.cols||[],tot=cols.length,t=tStatus(s,tot);view=i;if(!keep)history.pushState({d:1},'');
