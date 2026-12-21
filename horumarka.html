@@ -425,6 +425,15 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .dws-st{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.dws-st button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);transition:border-color .15s,transform .15s}.dws-st button:hover{border-color:var(--gold);transform:translateY(-1px)}
 .dws-st button[aria-pressed=true]{background:var(--sel);color:var(--selt);border-color:var(--sel)}
 .dws-n{color:var(--soft);font-size:12px;margin-left:auto}
+.dw-stats button{font:inherit;cursor:pointer;background:var(--tint);border:2px solid transparent;border-radius:14px;padding:10px 4px;text-align:center;font-size:12.5px;color:var(--soft);font-weight:600;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.dw-stats button b{display:block;font:700 26px Lora,serif;color:var(--ink)}
+.dw-stats button:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 22px -14px rgba(217,166,46,.9)}
+.dw-stats button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--selt)}.dw-stats button[aria-pressed=true] b{color:var(--selt)}
+.dw-stats button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dw-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.dw-gt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.dw-gt:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 24px -16px rgba(0,0,0,.5)}
+.dw-gi{font-size:24px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--tint);margin-bottom:4px}.dw-gt b{font-size:15px}.dw-gt small{color:var(--soft);font-size:12.5px;font-weight:600}
 </style>
 </head>
 <body>
@@ -492,8 +501,8 @@ const hueOf=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;re
 const ini=n=>{const w=String(n||'').trim().split(/\s+/);return (w[0]||'?').charAt(0)+(w[1]?w[1].charAt(0):'')};
 function darbiHtml(){const A=(D&&D.darbi)||[],P=A.filter(d=>d.s!=='ok'),byR={},cnt={},kids={};A.forEach(d=>{byR[d.r]=d;cnt[d.k]=(cnt[d.k]||0)+1});
  const KS=[...new Set(LASTB.filter(s=>s.hd&&s.hd.h).map(s=>s.hd.h).concat(A.map(d=>d.k)))].filter(Boolean).sort();
- if(DF==='pend'&&!P.length)DF='all';if(DF!=='all'&&DF!=='pend'&&!cnt[DF])DF='all';
- const inF=d=>DF==='all'||(DF==='pend'?d.s!=='ok':d.k===DF);
+ if(DF==='pend'&&!P.length)DF='all';if(!['all','pend','ok','kx'].includes(DF)&&!cnt[DF])DF='all';
+ const inF=d=>DF==='all'||(DF==='pend'?d.s!=='ok':DF==='ok'?d.s==='ok':d.k===DF);
  A.forEach(d=>{if(d.re&&byR[d.re])(kids[d.re]=kids[d.re]||[]).push(d)});
  const hasP=r=>r.s!=='ok'||(kids[r.r]||[]).some(x=>x.s!=='ok');
  const roots=A.filter(d=>!(d.re&&byR[d.re])).filter(r=>inF(r)||(kids[r.r]||[]).some(inF)).sort((a,b)=>(hasP(b)-hasP(a))||String(b.t).localeCompare(String(a.t))).slice(0,40);
@@ -505,12 +514,12 @@ function darbiHtml(){const A=(D&&D.darbi)||[],P=A.filter(d=>d.s!=='ok'),byR={},c
   ${!child&&kids[d.r]?`<div class="dw-kids">${kids[d.r].slice().sort((a,b)=>String(a.t).localeCompare(String(b.t))).map(x=>post(x,1)).join('')}</div>`:''}</div></article>`};
  const cmp=KS.length?`<div class="dw-cmp"><button class="btn gold sm" type="button" data-dwc>✍️ Fariin u qor koox</button><div class="dmw" id="dwcf" hidden><p class="small" style="margin:0;font-weight:700">Dooro kooxda. Kooxda oo dhan ayaa arkaysa, magacaaguna wuxuu noqonayaa "Macallinka".</p><div class="dws-st">${KS.map((k,i)=>`<button type="button" data-dwk="${esc(k)}" aria-pressed="${i===0}">${HDI[k]||'⭐'} ${esc(k)}</button>`).join('')}</div><input type="hidden" id="dmk" value="${esc(KS[0])}"><textarea maxlength="500" placeholder="Tusaale: Hambalyo kooxda! Toddobaadkan qof walba ha qoro…"></textarea><button class="btn gold" type="button" data-dmac="1">Dir kooxda</button></div></div>`:'';
  return `<details class="card rmc dmc" ${P.length?'open':''}><summary><span class="h3i"><span class="rmi" style="background:light-dark(#f2ead6,#162d50)">🧱</span><span><b>Darbiga Kooxda</b><small>${P.length?`<i class="nb">${P.length} sugaya ansixintaada</i>`:'Wax sugaya ma jiraan'} · ${A.length-P.length} la ansixiyey</small></span></span><span class="chev">${I('chev',18)}</span></summary>
- <div class="dw-in"><div class="dw-stats"><span><b>${P.length}</b>⏳ Sugaya</span><span><b>${A.length-P.length}</b>✓ La ansixiyey</span><span><b>${KS.length}</b>👥 Kooxood</span></div>
+ <div class="dw-in"><div class="dw-stats"><button type="button" data-dwf="pend" aria-pressed="${DF==='pend'}" title="Arag qoraallada sugaya"><b>${P.length}</b>⏳ Sugaya</button><button type="button" data-dwf="ok" aria-pressed="${DF==='ok'}" title="Arag qoraallada la ansixiyey"><b>${A.length-P.length}</b>✓ La ansixiyey</button><button type="button" data-dwf="kx" aria-pressed="${DF==='kx'}" title="Arag kooxaha"><b>${KS.length}</b>👥 Kooxood</button></div>
  <p class="small" style="margin:0 0 10px">Ardaydu waxay qoraan fikrado kooxdooda hadafka ah. Ardayda kale <b>magac iyo lambar ma arkaan</b>. Qoraalku ma muuqdo ilaa aad ansixiso. Riix magaca ardayga si aad bogiisa u furto.</p>
  ${cmp}
  ${A.length?`<div class="seg dw-f"><button type="button" data-dwf="pend" aria-pressed="${DF==='pend'}">⏳ Sugaya ${P.length}</button><button type="button" data-dwf="all" aria-pressed="${DF==='all'}">Dhammaan ${A.length}</button>${KS.filter(k=>cnt[k]).map(k=>`<button type="button" data-dwf="${esc(k)}" aria-pressed="${DF===k}">${HDI[k]||'⭐'} ${esc(k)} <small>${cnt[k]}</small></button>`).join('')}</div>`:''}
  ${DF==='pend'&&P.length>1?`<p style="margin:0 0 10px"><button class="btn green" type="button" data-dgall>✓ Ansixi dhammaan (${P.length})</button></p>`:''}
- <div class="dw-list">${roots.map(r=>post(r)).join('')||'<p class="empty">Weli qoraal ma jiro.</p>'}</div></div></details>`}
+ <div class="dw-list" id="dwl">${DF==='kx'?`<div class="dw-g">${KS.map(k=>{const ns=LASTB.filter(x=>x.hd&&x.hd.h===k).length,pp=A.filter(d=>d.k===k&&d.s!=='ok').length;return `<button type="button" class="dw-gt" data-dwf="${esc(k)}"><span class="dw-gi">${HDI[k]||'⭐'}</span><b>${esc(k)}</b><small>👤 ${ns} arday · 📝 ${cnt[k]||0} qoraal</small>${pp?`<em class="dw-pd">⏳ ${pp} sugaya</em>`:''}</button>`}).join('')}</div>`:roots.map(r=>post(r)).join('')||`<p class="empty">${DF==='ok'?'Weli qoraal la ansixiyey ma jiro.':'Weli qoraal ma jiro.'}</p>`}</div></div></details>`}
 function dwRe(){const c=document.querySelector('.dmc');if(c){c.outerHTML=darbiHtml();document.querySelector('.dmc').open=true}}
 const STARTS=['💡 Fikrad: ','🙌 Waxa i caawiyey: ','❓ Su\'aal: ','🎯 Toddobaadkan waxaan: '];
 function darbiCard(s,si){const d=s.dar;if(!d||!d.k)return '';const P=d.p.slice().reverse();
@@ -518,7 +527,7 @@ function darbiCard(s,si){const d=s.dar;if(!d||!d.k)return '';const P=d.p.slice()
  <div class="talo dws-c"><div class="dws-st">${STARTS.map(t=>`<button type="button" data-dws="${esc(t)}">${esc(t.replace(/:\s*$/,''))}</button>`).join('')}</div><textarea aria-label="Qoraalkaaga darbiga" maxlength="500" placeholder="Wadaag fikrad, talo ama wax kaa caawiyey hadafkaaga…"></textarea><div class="row"><button class="btn gold" type="button" data-dar="${si}">${I('send',16)} Dir</button><small class="dws-n">0/500</small></div><p class="err small" role="status" style="margin:4px 0 0"></p><p class="small" style="margin:2px 0 0">Macallinka ayaa akhriya ka hor inta aan kooxda la tusin.</p></div>
  <div class="dws-l">${P.length?P.map(p=>{const mac=p[4],me=p[2];return `<article class="dw${me?' me':''}${mac?' mac':''}${p[3]?' pend':''}"><div class="dw-av" style="--h:${me?150:hueOf(p[0]+p[1].length)}">${mac?'🎓':me?'🙂':'👤'}</div><div class="dw-b"><div class="dw-h"><b>${mac?'Macallinka':me?'Adiga':'Arday kooxdaada ah'}</b><span class="dw-t">· ${agoT(p[0])}</span>${p[3]?'<em class="dw-pd">⏳ Sugaya ansixinta</em>':''}</div>${p[5]?`<blockquote class="dq">↪ ${esc(p[5].slice(0,140))}</blockquote>`:''}<p>${esc(p[1])}</p></div></article>`}).join(''):'<div class="chat0"><p>✨ Weli qoraal ma jiro.</p><p class="small" style="margin:0">Noqo qofka ugu horreeya ee fikrad wadaaga!</p></div>'}</div></section>`}
 addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-kx],[data-kg],[data-cp],[data-dg],[data-drp],[data-dmac],[data-dst],[data-dwf],[data-dwk],[data-dwc],[data-dgall]');if(!t)return;
- if(t.dataset.dwf){DF=t.dataset.dwf;dwRe();return}
+ if(t.dataset.dwf){DF=t.dataset.dwf;dwRe();const l=document.getElementById(DF==='kx'?'dwl':'dwl');if(l){const y=l.getBoundingClientRect().top+scrollY-(document.querySelector('nav')?.offsetHeight||60)-60;scrollTo({top:y,behavior:'smooth'});l.classList.remove('flash');void l.offsetWidth;l.classList.add('flash')}return}
  if(t.dataset.dwk){t.parentNode.querySelectorAll('[data-dwk]').forEach(x=>x.setAttribute('aria-pressed',x===t?'true':'false'));document.getElementById('dmk').value=t.dataset.dwk;return}
  if(t.dataset.dwc!=null){const f=document.getElementById('dwcf');f.hidden=!f.hidden;if(!f.hidden)f.querySelector('textarea').focus();return}
  if(t.dataset.dgall!=null){const P=(D.darbi||[]).filter(d=>d.s!=='ok');if(!confirm('Ma ansixisaa dhammaan '+P.length+' qoraal?'))return;t.disabled=true;let r=null;try{for(const d of P){t.textContent='Waa la ansixinayaa… '+(P.indexOf(d)+1)+'/'+P.length;r=await api({action:'darbi_go',r:d.r,st:'ok'});if(!r||!r.ok)throw 0}D=r;DF='all';teacher();const c=document.querySelector('.dmc');if(c){c.open=true;c.scrollIntoView({block:'start'})}}catch(_){if(r&&r.ok){D=r;teacher()}alert('Qaar lama ansixin. Isku day mar kale.')}return}
