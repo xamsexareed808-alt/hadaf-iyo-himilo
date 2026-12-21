@@ -434,6 +434,28 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .dw-gt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:transform .18s,border-color .18s,box-shadow .18s}
 .dw-gt:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 24px -16px rgba(0,0,0,.5)}
 .dw-gi{font-size:24px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--tint);margin-bottom:4px}.dw-gt b{font-size:15px}.dw-gt small{color:var(--soft);font-size:12.5px;font-weight:600}
+/* dashboard hero v2 */
+.thero{position:relative;overflow:hidden;background:linear-gradient(150deg,#13315c 0%,#0f284c 60%,#1b3f73 100%);color:#fff;border-radius:22px;padding:22px 22px 16px;margin:0 0 14px;box-shadow:0 14px 34px -20px rgba(15,40,76,.7);border:1px solid light-dark(transparent,#27416a)}
+.thero::after{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(217,166,46,.32),transparent 70%);pointer-events:none}
+.thero>*{position:relative;z-index:1}
+.thero-t{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.thi{margin:0 0 2px;color:#c7d3e6;font-weight:600;font-size:14px}.thero h2{font-size:clamp(26px,3.4vw,34px);color:#fff}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.tmeta span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:600;color:#dbe3ef}
+.thero .syncb{background:rgba(217,166,46,.18);color:#f3c64d}
+.btn.trf{background:rgba(255,255,255,.1);border:2px solid rgba(217,166,46,.7);color:#fff}.btn.trf:hover{background:#d9a62e;color:#13315c}
+.seg.tseg{margin:16px 0 0;padding:4px;background:rgba(0,0,0,.18);border-radius:999px;display:inline-flex;max-width:100%}
+.tseg button{background:transparent!important;border:0!important;color:#dbe3ef!important;padding:8px 16px;box-shadow:none!important}
+.tseg button:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+.tseg button[aria-pressed=true]{background:#d9a62e!important;color:#13315c!important}
+.tseg button small{display:inline-block;min-width:22px;margin-left:4px;padding:0 6px;border-radius:99px;background:rgba(255,255,255,.14);color:inherit!important;font-weight:700}
+.tseg button[aria-pressed=true] small{background:rgba(19,49,92,.15)}
+.sbox input{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding-top:13px;padding-bottom:13px;font-size:16px;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
+.kpi{position:relative;overflow:hidden;border-radius:16px!important;padding:14px 8px 12px!important}
+.kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gold);opacity:.85}
+.kpi.warn::before{background:#b3362a}
+.kpi:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 26px -16px rgba(0,0,0,.45)}
+.kpi b{font-size:28px!important}
+@media(hover:none){.kpi:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -764,8 +786,8 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   <span class="pb"><span style="width:${p}%"></span></span>
   ${s.talo||s.dig.length||s.deg.length||nw||!s.em.length||s.vis||(s.hd&&s.hd.h)||(s.tl&&s.tl.length)?`<span class="tags">${s.deg.length?`<em class="r">${I('urgent',13)} Erayo culus</em>`:''}${s.dig.length?`<em class="r">${I('alert',13)} Digniin</em>`:''}${s.talo?`<em class="a">${I('flag',13)} Talo ${s.talo}</em>`:''}${nw?`<em class="g">${I('bell',13)} Jawaab cusub</em>`:s.tl&&s.tl.length?`<em>${I('msg',13)} ${s.tl.length}</em>`:''}${s.em.length?'':`<em>${I('mail',13)} Gmail la’aan</em>`}${s.hd&&s.hd.h?`<em class="h">${HDI[s.hd.h]||'⭐'} ${esc(s.hd.h)}</em>`:''}${s.vis?`<em class="v" title="Ugu dambeysay ${fmtD(s.vis[1])}">${I('eye',13)} ${s.vis[0]}×</em>`:''}</span>`:''}</button>`};
  const classes=FS.map(f=>{const a=ALL.filter(s=>s.f===f);return {f,n:a.length,p:pc(a),ok:a.filter(s=>tot&&s.done.length===tot).length,vs:a.filter(s=>s.vis).length,bh:a.filter(s=>tot-s.done.length>2).length}});
- const H=`<div class="thead"><div><h2>Dashboard-ka macallinka</h2><p class="small" style="margin:4px 0 0">${tot} kulan oo furan · la cusboonaysiiyay ${fmtD(D.meta.updated)} · 5-tii daqiiqoba mar</p>${D.syncing?`<p class="syncb">${I('refresh',15)} Jawaabaha cusub waa la soo ururinayaa. Bogga wuu isu cusboonaysiin doonaa 1–2 daqiiqo kadib.</p>`:''}</div><button class="btn line" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
- <div class="seg">${[['all','Dhammaan']].concat(FS.map(f=>[f,fl(f)])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'||!k?'':'ar'}">${esc(t)}</bdi> <small>(${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length})</small></button>`).join('')}</div>
+ const H=`<section class="thero"><div class="thero-t"><div><p class="thi">Assalaamu calaykum, macallin 👋</p><h2>Dashboard-ka macallinka</h2><div class="tmeta"><span>📚 ${tot} kulan oo furan</span><span>🕒 La cusboonaysiiyay ${fmtD(D.meta.updated)}</span><span>🔄 5-tii daqiiqoba mar</span></div>${D.syncing?`<p class="syncb">${I('refresh',15)} Jawaabaha cusub waa la soo ururinayaa. Bogga wuu isu cusboonaysiin doonaa 1–2 daqiiqo kadib.</p>`:''}</div><button class="btn trf" id="rf" type="button">${I('refresh',17)} Cusboonaysii</button></div>
+ <div class="seg tseg">${[['all','Dhammaan']].concat(FS.map(f=>[f,fl(f)])).map(([k,t])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${k===cls}"><bdi class="${k==='all'||!k?'':'ar'}">${esc(t)}</bdi> <small>${k==='all'?ALL.length:ALL.filter(s=>s.f===k).length}</small></button>`).join('')}</div></section>
  <div class="tools stk"><label class="sbox">${I('search',18)}<input id="q" type="search" placeholder="Raadi arday: magac (Carabi ama Soomaali) ama Gmail…" value="${esc(qv)}" aria-label="Raadi"></label></div><div id="tb">${q?`<p class="small qres">${L.length} arday ayaa la helay</p>`:''}${q?'':`
  <div class="kpis">
   <button type="button" class="kpi" data-f="all" aria-pressed="${flt==='all'}"><span class="ic">${I('users',20)}</span><b>${base.length}</b><span>Arday</span></button>
