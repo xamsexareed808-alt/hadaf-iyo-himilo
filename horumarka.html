@@ -471,6 +471,67 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 @keyframes tpi{from{opacity:0;transform:translateY(-4px)}}
 .tpx{display:none;position:absolute;top:8px;right:8px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:3px 10px}.tpx:hover{background:#d9a62e;color:#13315c}
 .tpan.pin .tpx{display:block}.tpan.pin .tpan-h,.tpan.pin>p:first-of-type{padding-right:80px}
+
+/* ---- 3 Heer · 30 Kulan ---- */
+.k30 .k30h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.k30 .k30h h3{margin:0}
+.k30t{display:inline-flex;gap:4px;background:var(--tint);border-radius:999px;padding:4px}
+.k30t button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.k30t button small{font-weight:600;opacity:.75;font-size:12px}
+.k30t button[aria-pressed="true"]{background:var(--sel);color:var(--selt);box-shadow:0 2px 8px rgba(19,49,92,.18)}
+.k30s{font-size:13.5px;color:var(--soft);margin:-2px 0 12px;font-weight:600}
+.k30g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.kt{position:relative;text-align:start;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:128px;text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+.kt:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(19,49,92,.12);border-color:var(--gold)}
+.kt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kt .kn{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.kt .kn b{display:inline-grid;place-items:center;min-width:34px;height:28px;padding:0 8px;border-radius:9px;background:var(--navy);color:#fff;font-size:13.5px}
+.kt .ks{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--tint);color:var(--soft);white-space:nowrap}
+.kt .ktt{font-size:13.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kt .kd{font-size:12px;color:var(--soft);margin-top:auto}
+.kt .kb{height:7px;border-radius:99px;background:var(--tint);overflow:hidden}
+.kt .kb span{display:block;height:100%;border-radius:99px;background:var(--gold)}
+.kt .kc{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700}
+.kt.p .ks{background:light-dark(#e3efe7,#173f2c);color:var(--green)}
+.kt.o{border:2px solid var(--gold);box-shadow:0 0 0 4px light-dark(rgba(217,166,46,.15),rgba(217,166,46,.12))}
+.kt.o .ks{background:var(--gold);color:#13315c}
+.kt.u{background:transparent;border-style:dashed;opacity:.78}
+.kt.u .kn b{background:var(--tint);color:var(--soft)}
+.kt.d{border-color:light-dark(#9fd1b2,#2f6e4b)}
+.kt.d .kn b{background:var(--green)}
+.kt.d .ks{background:light-dark(#e3efe7,#173f2c);color:var(--green)}
+.kt.m{border-color:light-dark(#efc2bc,#6b2f2a)}
+.kt.m .ks{background:light-dark(#fbe6e3,#4a1f1c);color:var(--red)}
+.kt[aria-pressed="true"]{outline:3px solid var(--navy);outline-offset:2px}
+.kpan{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.kpan h4{margin:0 0 4px;font-size:17px}
+.kvh{background:linear-gradient(135deg,#13315c,#1d4580);color:#fff;border-radius:22px;padding:20px;margin:0 0 14px}
+.kvh .kvt{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.kvh h2{margin:2px 0 4px;color:#fff;font-size:22px}
+.kvh p{margin:0;color:#d8e1ee}
+.kvh .ring b{color:#fff}
+.kvh .kvn{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.kvh .kvn button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.kvh .kvn button:disabled{opacity:.35;cursor:default}
+.kvh .kvn button:not(:disabled):hover{background:rgba(255,255,255,.18)}
+.kvc{display:grid;gap:8px;margin:14px 0 0}
+.kvc .r{display:grid;grid-template-columns:minmax(80px,auto) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.kvc .r .pb{height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.kvc .r .pb span{display:block;height:100%;background:var(--gold);border-radius:99px}
+.kvl{display:flex;flex-wrap:wrap;gap:6px}
+.kvl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.kvl button:hover{border-color:var(--gold)}
+.kvl.ok button{border-color:light-dark(#9fd1b2,#2f6e4b)}
+.kvl.no button{border-color:light-dark(#efc2bc,#6b2f2a)}
+.kq{border:1px solid var(--line);border-radius:14px;margin:0 0 8px;background:var(--card)}
+.kq summary{cursor:pointer;padding:12px 14px;font-weight:700;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;list-style:none}
+.kq summary::-webkit-details-marker{display:none}
+.kq summary small{flex:none;background:var(--tint);border-radius:999px;padding:2px 9px;font-size:12.5px}
+.kq .kqa{padding:0 14px 12px;display:grid;gap:8px}
+.kq .kqa div{border-inline-start:3px solid var(--gold);background:var(--tint);border-radius:10px;padding:8px 10px}
+.kq .kqa div button{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--goldtx);cursor:pointer;display:block;margin:0 0 2px}
+.kq .kqa div p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:520px){.k30g{grid-template-columns:repeat(2,minmax(0,1fr))}.kt{min-height:118px;padding:10px}.k30t button{padding:7px 11px}}
 </style>
 </head>
 <body>
@@ -712,9 +773,58 @@ function buugHtml(s){if(D._T)return `<section class="card"><h3 class="h3i">📓 
  ${L.length?`<div class="seg nbf" style="margin-top:10px"><button type="button" data-bf="all" aria-pressed="${BF==='all'}">Dhammaan ${L.length}</button>${Object.keys(BN).filter(k=>cnt[k]).map(k=>`<button type="button" data-bf="${esc(k)}" aria-pressed="${BF===k}">${BN[k]} ${cnt[k]}</button>`).join('')}</div>
  <div class="notes">${V.map(n=>`<article class="note" style="--c:${BC[n[2]]||'var(--gold)'}"><header><span>${BN[n[2]]||'💡'} ${esc(n[2])}</span><time>${fmtD(n[1])}</time></header><p>${esc(n[3])}</p><div class="row"><button class="btn line sm" type="button" data-bto="${n[0]}">${I('send',14)} U dir macallinka</button><button class="btn line sm" type="button" data-bdel="${n[0]}" aria-label="Tirtir">${I('trash',14)} Tirtir</button></div></article>`).join('')}</div>`:'<p class="empty">Weli wax kuma qorin. Fikraddaada ugu horreysa qor! ✨</p>'}</section>`}
 function waCard(s){return `<section class="card talo" id="wa${SI}">${s.wa?`<p style="margin:0" class="small">📲 Lambarkaaga WhatsApp: <b>${esc(s.wa)}</b> · <button class="back" style="margin:0;padding:0" type="button" data-wae="${SI}">Beddel</button></p><div hidden id="waf${SI}">`:`<h3>📲 Lambarkaaga WhatsApp</h3><p class="small" style="margin:-4px 0 8px">Geli lambarkaaga si macallinku kuugu soo ogeysiiyo marka uu talo kuu soo diro. Macallinka oo keliya ayaa arka.</p><div>`}<div class="row" style="margin-top:8px"><input type="tel" inputmode="tel" placeholder="Tusaale: 063 7555644" aria-label="Lambarka WhatsApp" style="flex:1;min-width:180px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px"><button class="btn gold" type="button" data-wan="${SI}">Kaydi</button></div><span class="err"></span></div></section>`}
+
+/* ---------- 3 Heer · 30 Kulan: kulan walba xogtiisa gooni ---------- */
+const KALL=(window.KULAMADA||[]).map(k=>[k.h+'·'+k.k,k.h,k.k]).sort((a,b)=>kCmp(a[0],b[0]));
+const kState=key=>{const kd=KD[key]||{};if(!kd.fur||!kOpen(kd))return 'u';return (kd.xir||kd.fur)>=TODAY?'o':'p'};
+const kHeerNow=()=>{const n=KALL.find(([k])=>kState(k)!=='p');return n?n[1]:3};
+let KH=0,SK=null,KQ=null;
+function k30Tabs(cnt){return `<div class="k30t" role="group" aria-label="Heerarka">${[1,2,3].map(h=>`<button type="button" data-kh="${h}" aria-pressed="${KH===h}">Heer ${h}${cnt?` <small>${cnt(h)}</small>`:''}</button>`).join('')}</div>`}
+function bindK30(root,re){root.querySelectorAll('[data-kh]').forEach(b=>b.onclick=()=>{KH=+b.dataset.kh;re()})}
+// Macallinka: dashboard card
+function k30Html(base){if(!KH)KH=kHeerNow();const n=base.length;
+ const cnt=h=>{const ks=KALL.filter(c=>c[1]===h&&kState(c[0])!=='u');return ks.length+'/10'};
+ const tiles=KALL.filter(c=>c[1]===KH).map(([key,h,k])=>{const st=kState(key),f=base.filter(s=>s.done.includes(key)).length,p=n?Math.round(100*f/n):0,kd=KD[key]||{};
+  const lab=st==='u'?'Soo socda':st==='o'?'● Furan maanta':'✓ La qabtay';
+  return `<button type="button" class="kt ${st}" data-kv="${key}" title="${esc(kName(h,k)+(TITLE[key]?': '+TITLE[key]:''))}"><span class="kn"><b>K${k}</b><span class="ks">${lab}</span></span><span class="ktt">${esc(TITLE[key]||kName(h,k))}</span>${st==='u'?`<span class="kd">📅 ${fmtDay(kd.fur)}</span>`:`<span class="kc"><span>${f}/${n} buuxiyay</span><span>${p}%</span></span><span class="kb"><span style="width:${p}%"></span></span>`}</button>`}).join('');
+ const done=KALL.filter(c=>c[1]===KH&&kState(c[0])!=='u').length;
+ return `<section class="card k30" id="k30"><div class="k30h"><h3 class="h3i">📚 3 Heer · 30 Kulan</h3>${k30Tabs(cnt)}</div><p class="k30s">Heer ${KH}: ${done} kulan ayaa furmay, ${10-done} ayaa soo socda. Riix kulan si aad u aragto xogtiisa oo keliya: cidda buuxisay iyo jawaabaha su'aal kasta.</p><div class="k30g">${tiles}</div></section>`}
+function k30Re(){const c=document.getElementById('k30');if(c){const t=document.createElement('div');t.innerHTML=k30Html(LASTB);c.replaceWith(t.firstElementChild);bindK30T()}}
+function bindK30T(){const c=document.getElementById('k30');if(!c)return;bindK30(c,k30Re);c.querySelectorAll('[data-kv]').forEach(b=>b.onclick=()=>kView(b.dataset.kv))}
+// Macallinka: bogga hal kulan
+function kView(key,keep){main.className='';view='k';if(!keep)history.pushState({d:1},'');KQ=null;
+ const[h,k]=key.split('·').map(Number),kd=KD[key]||{},st=kState(key),ALL=D.students,base=ALL.filter(s=>cls==='all'||s.f===cls),
+  F=base.filter(s=>s.done.includes(key)),M=base.filter(s=>!s.done.includes(key)),p=base.length?F.length/base.length:0;
+ const ix=KALL.findIndex(c=>c[0]===key),prev=KALL[ix-1],next=KALL[ix+1];
+ const FS=[...new Set(base.map(s=>s.f))].sort();
+ const byC=FS.map(f=>{const a=base.filter(s=>s.f===f),d=a.filter(s=>s.done.includes(key)).length;return `<div class="r"><span class="ar" dir="auto">${esc(f||'Fasal la’aan')}</span><span class="pb"><span style="width:${a.length?Math.round(100*d/a.length):0}%"></span></span><b>${d}/${a.length}</b></div>`}).join('');
+ // Jawaabaha: su'aal kasta gooni, magaca ardayga la socda
+ const Q=[],QM={};base.forEach(s=>(s.ans||[]).forEach(a=>{if(a[0]!==key||!String(a[2]||'').trim())return;if(!QM[a[1]]){QM[a[1]]=[];Q.push(a[1])}QM[a[1]].push([s,a[2]])}));
+ const lst=(A,c)=>A.length?`<div class="kvl ${c}">${A.sort((a,b)=>a.n.localeCompare(b.n)).map(s=>`<button type="button" data-si2="${ALL.indexOf(s)}">${nm(s.n)}</button>`).join('')}</div>`:'<p class="small">—</p>';
+ main.innerHTML=`<div class="dtop"><button class="bkb" id="bk" type="button"><span class="bki">${I('chev',18)}</span>Dashboard-ka</button>${cls==='all'?'':`<span class="chip ar" dir="rtl">${esc(cls)}</span>`}</div>
+ <section class="kvh"><div class="kvt"><div class="ring">${ringSvg(p)}<b>${Math.round(100*p)}%</b></div><div><p>${esc(kName(h,k))} · ${st==='u'?'Wuxuu furmayaa ':''}${fmtDay(kd.fur)}</p><h2>${esc(TITLE[key]||kName(h,k))}</h2><p><b style="color:#f3c64d">${F.length}</b> ayaa buuxiyay · <b>${M.length}</b> ayaan buuxin · ${base.length} arday</p></div></div>
+ ${FS.length>1&&st!=='u'?`<div class="kvc">${byC}</div>`:''}
+ <div class="kvn"><button type="button" data-kvg="${prev?prev[0]:''}" ${prev?'':'disabled'}>← ${prev?'K'+prev[2]+(prev[1]!==h?' (H'+prev[1]+')':''):''}</button><button type="button" data-kvg="${next?next[0]:''}" ${next?'':'disabled'}>${next?'K'+next[2]+(next[1]!==h?' (H'+next[1]+')':''):''} →</button></div></section>
+ ${st==='u'?`<section class="card"><p class="small" style="margin:0">Kulankan weli ma furmin. Wuxuu furmayaa <b>${fmtDay(kd.fur)}</b> 5:00 subaxnimo.</p>${kd.fariin?`<blockquote class="hq">“${esc(kd.fariin)}”</blockquote>`:''}</section>`:`
+ <section class="card"><h3 class="h3i">✅ Buuxiyay (${F.length})</h3>${lst(F,'ok')}</section>
+ <section class="card"><h3 class="h3i">⭕ Aan buuxin (${M.length})</h3>${lst(M,'no')}</section>
+ <section class="card"><h3 class="h3i">📝 Jawaabaha su'aal kasta (${Q.length} su'aalood)</h3>${Q.length?Q.map((q,j)=>`<details class="kq"${j===0?' open':''}><summary><span>${j+1}. ${esc(q)}</span><small>${QM[q].length}</small></summary><div class="kqa">${QM[q].map(([s,a])=>`<div><button type="button" data-si2="${ALL.indexOf(s)}">${nm(s.n)}</button><p>${esc(a)}</p></div>`).join('')}</div></details>`).join(''):'<p class="small">Weli jawaab lama helin. Jawaabaha qoraalka ah waxay soo muuqdaan dhowr daqiiqo kadib marka la buuxiyo.</p>'}</section>`}`;
+ if(!keep)window.scrollTo(0,0);document.getElementById('bk').onclick=()=>history.back();
+ main.querySelectorAll('[data-kvg]').forEach(b=>b.onclick=()=>{if(b.dataset.kvg){KH=+b.dataset.kvg.split('·')[0];kView(b.dataset.kvg,1);window.scrollTo(0,0)}});
+ main.querySelectorAll('[data-si2]').forEach(b=>b.onclick=()=>tDetail(+b.dataset.si2))}
+// Ardayga: Kulamadayda (3 heer, 30 kulan)
+function sK30(s){if(!KH)KH=kHeerNow();const me=!D._T;
+ const sst=key=>s.done.includes(key)?'d':kState(key)==='u'?'u':kState(key)==='o'?'o':'m';
+ const cnt=h=>KALL.filter(c=>c[1]===h&&s.done.includes(c[0])).length+'/10';
+ const tiles=KALL.filter(c=>c[1]===KH).map(([key,h,k])=>{const st=sst(key),kd=KD[key]||{},u=me&&st==='o'&&fUrl(key);
+  const lab=st==='d'?'✓ La buuxiyay':st==='o'?'Buuxi maanta →':st==='m'?'✕ Lama buuxin':'Soo socda';
+  const inner=`<span class="kn"><b>K${k}</b><span class="ks">${lab}</span></span><span class="ktt">${esc(TITLE[key]||kName(h,k))}</span><span class="kd">📅 ${fmtDay(kd.fur)}</span>`;
+  return u?`<a class="kt o" href="${u}" target="_blank" rel="noopener">${inner}</a>`:`<button type="button" class="kt ${st}" data-sk="${key}" aria-pressed="${SK===key}">${inner}</button>`}).join('');
+ let pan='';if(SK&&KD[SK]&&KD[SK].h===KH){const[h,k]=SK.split('·').map(Number),kd=KD[SK],st=sst(SK),A=(s.ans||[]).filter(a=>a[0]===SK);
+  pan=`<div class="kpan" id="kpan"><h4>${esc(kName(h,k))}</h4><p class="small" style="margin:0 0 10px">${esc(TITLE[SK]||'')} · ${fmtDay(kd.fur)}</p>${st==='u'?`<p class="small">Wuxuu furmayaa <b>${fmtDay(kd.fur)}</b> 5:00 subaxnimo.</p>${kd.fariin?`<blockquote class="hq">“${esc(kd.fariin)}”</blockquote>`:''}`:A.length?`<div class="qa">${A.map(a=>`<p class="q">${esc(a[1])}</p><p class="a">${esc(a[2])}</p>`).join('')}</div>`:st==='d'?'<p class="small">Waad buuxisay ✓. Jawaabahaagu waxay halkan ka muuqan doonaan dhowr daqiiqo kadib.</p>':'<p class="small">Kulankan weli lama buuxin. Haddii foomku xiran yahay, la hadal macallinka.</p>'}</div>`}
+ return `<section class="card k30" id="k30"><div class="k30h"><h3 class="h3i">📚 Kulamadayda</h3>${k30Tabs(cnt)}</div><p class="k30s">Riix kulan si aad u aragto jawaabahaaga kulankaas oo keliya.</p><div class="k30g">${tiles}</div>${pan}</section>`}
 function kulamadaHtml(s,cols){const done=s.done.length,tot=cols.length;
- const oc=openCols(cols);return `<section class="card"><h3 class="h3i">📚 Kulamadayda</h3>${oc.length?kulanGrid(s,oc,1):'<p class="small">Weli kulan lama furin.</p>'}${done<tot?`<p class="row" style="margin:12px 0 0"><a class="btn green" href="https://classroom.google.com/" target="_blank" rel="noopener">Fur Google Classroom oo buuxi</a></p>`:''}</section>
- <section class="card"><h3 class="h3i">📝 Jawaabahayga</h3>${answers(s.ans,cols)}</section>${s.cab?`<section class="card"><h3>Koritaankayga</h3>${growth(s,D.meta.cabQ)}</section>`:''}${waCard(s)}${faqHtml()}
+ return `${sK30(s)}${s.cab?`<section class="card"><h3>Koritaankayga</h3>${growth(s,D.meta.cabQ)}</section>`:''}${waCard(s)}${faqHtml()}
  <footer>Xogta waxaa la cusboonaysiiyay: ${fmtD(D.meta.updated)} · waxay is cusboonaysiisaa 5-tii daqiiqoba mar<br>Cid kale ma arki karto xogtaada, macallinka mooyee. · <a href="${WA}" style="color:var(--goldtx)">Su'aal? WhatsApp</a></footer>`}
 function tabBar(unread){return `<div class="tabbar" role="navigation" aria-label="Qaybaha bogga">${TABS.map(([id,ic,l])=>`<button type="button" data-tab="${id}" aria-current="${STAB===id?'page':'false'}">${I(ic,22)}<span>${l}</span>${id==='chat'&&unread?'<i class="dotb" aria-label="Fariin cusub"></i>':''}</button>`).join('')}</div>`}
 function student(keep){main.className='stu';if(SI>=D.students.length)SI=0;const s=D.students[SI],cols=withDone(D.meta.cols||[],s);
@@ -750,6 +860,7 @@ function bindStudent(s){
  on('[data-tab]',b=>goTab(b.dataset.tab));main.querySelectorAll('.peek').forEach(p=>p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goTab('chat')}});
  on('[data-go]',b=>{const g=b.dataset.go;if(g==='kul'){goTab('kul');return}const el=document.getElementById(g);if(el){const y=el.getBoundingClientRect().top+scrollY-(document.querySelector('nav')?.offsetHeight||60)-10;scrollTo({top:y,behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
  on('[data-si]',b=>{SI=+b.dataset.si;HEDIT=false;student()});
+ on('[data-kh]',b=>{KH=+b.dataset.kh;SK=null;student(true)});on('[data-sk]',b=>{SK=SK===b.dataset.sk?null:b.dataset.sk;student(true);const pn=document.getElementById('kpan');if(pn&&SK)pn.scrollIntoView({behavior:'smooth',block:'nearest'})});
  on('[data-hed]',()=>{if(D._T)return;HEDIT=true;STAB='hadaf';student(true);const c=document.getElementById('hcard');if(c)c.scrollIntoView({block:'start'})});
  on('[data-hgo]',()=>{if(D._T)return;STAB='hadaf';sessionStorage.setItem('stab','hadaf');HEDIT=true;student()});
  on('[data-hx]',()=>{HEDIT=false;student(true)});
@@ -830,7 +941,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   <button type="button" class="kpi ${behind?'warn':''}" data-f="behind" aria-pressed="${flt==='behind'}"><span class="ic">${I('clock',20)}</span><b>${behind}</b><span>Ka dambeeya (3+)</span></button>
   <button type="button" class="kpi ${flag?'warn':''}" data-f="flag" aria-pressed="${flt==='flag'}"><span class="ic">${I('msg',20)}</span><b>${flag}</b><span>Talo / digniin${news?` · <i class="nb">${I('bell',12)} ${news}</i>`:''}</span></button>
   <button type="button" class="kpi kv" data-f="vis" aria-pressed="${flt==='vis'}"><span class="ic">${I('eye',20)}</span><b>${seen}<small>/${base.length}</small></b><span>Furay Horumarkayga</span><span class="pb"><span style="width:${base.length?Math.round(100*seen/base.length):0}%"></span></span></button></div>
- ${(LASTB=base,darbiHtml())}${remindHtml(base,cols)}${kooxHtml()}
+ ${(LASTB=base,k30Html(base))}${darbiHtml()}${remindHtml(base,cols)}${kooxHtml()}
  ${cls==='all'&&classes.length>1?`<section class="card"><h3 class="h3i">${I('grad',20)} Fasallada</h3><div class="cls2">${classes.map(c=>`<button type="button" class="crow2" data-c="${esc(c.f)}"><span class="${c.f?'ar':''}" dir="auto">${esc(fl(c.f))}</span><span class="pb big"><span style="width:${c.p}%"></span></span><b>${c.p}%</b><small>${c.n} arday · <i class="okc">${I('ok',12)} ${c.ok}</i> · <i class="bhc">${I('down',12)} ${c.bh}</i> · <i class="vsc">${I('eye',12)} ${c.vs}</i></small></button>`).join('')}</div></section>`:''}
  ${(()=>{const hc={},cc={},main1={};base.forEach(s=>{if(!s.hd)return;if(s.hd.h){hc[s.hd.h]=(hc[s.hd.h]||0)+1;main1[s.hd.h]=(main1[s.hd.h]||0)+1}s.hd.o.forEach(o=>hc[o]=(hc[o]||0)+1);s.hd.c.forEach(c=>cc[c]=(cc[c]||0)+1)});const hs=Object.entries(hc).sort((a,b)=>b[1]-a[1]),cs=Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!hs.length&&!cs.length)return '';const nh=base.filter(s=>s.hd).length;const mx=cs.length?cs[0][1]:1;
   return `<section class="card hdc"><h3 class="h3i">${I('flag',20)} Hadafyada ardayda</h3><p class="small" style="margin:4px 0 10px">Waxa ay ardaydu qoreen. Taabo si aad u aragto ardayda. Wax ka beddel bogga "Hadafyada" ee Sheet-ka.</p><div class="hchips">${hs.map(([h,n])=>`<button type="button" class="hchip" data-f="hd:${esc(h)}" aria-pressed="${flt==='hd:'+h}"><span class="he">${HDI[h]||'⭐'}</span><span class="ht">${esc(h)}</span><b>${n}</b>${main1[h]?`<small>${main1[h]} ugu weyn</small>`:''}</button>`).join('')}</div>${cs.length?`<h4 class="hsub">Caqabadaha ugu badan</h4><div class="cqs">${cs.map(([c,n],k)=>`<button type="button" class="cq" data-f="cq:${esc(c)}" aria-pressed="${flt==='cq:'+c}"><span class="cqi">${CQI[c]||'⚠️'}</span><span class="cqt"><span class="cqn"><span>${esc(c)}</span><b>${n}<small> arday</small></b></span><span class="cqb"><span style="width:${Math.max(4,Math.round(100*n/mx))}%"></span></span><small class="cqp">${nh?Math.round(100*n/nh):0}% ardayda${k===0?' · ugu badan':''}</small></span></button>`).join('')}</div>`:''}</section>`})()}
@@ -847,6 +958,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   Z.querySelectorAll('[data-tm]').forEach(b=>{const v=b.dataset.tm;b.onclick=()=>{if(v==='rf'){load(1);return}TMP=TMP===v?null:v;sync(null)};if(canHover&&v!=='rf')b.onmouseenter=()=>{clearTimeout(T);if(!TMP)sync(v)}});
   if(canHover){Z.onmouseleave=()=>{T=setTimeout(()=>{if(!TMP)sync(null)},180)};Z.onmouseenter=()=>clearTimeout(T)}
   Z.querySelectorAll('[data-tpx]').forEach(b=>b.onclick=()=>{TMP=null;sync(null)})}}
+ bindK30T();
  main.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{flt='miss:'+b.dataset.tk;TMP=null;teacher();const l=document.getElementById('lst');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})});
  const qi=document.getElementById('q');const go=()=>{clearTimeout(qT);qT=setTimeout(()=>{qv=qi.value;const nq=qv.trim().replace(/\s+/g,' ').toLowerCase();if(nq!==q){q=nq;teacher(1)}},250)};qi.oninput=e=>{qv=qi.value;if(!e.isComposing)go()};qi.addEventListener('compositionend',go);
  document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tDetail(+b.dataset.i)}}
