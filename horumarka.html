@@ -920,7 +920,7 @@ function kcHtml(key,base){const ALL=D.students,by=kcData(key,base);
 function kcRe(key,base){base=D.students.filter(s=>cls==='all'||s.f===cls);const c=document.getElementById('kcx');if(!c)return;const t=document.createElement('div');t.innerHTML=kcHtml(key,base);c.replaceWith(t.firstElementChild);kcBind(key,base)}
 async function kSendMany(items,prog){let r=null;try{r=await api({action:'talo_koox',items},90000)}catch(e){r=null}
  if(r&&r.ok)return r;if(r&&r.err!=='role')throw 0;
- for(let i=0;i<items.length;i++){prog(i+1,items.length);r=await api({action:'talo',key:items[i].key,text:items[i].text},45000);if(!r||!r.ok)throw i}return r}
+ for(let i=0;i<items.length;i++){prog(i+1,items.length);r=await api({action:'talo',key:items[i].key,text:items[i].text},90000);if(!r||!r.ok)throw i}return r}
 function kcBind(key,base){const c=document.getElementById('kcx');if(!c)return;const by=()=>kcData(key,base);
  c.querySelectorAll('[data-kc]').forEach(b=>b.onclick=()=>{KC=b.dataset.kc;KR=null;KWA=0;kcRe(key,base)});
  c.querySelectorAll('[data-kr]').forEach(b=>b.onclick=()=>{KR=b.dataset.kr||null;kcRe(key,base)});
@@ -939,7 +939,7 @@ function kcBind(key,base){const c=document.getElementById('kcx');if(!c)return;co
   catch(x){b.disabled=false;g('kge').textContent='Qaar lama dirin. Isku day mar kale.'}};
  c.querySelectorAll('[data-k1]').forEach(b=>b.onclick=()=>{const w=c.querySelector(`[data-k1w="${b.dataset.k1}"]`);w.hidden=!w.hidden;if(!w.hidden)w.querySelector('textarea').focus()});
  c.querySelectorAll('[data-k1s]').forEach(b=>b.onclick=async()=>{const s=D.students.find(x=>x.f+'|'+x.n===b.dataset.k1s),w=b.closest('.k1w'),t=w.querySelector('textarea').value.trim(),er=w.querySelector('.err');if(!t)return;b.disabled=true;er.textContent='Waa la dirayaa…';
-  try{const r=await api({action:'talo',key:s.f+'|'+s.n,text:t},45000);if(!r||!r.ok)throw 0;D=r;er.textContent='✓ Waa la diray';toast('✓ Waa loo diray '+fName(s.n))}catch(x){b.disabled=false;er.textContent='Lama dirin. Isku day mar kale.'}})}
+  try{const r=await api({action:'talo',key:s.f+'|'+s.n,text:t},90000);if(!r||!r.ok)throw 0;D=r;er.textContent='✓ Waa la diray';toast('✓ Waa loo diray '+fName(s.n))}catch(x){b.disabled=false;er.textContent='Lama dirin. Isku day mar kale.'}})}
 function kView(key,keep){main.className='';view='k';if(!keep)history.pushState({d:1},'');KQ=null;
  const[h,k]=key.split('·').map(Number),kd=KD[key]||{},st=kState(key),ALL=D.students,base=ALL.filter(s=>cls==='all'||s.f===cls),
   F=base.filter(s=>s.done.includes(key)),M=base.filter(s=>!s.done.includes(key)),p=base.length?F.length/base.length:0;
