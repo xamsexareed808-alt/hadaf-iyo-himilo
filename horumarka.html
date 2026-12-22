@@ -578,6 +578,11 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .ksplit button{font:inherit;text-align:start;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .ksplit button b{font-size:20px}.ksplit button span{font-weight:800;font-size:14px}.ksplit button small{font-size:12px;color:var(--soft)}
 .ksplit button[aria-pressed="true"]{border-color:var(--amber);background:light-dark(#fff6e0,#3a3112)}
+.tln{border-color:light-dark(#9fd1b2,#2f6e4b)}
+.tlg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tlb{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--tint)}
+.tlb>b{display:block;margin:0 0 2px}.tlb .small{margin:0 0 8px}.tlb .row{gap:8px;flex-wrap:wrap}
+@media (max-width:620px){.tlg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -598,7 +603,7 @@ const waNum=n=>{let d=String(n||'').replace(/\D/g,'').replace(/^0+/,'');return d
 const PAGE='https://xamsexareed808-alt.github.io/hadaf-iyo-himilo/horumarka.html';
 // WhatsApp: emoji-ga waa laga saaraa (qaar waxay u muuqdaan "�" marka link-ga la furo), api.whatsapp.com ayaa la isticmaalaa
 const waTxt=t=>String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/[ \t]+\n/g,'\n').replace(/[ \t]{2,}/g,' ').trim();
-const waUrl=(d,t)=>`https://api.whatsapp.com/send?phone=${d}&text=${encodeURIComponent(waTxt(t))}`;
+const waUrl=(d,t)=>`https://api.whatsapp.com/send?${d?'phone='+d+'&':''}text=${encodeURIComponent(waTxt(t))}`;
 const waLink=s=>{const d=waNum(s.wa);if(!d)return '';const t=`Assalaamu calaykum ${s.n} 🌸\nMacallinka ayaa kuu soo diray talo cusub. Ka eeg bogga Horumarkayga (Gmail-kaaga ku gal):\n${PAGE}`;return waUrl(d,t)};
 const FORMS={"1·1": "1pw-zNa_wSUKliOQqKbGl_5MsyDoPyHgvYRe-wASf0no", "1·2": "1qd3RPWffKady_J_hs_jifYcbISBBfEtcjXTeulrPrlU", "1·3": "1gDhKwxDQKXbQIKmT9IzpGb1DEKT3GQHOW3D3Pk_fE04", "1·4": "1f7WHUmohJL1CxtmbirhMV7JVN9RYROzVVEjUo18jwmE", "1·5": "1iKwxJok5gTXGbHXTTq8bO7NNiErPN7DJdyoR_G736JU", "1·6": "1yAeOcRl4_BWXuEcp1LDLDG-DqJ7DJ2WvnsR_O-OVO3I", "1·7": "1-Al1dH8Z4YCkpWkd1es9gS5LTtLJWhibTW_TvZBC3JQ", "1·8": "1LQkL2isUwFp41Rf1q1xrP3VJtb6H2CZ1ZeBrwEpRv0E", "1·9": "1PRw-_uUv8XssQMVfKoHd4ri9TuIqiAQim6CeZIXz4SI", "1·10": "1GrUpmYRedP99-VUAXGeN1Hl1l2EylX3vGd9nOnvdEFs"};
 const fUrl=k=>FORMS[k]?'https://docs.google.com/forms/d/'+FORMS[k]+'/viewform':'';
@@ -823,6 +828,19 @@ function buugHtml(s){if(D._T)return `<section class="card"><h3 class="h3i">📓 
  <div class="notes">${V.map(n=>`<article class="note" style="--c:${BC[n[2]]||'var(--gold)'}"><header><span>${BN[n[2]]||'💡'} ${esc(n[2])}</span><time>${fmtD(n[1])}</time></header><p>${esc(n[3])}</p><div class="row"><button class="btn line sm" type="button" data-bto="${n[0]}">${I('send',14)} U dir macallinka</button><button class="btn line sm" type="button" data-bdel="${n[0]}" aria-label="Tirtir">${I('trash',14)} Tirtir</button></div></article>`).join('')}</div>`:'<p class="empty">Weli wax kuma qorin. Fikraddaada ugu horreysa qor! ✨</p>'}</section>`}
 function waCard(s){return `<section class="card talo" id="wa${SI}">${s.wa?`<p style="margin:0" class="small">📲 Lambarkaaga WhatsApp: <b>${esc(s.wa)}</b> · <button class="back" style="margin:0;padding:0" type="button" data-wae="${SI}">Beddel</button></p><div hidden id="waf${SI}">`:`<h3>📲 Lambarkaaga WhatsApp</h3><p class="small" style="margin:-4px 0 8px">Geli lambarkaaga si macallinku kuugu soo ogeysiiyo marka uu talo kuu soo diro. Macallinka oo keliya ayaa arka.</p><div>`}<div class="row" style="margin-top:8px"><input type="tel" inputmode="tel" placeholder="Tusaale: 063 7555644" aria-label="Lambarka WhatsApp" style="flex:1;min-width:180px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px"><button class="btn gold" type="button" data-wan="${SI}">Kaydi</button></div><span class="err"></span></div></section>`}
 
+/* ---------- Ogeysiis WhatsApp: ardayda talo cusub u taal ---------- */
+const tlLast=s=>{const m=[...(s.tl||[])].reverse().find(x=>x[1]!=='arday');return m?m[0]:''};
+const tlNew=s=>{const t=tlLast(s);return !!t&&!(s.vis&&s.vis[1]>t)};
+const tlnK=s=>'tln:'+s.f+'|'+s.n+':'+tlLast(s);
+const GRPTXT=()=>`Assalaamu calaykum ardayda sharafta leh.\nMacallinka ayaa talooyin gaar ah u soo diray ardayda qaar. Fur bogga Horumarkayga oo Gmail-kaaga ku gal. Haddii "Wada-hadal" uu leeyahay calaamad cas, talo ayaa kuu taal:\n${PAGE}`;
+function tlnHtml(base){const N=base.filter(tlNew);if(!N.length)return '';const P=N.filter(s=>!localStorage.getItem(tlnK(s))),W=P.filter(s=>waNum(s.wa)),nx=W[0];
+ return `<section class="card tln" id="tln"><h3 class="h3i">🔔 Ogeysii ardayda talada u taal</h3><p class="small" style="margin:2px 0 12px"><b>${N.length}</b> arday ayaa talo cusub u taal oo aan weli furin boggooda. ${P.length<N.length?`(${N.length-P.length} waa la ogeysiiyey.)`:''}</p>
+ <div class="tlg"><div class="tlb"><b>1 · Group-ka WhatsApp (hal mar)</b><p class="small">Fariin guud, magac la'aan. Riix, kadib dooro group-ka fasalka.</p><div class="row"><a class="btn green" href="${waUrl('',GRPTXT())}" target="_blank" rel="noopener">📲 U dir group-ka</a><button type="button" class="btn line" id="tlc">📋 Koobiyee</button></div></div>
+ <div class="tlb"><b>2 · Mid mid (WhatsApp)</b><p class="small">${W.length?`Riix badhanka: WhatsApp-ka ardayga ayaa furmaya. Marka aad soo laabato, kan xiga ayaa diyaar ah.`:'Dhammaan waa la ogeysiiyey ama lambar ma leh.'}</p>${nx?`<div class="row"><a class="btn gold" id="tlx" data-k="${esc(tlnK(nx))}" href="${waLink(nx)}" target="_blank" rel="noopener">📲 ${nm(nx.n)} <small>· ${W.length} ayaa haray</small></a><button type="button" class="btn line" id="tls">Ka bood</button></div>`:''}${P.length>W.length?`<p class="small" style="margin:8px 0 0">Lambar ma laha: ${P.filter(s=>!waNum(s.wa)).map(s=>nm(s.n)).join(', ')}</p>`:''}</div></div></section>`}
+function bindTln(){const c=document.getElementById('tln');if(!c)return;const re=()=>{const t=document.createElement('div');t.innerHTML=tlnHtml(LASTB)||'<i></i>';c.replaceWith(t.firstElementChild);bindTln()};
+ const cp=c.querySelector('#tlc');if(cp)cp.onclick=e=>cpy(GRPTXT(),e.currentTarget);
+ const x=c.querySelector('#tlx');if(x)x.addEventListener('click',()=>{localStorage.setItem(x.dataset.k,'1');setTimeout(re,400)});
+ const sk=c.querySelector('#tls');if(sk)sk.onclick=()=>{localStorage.setItem(x.dataset.k,'1');re()}}
 /* ---------- 3 Heer · 30 Kulan: kulan walba xogtiisa gooni ---------- */
 const KALL=(window.KULAMADA||[]).map(k=>[k.h+'·'+k.k,k.h,k.k]).sort((a,b)=>kCmp(a[0],b[0]));
 const kState=key=>{const kd=KD[key]||{};if(!kd.fur||!kOpen(kd))return 'u';return (kd.xir||kd.fur)>=TODAY?'o':'p'};
@@ -1072,7 +1090,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   <button type="button" class="kpi ${behind?'warn':''}" data-f="behind" aria-pressed="${flt==='behind'}"><span class="ic">${I('clock',20)}</span><b>${behind}</b><span>Ka dambeeya (3+)</span></button>
   <button type="button" class="kpi ${flag?'warn':''}" data-f="flag" aria-pressed="${flt==='flag'}"><span class="ic">${I('msg',20)}</span><b>${flag}</b><span>Talo / digniin${news?` · <i class="nb">${I('bell',12)} ${news}</i>`:''}</span></button>
   <button type="button" class="kpi kv" data-f="vis" aria-pressed="${flt==='vis'}"><span class="ic">${I('eye',20)}</span><b>${seen}<small>/${base.length}</small></b><span>Furay Horumarkayga</span><span class="pb"><span style="width:${base.length?Math.round(100*seen/base.length):0}%"></span></span></button></div>
- ${(LASTB=base,k30Html(base))}${darbiHtml()}${remindHtml(base,cols)}${kooxHtml()}
+ ${(LASTB=base,tlnHtml(base))}${k30Html(base)}${darbiHtml()}${remindHtml(base,cols)}${kooxHtml()}
  ${cls==='all'&&classes.length>1?`<section class="card"><h3 class="h3i">${I('grad',20)} Fasallada</h3><div class="cls2">${classes.map(c=>`<button type="button" class="crow2" data-c="${esc(c.f)}"><span class="${c.f?'ar':''}" dir="auto">${esc(fl(c.f))}</span><span class="pb big"><span style="width:${c.p}%"></span></span><b>${c.p}%</b><small>${c.n} arday · <i class="okc">${I('ok',12)} ${c.ok}</i> · <i class="bhc">${I('down',12)} ${c.bh}</i> · <i class="vsc">${I('eye',12)} ${c.vs}</i></small></button>`).join('')}</div></section>`:''}
  ${(()=>{const hc={},cc={},main1={};base.forEach(s=>{if(!s.hd)return;if(s.hd.h){hc[s.hd.h]=(hc[s.hd.h]||0)+1;main1[s.hd.h]=(main1[s.hd.h]||0)+1}s.hd.o.forEach(o=>hc[o]=(hc[o]||0)+1);s.hd.c.forEach(c=>cc[c]=(cc[c]||0)+1)});const hs=Object.entries(hc).sort((a,b)=>b[1]-a[1]),cs=Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!hs.length&&!cs.length)return '';const nh=base.filter(s=>s.hd).length;const mx=cs.length?cs[0][1]:1;
   return `<section class="card hdc"><h3 class="h3i">${I('flag',20)} Hadafyada ardayda</h3><p class="small" style="margin:4px 0 10px">Waxa ay ardaydu qoreen. Taabo si aad u aragto ardayda. Wax ka beddel bogga "Hadafyada" ee Sheet-ka.</p><div class="hchips">${hs.map(([h,n])=>`<button type="button" class="hchip" data-f="hd:${esc(h)}" aria-pressed="${flt==='hd:'+h}"><span class="he">${HDI[h]||'⭐'}</span><span class="ht">${esc(h)}</span><b>${n}</b>${main1[h]?`<small>${main1[h]} ugu weyn</small>`:''}</button>`).join('')}</div>${cs.length?`<h4 class="hsub">Caqabadaha ugu badan</h4><div class="cqs">${cs.map(([c,n],k)=>`<button type="button" class="cq" data-f="cq:${esc(c)}" aria-pressed="${flt==='cq:'+c}"><span class="cqi">${CQI[c]||'⚠️'}</span><span class="cqt"><span class="cqn"><span>${esc(c)}</span><b>${n}<small> arday</small></b></span><span class="cqb"><span style="width:${Math.max(4,Math.round(100*n/mx))}%"></span></span><small class="cqp">${nh?Math.round(100*n/nh):0}% ardayda${k===0?' · ugu badan':''}</small></span></button>`).join('')}</div>`:''}</section>`})()}
@@ -1089,7 +1107,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   Z.querySelectorAll('[data-tm]').forEach(b=>{const v=b.dataset.tm;b.onclick=()=>{if(v==='rf'){load(1);return}TMP=TMP===v?null:v;sync(null)};if(canHover&&v!=='rf')b.onmouseenter=()=>{clearTimeout(T);if(!TMP)sync(v)}});
   if(canHover){Z.onmouseleave=()=>{T=setTimeout(()=>{if(!TMP)sync(null)},180)};Z.onmouseenter=()=>clearTimeout(T)}
   Z.querySelectorAll('[data-tpx]').forEach(b=>b.onclick=()=>{TMP=null;sync(null)})}}
- bindK30T();
+ bindK30T();bindTln();
  main.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{flt='miss:'+b.dataset.tk;TMP=null;teacher();const l=document.getElementById('lst');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})});
  const qi=document.getElementById('q');const go=()=>{clearTimeout(qT);qT=setTimeout(()=>{qv=qi.value;const nq=qv.trim().replace(/\s+/g,' ').toLowerCase();if(nq!==q){q=nq;teacher(1)}},250)};qi.oninput=e=>{qv=qi.value;if(!e.isComposing)go()};qi.addEventListener('compositionend',go);
  document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tDetail(+b.dataset.i)}}
