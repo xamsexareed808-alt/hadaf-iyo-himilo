@@ -796,7 +796,7 @@ function heroHtml(s,cols){const done=s.done.length,tot=cols.length,p=tot?done/to
 function peekHtml(m,unread){return `<section class="card peek${unread?' new':''}" data-tab="chat" role="button" tabindex="0"><div class="pk-h"><span class="pk-i">🎓</span><b>Macallinka</b>${unread?'<em>Cusub</em>':''}<time>${fmtD(m[0])}</time></div><p>${esc(m[2].length>170?m[2].slice(0,168)+'…':m[2])}</p><span class="pk-a">Akhri oo ka jawaab →</span></section>`}
 function journeyHtml(s,cols){const open=new Set(cols.map(c=>c[0]));let nx=null,up=null,all=0;
  const rows=[1,2,3].map(h=>{let dn=0;const cells=[];for(let k=1;k<=10;k++){const key=h+'·'+k,kd=KD[key]||{},done=s.done.includes(key),isO=open.has(key)||kOpen(kd),u=!D._T&&fUrl(key);if(done)dn++;if(!done&&!isO&&!up)up=key;let c=done?'d':isO?'m':'u';if(!done&&isO&&!nx){nx=key;c+=' nx'}
-   const lab=esc(kName(h,k)+(TITLE[key]?' · '+TITLE[key]:'')+' · '+(done?'Waa la buuxiyey':isO?'Weli lama buuxin':'Wuxuu furmayaa '+fmtDay(kd.fur)));
+   const lab=esc(kName(h,k)+(TITLE[key]&&!kLockA(key)?' · '+TITLE[key]:'')+' · '+(done?'Waa la buuxiyey':isO?'Weli lama buuxin':'Wuxuu furmayaa '+fmtDay(kd.fur)));
    cells.push(!done&&isO&&u?`<a class="jd ${c}" href="${u}" target="_blank" rel="noopener" title="${lab}" aria-label="${lab}">${k}</a>`:`<span class="jd ${c}" role="img" title="${lab}" aria-label="${lab}">${k}</span>`)}
   all+=dn;return `<div class="jr"><div class="jr-h"><b>Heer ${h}</b><span>${HEERN[h-1]}</span><em>${dn}/10</em></div><div class="jt">${cells.join('')}</div></div>`}).join('');
  const g={};(s.ans||[]).forEach(a=>{g[a[0]]=(g[a[0]]||0)+wc(a[2])});const ks=Object.keys(g).filter(k=>g[k]>0).sort(kCmp),mx=Math.max(1,...ks.map(k=>g[k])),tw=ks.reduce((q,k)=>q+g[k],0);
@@ -902,6 +902,8 @@ function bindTln(){const c=document.getElementById('tln');if(!c)return;const re=
 /* ---------- 3 Heer · 30 Kulan: kulan walba xogtiisa gooni ---------- */
 const KALL=(window.KULAMADA||[]).map(k=>[k.h+'·'+k.k,k.h,k.k]).sort((a,b)=>kCmp(a[0],b[0]));
 const kState=key=>{const kd=KD[key]||{};if(!kd.fur||!kOpen(kd))return 'u';return (kd.xir||kd.fur)>=TODAY?'o':'p'};
+// Ardayga: kulamada furmay + kulanka xiga oo keliya ayaa ciwaankooda la arkaa
+const kLockA=key=>{const n=KALL.find(([k])=>kState(k)==='u');return kState(key)==='u'&&(!n||n[0]!==key)};
 const kHeerNow=()=>{const n=KALL.find(([k])=>kState(k)!=='p');return n?n[1]:3};
 let KH=0,SK=null,KQ=null;
 function k30Tabs(cnt){return `<div class="k30t" role="group" aria-label="Heerarka">${[1,2,3].map(h=>`<button type="button" data-kh="${h}" aria-pressed="${KH===h}">Heer ${h}${cnt?` <small>${cnt(h)}</small>`:''}</button>`).join('')}</div>`}
@@ -1032,10 +1034,10 @@ function sK30(s){if(!KH)KH=kHeerNow();const me=!D._T;
  const cnt=h=>KALL.filter(c=>c[1]===h&&s.done.includes(c[0])).length+'/10';
  const tiles=KALL.filter(c=>c[1]===KH).map(([key,h,k])=>{const st=sst(key),kd=KD[key]||{},u=me&&st==='o'&&fUrl(key);
   const lab=st==='d'?'✓ La buuxiyay':st==='o'?'Buuxi maanta →':st==='m'?'✕ Lama buuxin':'Soo socda';
-  const inner=`<span class="kn"><b>K${k}</b><span class="ks">${lab}</span></span><span class="ktt">${esc(TITLE[key]||kName(h,k))}</span><span class="kd">📅 ${fmtDay(kd.fur)}</span>`;
+  const inner=`<span class="kn"><b>K${k}</b><span class="ks">${lab}</span></span><span class="ktt">${kLockA(key)?'🔒 Qarsoon':esc(TITLE[key]||kName(h,k))}</span><span class="kd">📅 ${fmtDay(kd.fur)}</span>`;
   return u?`<a class="kt o" href="${u}" target="_blank" rel="noopener">${inner}</a>`:`<button type="button" class="kt ${st}" data-sk="${key}" aria-pressed="${SK===key}">${inner}</button>`}).join('');
  let pan='';if(SK&&KD[SK]&&KD[SK].h===KH){const[h,k]=SK.split('·').map(Number),kd=KD[SK],st=sst(SK),A=(s.ans||[]).filter(a=>a[0]===SK);
-  pan=`<div class="kpan" id="kpan"><h4>${esc(kName(h,k))}</h4><p class="small" style="margin:0 0 10px">${esc(TITLE[SK]||'')} · ${fmtDay(kd.fur)}</p>${st==='u'?`<p class="small">Wuxuu furmayaa <b>${fmtDay(kd.fur)}</b> 5:00 subaxnimo.</p>${kd.fariin?`<blockquote class="hq">“${esc(kd.fariin)}”</blockquote>`:''}`:A.length?`<div class="qa">${A.map(a=>`<p class="q">${esc(a[1])}</p><p class="a">${esc(a[2])}</p>`).join('')}</div>`:st==='d'?'<p class="small">Waad buuxisay ✓. Jawaabahaagu waxay halkan ka muuqan doonaan dhowr daqiiqo kadib.</p>':'<p class="small">Kulankan weli lama buuxin. Haddii foomku xiran yahay, la hadal macallinka.</p>'}</div>`}
+  pan=`<div class="kpan" id="kpan"><h4>${esc(kName(h,k))}</h4><p class="small" style="margin:0 0 10px">${kLockA(SK)?'🔒':esc(TITLE[SK]||'')} · ${fmtDay(kd.fur)}</p>${st==='u'?`<p class="small">Wuxuu furmayaa <b>${fmtDay(kd.fur)}</b> 5:00 subaxnimo.${kLockA(SK)?' Ciwaanka iyo mawduuca waxaad arki doontaa marka uu soo dhowaado.':''}</p>${kd.fariin&&!kLockA(SK)?`<blockquote class="hq">“${esc(kd.fariin)}”</blockquote>`:''}`:A.length?`<div class="qa">${A.map(a=>`<p class="q">${esc(a[1])}</p><p class="a">${esc(a[2])}</p>`).join('')}</div>`:st==='d'?'<p class="small">Waad buuxisay ✓. Jawaabahaagu waxay halkan ka muuqan doonaan dhowr daqiiqo kadib.</p>':'<p class="small">Kulankan weli lama buuxin. Haddii foomku xiran yahay, la hadal macallinka.</p>'}</div>`}
  return `<section class="card k30" id="k30"><div class="k30h"><h3 class="h3i">📚 Kulamadayda</h3>${k30Tabs(cnt)}</div><p class="k30s">Riix kulan si aad u aragto jawaabahaaga kulankaas oo keliya.</p><div class="k30g">${tiles}</div>${pan}</section>`}
 function kulamadaHtml(s,cols){const done=s.done.length,tot=cols.length;
  return `${sK30(s)}${s.cab?`<section class="card"><h3>Koritaankayga</h3>${growth(s,D.meta.cabQ)}</section>`:''}${waCard(s)}${faqHtml()}
