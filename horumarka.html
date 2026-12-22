@@ -583,6 +583,14 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .tlb{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--tint)}
 .tlb>b{display:block;margin:0 0 2px}.tlb .small{margin:0 0 8px}.tlb .row{gap:8px;flex-wrap:wrap}
 @media (max-width:620px){.tlg{grid-template-columns:1fr}}
+.ksf{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--tint);border-radius:999px;padding:4px;margin:0 0 12px}
+.ksf button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;border-radius:999px;padding:6px 12px;cursor:pointer}
+.ksf button b{font-weight:800;margin-inline-start:2px}
+.ksf button[aria-pressed="true"]{background:var(--sel);color:var(--selt)}
+.kss{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--tint);color:var(--soft)}
+.kss.y{background:light-dark(#e3efe7,#173f2c);color:var(--green)}
+.kss.n{background:light-dark(#fbe6e3,#4a1f1c);color:var(--red)}
+.kdone{margin:0 0 12px;padding:12px;border-radius:12px;background:light-dark(#e3efe7,#173f2c);color:var(--green);font-weight:700}
 </style>
 </head>
 <body>
@@ -884,7 +892,7 @@ function kClass(q,a){const Q=String(q||''),A=String(a||'').trim(),al=A.toLowerCa
  if(OKW.test(A))return ['enc','Guul ama horumar'];
  if(/ku fiicanahay|jeclaan lahaa|iga dhisa|iga caawiya|masuuliyaddooda|ka bartay|kay beddelay|hadda ogaaday|saaxiib(ka)? wanaagsan|inaan noqdo|sababta aan u rabo|ku noqon karaa/i.test(Q))return ['enc',/fiican/i.test(Q)?'Waxa uu ku fiican yahay':/jeclaan|noqdo|rabo/i.test(Q)?'Riyadiisa / hadafkiisa':/dhisa|caawiya/i.test(Q)?'Cid wanaag u keenta':'Wax wanaagsan oo uu qoray'];
  return ['oth',''];}
-let KR=null,KTX={},KWA=0,KTK='help';
+let KR=null,KTX={},KWA=0,KTK='help',KS='n',KLS=[];
 const blOf=it=>((it||[]).find(x=>x[2]===FOLQ)||(it||[])[0]||[])[1]||'';
 const KTPL={help:'Assalaamu calaykum {magac} 🤝\nWaan akhriyay waxaad ku qortay {kulan}. Waan kula garab taaganahay. Ma ii sheegi kartaa waxa kuugu adag hadda? Waxaan kuu soo diri doonaa talo kugu habboon.',
  fol:'Assalaamu calaykum {magac} 🔁\n{kulan} waxaad ku qortay ballan iyo qorshe. Sidee ayuu kuu socdaa? Halkan iigu soo qor hal tallaabo oo aad qaaday toddobaadkan.',
@@ -906,27 +914,34 @@ function kcHtml(key,base){const ALL=D.students,by=kcData(key,base);
  if(KC==='fol'&&!KR)KR=RC[FOLH]?'r:'+FOLH:RC[FOLQ]?'r:'+FOLQ:null;
  KTK=KC==='fol'&&KR==='r:'+FOLH?'folh':KC==='fol'&&KR==='r:'+FOLQ?'folq':KC;
  const L=(KR?L0.filter(([s,it])=>KR.startsWith('r:')?it.some(x=>x[2]===KR.slice(2)):((s.hd&&s.hd.c)||[]).includes(KR.slice(2))):L0).map(([s,it])=>[s,KR&&KR.startsWith('r:')?it.filter(x=>x[2]===KR.slice(2)):it]);
- const tpl=KTX[KTK]!=null?KTX[KTK]:KTPL[KTK],wa=L.filter(([s])=>waNum(s.wa)),sentK='kwa:'+key+':'+TODAY+':';
- const grp=L.length?`<div class="kgr"><h4>📣 U dir kooxdan · <b>${L.length}</b> arday${KR?` <span class="small">(${esc(KR.slice(2))})</span>`:''}</h4>
+ const tpl=KTX[KTK]!=null?KTX[KTK]:KTPL[KTK],since=(KD[key]||{}).fur||'';
+ // Loo diray? (fariinta kooxdan: kaydka qalabkan ama qoraal la mid ah) / fariin kale tan iyo kulanka / weli
+ const sSt=(s,it)=>{const loc=localStorage.getItem('ks:'+key+':'+KTK+':'+s.f+'|'+s.n),ms=(s.tl||[]).filter(m=>m[1]!=='arday'&&m[0]>=since),pre=kTxt(tpl,s,key,blOf(it)).slice(0,45),hit=ms.filter(m=>String(m[2]).startsWith(pre)).pop();return loc||hit?['y',hit?hit[0]:loc]:ms.length?['o',ms[ms.length-1][0]]:['n','']};
+ const SS=new Map(L.map(x=>[x[0],sSt(x[0],x[1])])),cnt={n:L.filter(x=>SS.get(x[0])[0]!=='y').length,y:L.filter(x=>SS.get(x[0])[0]==='y').length,all:L.length};
+ const LS=KLS=L.filter(x=>KS==='all'||(KS==='y')===(SS.get(x[0])[0]==='y'));
+ const wa=LS.filter(([s])=>waNum(s.wa)),sentK='kwa:'+key+':'+TODAY+':';
+ const ksf=L.length?`<div class="ksf" role="group" aria-label="Loo diray">${[['n','○ Aan loo dirin'],['y','✓ Loo diray'],['all','Dhammaan']].map(([k,t])=>`<button type="button" data-ks="${k}" aria-pressed="${KS===k}">${t} <b>${cnt[k]}</b></button>`).join('')}</div>`:'';
+ const grp=LS.length?`<div class="kgr"><h4>📣 U dir ${KS==='y'?'mar kale ':''}kooxdan · <b>${LS.length}</b> arday${KR?` <span class="small">(${esc(KR.slice(2))})</span>`:''}</h4>
   <p class="small" style="margin:0 0 8px"><b>{magac}</b> wuxuu noqonayaa magaca ardayga, <b>{kulan}</b> magaca kulanka${KTK==='folq'?', <b>{ballan}</b> waxa uu ku qoray ballankiisa':''}. Arday walba fariintiisa gaarka ah ayuu ku helayaa bogiisa (Wada-hadal). Ma arko cidda kale ee kooxda ku jirta.</p>
   <textarea id="kgt" maxlength="2000" aria-label="Fariinta kooxda">${esc(tpl)}</textarea>
-  <div class="row kgb"><button type="button" class="btn gold" id="kgs">💬 U dir app-ka (${L.length})</button><button type="button" class="btn line" id="kgw" aria-expanded="${!!KWA}">📲 WhatsApp (${wa.length})</button><button type="button" class="btn line" id="kgn">📋 Koobiyee lambarrada</button><button type="button" class="btn line" id="kgr">↺ Fariinta asalka</button></div><p class="err" id="kge" role="status"></p>
-  ${KWA?`<div class="kwl">${wa.length?`<p class="small" style="margin:0 0 6px">Riix mid kasta: WhatsApp ayaa ku furmaya fariinta oo diyaar ah. Kuwa aad dirtay waa la calaamadiyaa.</p>`+wa.map(([s,it])=>{const k=s.f+'|'+s.n,d=localStorage.getItem(sentK+k);return `<a class="kwa${d?' on':''}" data-kwk="${esc(k)}" href="${waUrl(waNum(s.wa),kTxt(tpl,s,key,blOf(it))+'\n\n'+PAGE)}" target="_blank" rel="noopener">${d?'✓':'📲'} ${nm(s.n)}</a>`}).join(''):''}${L.length>wa.length?`<p class="small" style="margin:8px 0 0">Lambar WhatsApp ma laha: ${L.filter(([s])=>!waNum(s.wa)).map(([s])=>nm(s.n)).join(', ')}</p>`:''}</div>`:''}</div>`:'';
+  <div class="row kgb"><button type="button" class="btn gold" id="kgs">💬 U dir app-ka (${LS.length})</button><button type="button" class="btn line" id="kgw" aria-expanded="${!!KWA}">📲 WhatsApp (${wa.length})</button><button type="button" class="btn line" id="kgn">📋 Koobiyee lambarrada</button><button type="button" class="btn line" id="kgr">↺ Fariinta asalka</button></div><p class="err" id="kge" role="status"></p>
+  ${KWA?`<div class="kwl">${wa.length?`<p class="small" style="margin:0 0 6px">Riix mid kasta: WhatsApp ayaa ku furmaya fariinta oo diyaar ah. Kuwa aad dirtay waa la calaamadiyaa.</p>`+wa.map(([s,it])=>{const k=s.f+'|'+s.n,d=localStorage.getItem(sentK+k);return `<a class="kwa${d?' on':''}" data-kwk="${esc(k)}" href="${waUrl(waNum(s.wa),kTxt(tpl,s,key,blOf(it))+'\n\n'+PAGE)}" target="_blank" rel="noopener">${d?'✓':'📲'} ${nm(s.n)}</a>`}).join(''):''}${LS.length>wa.length?`<p class="small" style="margin:8px 0 0">Lambar WhatsApp ma laha: ${LS.filter(([s])=>!waNum(s.wa)).map(([s])=>nm(s.n)).join(', ')}</p>`:''}</div>`:''}</div>`:L.length&&KS==='n'?'<p class="kdone">✓ Kooxdan dhammaan waa loo diray.</p>':'';
  return `<section class="card" id="kcx"><h3 class="h3i">🧭 Qoraallada oo la kala saaray</h3><p class="small" style="margin:2px 0 12px">Waxaa la kala saaray si otomaatig ah (nooca su'aasha iyo erayada jawaabta). Akhri ka hor intaadan go'aan gaarin. Ardaydu ma arkaan.</p>
  <div class="kc4">${KCAT.map(([k,e,t,c,d])=>`<button type="button" data-kc="${k}" aria-pressed="${KC===k}" style="--c:${c}"><b>${by[k].length}<small style="font-size:12px;font-weight:600;color:inherit"> arday</small></b><span>${e} ${t}</span><small>${d}</small></button>`).join('')}</div>
  ${KC==='fol'&&(RC[FOLH]||RC[FOLQ])?`<div class="ksplit" role="group" aria-label="Daba-gal">${[[FOLH,'❌','Ka haray ballankii','Waxay sheegeen inay ka hareen ballankoodii'],[FOLQ,'🤝','Ballan qaaday','Ballan cusub ama qorshe ay sheegeen']].map(([r,e,t,d])=>`<button type="button" data-kr="r:${esc(r)}" aria-pressed="${KR==='r:'+r}"><b>${RC[r]||0}</b><span>${e} ${t}</span><small>${d}</small></button>`).join('')}</div>`:''}${subs.length>1&&KC!=='fol'?`<div class="ksub" role="group" aria-label="Kooxo isku mid ah"><button type="button" data-kr="" aria-pressed="${!KR}">Dhammaan <b>${L0.length}</b></button>${subs.map(([k,t,n])=>`<button type="button" data-kr="${esc(k)}" aria-pressed="${KR===k}">${esc(t)} <b>${n}</b></button>`).join('')}</div>`:''}
- ${grp}
- <div class="kcs" style="--c:${cur[3]}">${L.length?L.map(([s,it])=>{const j0=ALL.indexOf(s),d=waNum(s.wa);return `<div class="kst"><div class="ksh"><button type="button" data-si2="${j0}">${nm(s.n)} <span class="small" style="font-weight:600">· ${esc(s.f||'')} →</span></button><span class="kact"><button type="button" class="kab" data-k1="${j0}">💬 Fariin</button>${d?`<a class="kab" href="${waUrl(d,kTxt(tpl,s,key,blOf(it)))}" target="_blank" rel="noopener">📲 WhatsApp</a>`:''}</span></div>${it.map(([q,a,r],j)=>`<div class="kit"><small>${esc(q.length>110?q.slice(0,108)+'…':q)}${r&&(!j||it[j-1][2]!==r)?`<em>${esc(r)}</em>`:''}</small><p>${esc(a)}</p></div>`).join('')}<div class="k1w" data-k1w="${j0}" hidden><textarea maxlength="2000" aria-label="Fariin u gaar ah">${esc(kTxt(tpl,s,key,blOf(it)))}</textarea><div class="row"><button type="button" class="btn gold" data-k1s="${esc(s.f+'|'+s.n)}">Dir</button><span class="err"></span></div></div></div>`}).join(''):'<p class="small">Qaybtan wax qoraal ah kuma jiraan.</p>'}</div></section>`}
+ ${ksf}${grp}
+ <div class="kcs" style="--c:${cur[3]}">${LS.length?LS.map(([s,it])=>{const j0=ALL.indexOf(s),d=waNum(s.wa),ss=SS.get(s),wd=localStorage.getItem(sentK+s.f+'|'+s.n);return `<div class="kst"><div class="ksh"><button type="button" data-si2="${j0}">${nm(s.n)} <span class="small" style="font-weight:600">· ${esc(s.f||'')} →</span></button><span class="kss ${ss[0]}">${ss[0]==='y'?'✓ Loo diray · '+fmtD(ss[1]):ss[0]==='o'?'✉️ Fariin kale · '+fmtD(ss[1]):'○ Weli looma dirin'}${wd?' · 📲 WhatsApp':''}</span><span class="kact"><button type="button" class="kab" data-k1="${j0}">💬 Fariin</button>${d?`<a class="kab" href="${waUrl(d,kTxt(tpl,s,key,blOf(it)))}" target="_blank" rel="noopener">📲 WhatsApp</a>`:''}</span></div>${it.map(([q,a,r],j)=>`<div class="kit"><small>${esc(q.length>110?q.slice(0,108)+'…':q)}${r&&(!j||it[j-1][2]!==r)?`<em>${esc(r)}</em>`:''}</small><p>${esc(a)}</p></div>`).join('')}<div class="k1w" data-k1w="${j0}" hidden><textarea maxlength="2000" aria-label="Fariin u gaar ah">${esc(kTxt(tpl,s,key,blOf(it)))}</textarea><div class="row"><button type="button" class="btn gold" data-k1s="${esc(s.f+'|'+s.n)}">Dir</button><span class="err"></span></div></div></div>`}).join(''):L.length?'':'<p class="small">Qaybtan wax qoraal ah kuma jiraan.</p>'}</div></section>`}
 function kcRe(key,base){base=D.students.filter(s=>cls==='all'||s.f===cls);const c=document.getElementById('kcx');if(!c)return;const t=document.createElement('div');t.innerHTML=kcHtml(key,base);c.replaceWith(t.firstElementChild);kcBind(key,base)}
 async function kSendMany(items,prog){let r=null;try{r=await api({action:'talo_koox',items},90000)}catch(e){r=null}
  if(r&&r.ok)return r;if(r&&r.err!=='role')throw 0;
  for(let i=0;i<items.length;i++){prog(i+1,items.length);r=await api({action:'talo',key:items[i].key,text:items[i].text},90000);if(!r||!r.ok)throw i}return r}
 function kcBind(key,base){const c=document.getElementById('kcx');if(!c)return;const by=()=>kcData(key,base);
- c.querySelectorAll('[data-kc]').forEach(b=>b.onclick=()=>{KC=b.dataset.kc;KR=null;KWA=0;kcRe(key,base)});
+ c.querySelectorAll('[data-kc]').forEach(b=>b.onclick=()=>{KC=b.dataset.kc;KR=null;KWA=0;KS='n';kcRe(key,base)});
  c.querySelectorAll('[data-kr]').forEach(b=>b.onclick=()=>{KR=b.dataset.kr||null;kcRe(key,base)});
+ c.querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>{KS=b.dataset.ks;kcRe(key,base)});
  c.querySelectorAll('[data-si2]').forEach(b=>b.onclick=()=>tDetail(+b.dataset.si2));
  const ta=c.querySelector('#kgt');if(ta)ta.oninput=()=>{KTX[KTK]=ta.value};
- const cur=()=>{const L0=by()[KC];return KR?L0.filter(([s,it])=>KR.startsWith('r:')?it.some(x=>x[2]===KR.slice(2)):((s.hd&&s.hd.c)||[]).includes(KR.slice(2))):L0};
+ const cur=()=>KLS,mark=k=>localStorage.setItem('ks:'+key+':'+KTK+':'+k,new Date().toISOString());
  const g=id=>c.querySelector('#'+id);
  if(g('kgr'))g('kgr').onclick=()=>{delete KTX[KTK];kcRe(key,base)};
  if(g('kgw'))g('kgw').onclick=()=>{KWA=KWA?0:1;kcRe(key,base)};
@@ -935,11 +950,11 @@ function kcBind(key,base){const c=document.getElementById('kcx');if(!c)return;co
  if(g('kgs'))g('kgs').onclick=async e=>{const b=e.currentTarget,t=(ta.value||'').trim(),L=cur();if(!t){ta.focus();return}
   if(!confirm('Ma u dirtaa fariintan '+L.length+' arday? Arday walba wuxuu ku arkayaa bogiisa, magaciisa ayaa ku jira.'))return;
   b.disabled=true;g('kge').textContent='Waa la dirayaa…';
-  try{const r=await kSendMany(L.map(([s,it])=>({key:s.f+'|'+s.n,text:kTxt(t,s,key,blOf(it))})),(i,n)=>{g('kge').textContent='Waa la dirayaa… '+i+'/'+n});D=r;toast('✓ Waa loo diray '+L.length+' arday');kcRe(key,base);const e2=document.getElementById('kge');if(e2)e2.textContent='✓ Waa loo diray '+L.length+' arday. Hadda WhatsApp ku ogeysii haddii aad rabto.'}
+  try{const r=await kSendMany(L.map(([s,it])=>({key:s.f+'|'+s.n,text:kTxt(t,s,key,blOf(it))})),(i,n)=>{g('kge').textContent='Waa la dirayaa… '+i+'/'+n});D=r;L.forEach(([s])=>mark(s.f+'|'+s.n));toast('✓ Waa loo diray '+L.length+' arday');kcRe(key,base);const e2=document.getElementById('kge');if(e2)e2.textContent='✓ Waa loo diray '+L.length+' arday. Hadda WhatsApp ku ogeysii haddii aad rabto.'}
   catch(x){b.disabled=false;g('kge').textContent='Qaar lama dirin. Isku day mar kale.'}};
  c.querySelectorAll('[data-k1]').forEach(b=>b.onclick=()=>{const w=c.querySelector(`[data-k1w="${b.dataset.k1}"]`);w.hidden=!w.hidden;if(!w.hidden)w.querySelector('textarea').focus()});
  c.querySelectorAll('[data-k1s]').forEach(b=>b.onclick=async()=>{const s=D.students.find(x=>x.f+'|'+x.n===b.dataset.k1s),w=b.closest('.k1w'),t=w.querySelector('textarea').value.trim(),er=w.querySelector('.err');if(!t)return;b.disabled=true;er.textContent='Waa la dirayaa…';
-  try{const r=await api({action:'talo',key:s.f+'|'+s.n,text:t},90000);if(!r||!r.ok)throw 0;D=r;er.textContent='✓ Waa la diray';toast('✓ Waa loo diray '+fName(s.n))}catch(x){b.disabled=false;er.textContent='Lama dirin. Isku day mar kale.'}})}
+  try{const r=await api({action:'talo',key:s.f+'|'+s.n,text:t},90000);if(!r||!r.ok)throw 0;D=r;mark(s.f+'|'+s.n);er.textContent='✓ Waa la diray';toast('✓ Waa loo diray '+fName(s.n))}catch(x){b.disabled=false;er.textContent='Lama dirin. Isku day mar kale.'}})}
 function kView(key,keep){main.className='';view='k';if(!keep)history.pushState({d:1},'');KQ=null;
  const[h,k]=key.split('·').map(Number),kd=KD[key]||{},st=kState(key),ALL=D.students,base=ALL.filter(s=>cls==='all'||s.f===cls),
   F=base.filter(s=>s.done.includes(key)),M=base.filter(s=>!s.done.includes(key)),p=base.length?F.length/base.length:0;
