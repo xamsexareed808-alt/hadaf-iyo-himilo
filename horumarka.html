@@ -396,7 +396,7 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .jd{transition:transform .15s}a.jd:hover{transform:scale(1.15)}
 .bd{transition:transform .18s}.bd:hover{transform:translateY(-3px)}
 .btn{transition:transform .15s,filter .15s,box-shadow .15s}.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
-@keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,166,46,.9)}100%{box-shadow:0 0 0 14px rgba(217,166,46,0)}}.flash{animation:flash 1s ease-out 2;border-radius:16px}#fnote,#tln,#drbT,#shT,#lst,#auc{scroll-margin-top:84px}.ausw{display:flex;align-items:center;gap:8px;margin:0 0 8px;cursor:pointer}.ausw input{width:20px;height:20px;accent-color:var(--gold)}.auh{margin-top:12px;padding:10px 12px;border-radius:12px;background:light-dark(#fdeceb,#3a1d1d)}.auh .kwa{margin:3px 4px 3px 0}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,166,46,.9)}100%{box-shadow:0 0 0 14px rgba(217,166,46,0)}}.flash{animation:flash 1s ease-out 2;border-radius:16px}.cfx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}#cheer{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);z-index:9999;max-width:min(560px,calc(100vw - 24px));background:#0F2A4F;color:#fff;border:2px solid #D9A62E;border-radius:18px;padding:14px 20px;font:700 16px/1.45 Inter,Cairo,sans-serif;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.28);cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;opacity:0}#cheer.on{transform:translate(-50%,0);opacity:1}#fnote,#tln,#drbT,#shT,#lst,#auc{scroll-margin-top:84px}.ausw{display:flex;align-items:center;gap:8px;margin:0 0 8px;cursor:pointer}.ausw input{width:20px;height:20px;accent-color:var(--gold)}.auh{margin-top:12px;padding:10px 12px;border-radius:12px;background:light-dark(#fdeceb,#3a1d1d)}.auh .kwa{margin:3px 4px 3px 0}
 @media(hover:none){.hstats button:hover,.peek:hover,.bd:hover,.btn:hover{transform:none}}
 .dst{background:none;border:0;padding:2px 6px;margin:-2px -6px;border-radius:8px;font:inherit;color:inherit;cursor:pointer;transition:background .15s,color .15s}.dst:hover{background:var(--tint);color:var(--goldtx);text-decoration:underline}.dst:focus-visible{outline:3px solid var(--gold)}
 /* darbiga v2 */
@@ -756,7 +756,7 @@ async function load(sync,quiet){if(!quiet)loading('Xogtaada ayaa la soo dejinaya
  if(!N){try{N=await api({})}catch(e){N=null}}
  if(quiet&&(!N||!N.ok))return;D=N;clearTimeout(syncT);if(D&&D.syncing)syncT=setTimeout(function f(){if(document.activeElement&&document.activeElement.id==='q'){syncT=setTimeout(f,15000);return}if(D&&D.role==='macallin'&&view==null)load(0,1)},90000);
  if(!D||!D.ok){gate('Xogta lama soo dejin karo hadda. Bogga dib u fur, ama mar dambe isku day.',false,`<p><button class="btn gold" id="rt" type="button">Isku day mar kale</button></p>`);const b=document.getElementById('rt');if(b)b.onclick=load;return}
- if(D.role==='macallin')teacher();else if(D.role==='arday'){student();setTimeout(fpCheck,0)}else notFound()}
+ if(D.role==='macallin')teacher();else if(D.role==='arday'){student();celebrate();setTimeout(fpCheck,0)}else notFound()}
 
 function notFound(){const t=`Assalaamu calaykum macallin. App-ka Horumarkayga ma gali karo.\nMagacayga: \nFasalkayga: \n\n(Hoostan ha beddelin)\n${D.email}`;
  gate(`Gmail-kan kuma jiro liiska ardayda is-diiwaangelisay:<br><b style="display:block;font-size:19px;margin:8px 0;overflow-wrap:anywhere;color:var(--ink)">${esc(D.email)}</b><b>Haddii aadan is-diiwaangelin:</b> marka hore is-diiwaangeli. Arday aan is-diiwaangelin ma geli karo app-ka, mana qaadan karo casharrada.<br><br><b>Haddii aad is-diiwaangelisay</b> laakiin Gmail kale ku gashay: riix badhanka cagaaran, ku qor magacaaga iyo fasalkaaga, kadib dir. Macallinku wuu ku xiri doonaa.`,false,
@@ -805,6 +805,18 @@ function badges(s,cols){const A=s.ans||[],words=A.reduce((p,a)=>p+wc(a[2]),0),d=
   ['💬','Wada-hadal',(s.tl||[]).some(m=>m[1]==='arday'),'U qor macallinka'],['🧱','Wadaag',!!(s.dar&&s.dar.p.some(p=>p[2])),'Darbiga wax ku qor']].map(([e,n,on,how])=>({e,n,on,how}))}
 let STAB=sessionStorage.getItem('stab')||'home',SI=0,HEDIT=false,BNOOC='Fikrad',BF='all';
 const TABS=[['home','home','Bogga'],['hadaf','target','Hadafka'],['chat','msg','Wada-hadal'],['buug','book','Buugga'],['kul','lst','Kulamada']];
+function confetti(big){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.className='cfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);const x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+ const C=['#D9A62E','#F2C94C','#0F2A4F','#2E7D5B','#8FB3E8','#C0392B'],N=big?190:90,P=[];for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*(big?.9:.5),w:5+Math.random()*6,h:8+Math.random()*9,c:C[i%C.length],vy:1.8+Math.random()*2.6,vx:-1+Math.random()*2,r:Math.random()*6.28,vr:-.15+Math.random()*.3,sw:Math.random()*6.28});
+ const t0=performance.now(),D0=big?6000:4000;const f=t=>{const el=t-t0;x.clearRect(0,0,W,H);x.globalAlpha=el>D0-900?Math.max(0,(D0-el)/900):1;let live=0;for(const p of P){p.sw+=.06;p.x+=p.vx+Math.sin(p.sw)*.7;p.y+=p.vy;p.r+=p.vr;if(p.y<H+20)live++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,Math.max(1,p.h*Math.abs(Math.cos(p.sw))));x.restore()}if(el<D0&&live)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
+function cheer(t){let el=document.getElementById('cheer');if(!el){el=document.createElement('div');el.id='cheer';el.setAttribute('role','status');el.onclick=()=>el.className='';document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(cheer._t);cheer._t=setTimeout(()=>el.className='',6500)}
+// Dabaaldeg: marka ardaygu soo galo oo uu dhammeeyay kulamada furan (ama kulan cusub), iyo isla marka uu foom diro
+function celebrate(fresh){if(!D||D.role!=='arday'||D._T)return;const s=D.students[SI]||D.students[0];if(!s)return;
+ const done=s.done||[],open=KALL.filter(([k])=>kState(k)!=='u').map(([k])=>k),all=open.length>0&&open.every(k=>done.includes(k)),full=KALL.length>0&&KALL.every(([k])=>done.includes(k));
+ const lk='cf:'+s.f+'|'+s.n,prev=(localStorage.getItem(lk)||'').split(',').filter(Boolean),nw=done.filter(k=>!prev.includes(k)),fn=String(s.n||'').trim().split(/\s+/)[0];localStorage.setItem(lk,done.join(','));
+ const msg=full?`🎓 Mashaa Allaah ${fn}! Barnaamijka oo dhan (${KALL.length} kulan) waad dhammaysay. Allaha kugu barakeeyo!`:all?`🏆 Mashaa Allaah ${fn}! Dhammaan ${open.length}-da kulan ee furan waad dhammaysay. Sii wad!`:'';
+ if(fresh){confetti(all);if(msg)setTimeout(()=>cheer(msg),900);return}
+ if(sessionStorage.getItem('cf1:'+lk))return;sessionStorage.setItem('cf1:'+lk,'1');
+ if(all){confetti(true);cheer(msg)}else if(prev.length&&nw.length){confetti(false);cheer(`🌟 Hambalyo ${fn}! ${nw.length===1?'Kulan cusub':nw.length+' kulan oo cusub'} ayaad dhammaysay. Sii wad!`)}}
 function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(toast._t);toast._t=setTimeout(()=>el.className='',2400)}
 function heroHtml(s,cols){const done=s.done.length,tot=cols.length,p=tot?done/tot:0,[st]=status(done,tot),words=(s.ans||[]).reduce((q,a)=>q+wc(a[2]),0),nb=badges(s,cols).filter(b=>b.on).length;
  const nx=openCols(cols).find(c=>!s.done.includes(c[0])&&fUrl(c[0]));
@@ -1083,7 +1095,7 @@ async function fpCheck(){if(fpRun||document.hidden||!D||D.role!=='arday'||D._T)r
  fpRun=1;const[h,k]=P.k.split('·').map(Number);toast('⏳ Waa la hubinayaa '+kName(h,k)+'…');
  try{for(const w of [1500,5000,10000,20000,40000]){await new Promise(r=>setTimeout(r,w));if(document.hidden)break;
   let r=null;try{r=await api({action:'xog'},20000);if(!r||!r.ok)r=await api({},20000)}catch(e){r=null}
-  if(r&&r.ok&&r.role==='arday'){D=r;if(has()){sessionStorage.removeItem('fpend');const ae=document.activeElement;if(!HEDIT&&!(ae&&/TEXTAREA|INPUT/.test(ae.tagName)&&ae.value))student(true);toast('✓ '+kName(h,k)+' waa la buuxiyey. Mahadsanid!');break}}}}
+  if(r&&r.ok&&r.role==='arday'){D=r;if(has()){sessionStorage.removeItem('fpend');const ae=document.activeElement;if(!HEDIT&&!(ae&&/TEXTAREA|INPUT/.test(ae.tagName)&&ae.value))student(true);toast('✓ '+kName(h,k)+' waa la buuxiyey. Mahadsanid!');celebrate(true);break}}}}
  finally{fpRun=0}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fpCheck()});window.addEventListener('focus',fpCheck);
 async function saveHadaf(b){const w=document.getElementById('hedit'),er=w.querySelector('.err'),sel=w.querySelector('[data-ht][aria-checked="true"]'),h=sel?sel.dataset.ht:'',tw=w.querySelector('#hw').value.trim(),tn=w.querySelector('#hn').value.trim();
