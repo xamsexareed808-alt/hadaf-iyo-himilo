@@ -94,7 +94,7 @@ module.exports = [
 ["Su'aal? Nagala soo xiriir WhatsApp</a>",'Questions? Contact us on WhatsApp</a>','لديك سؤال؟ تواصل معنا عبر واتساب</a>'],
 ['+252 63 7555644 · Burco, xaafadda Sayladda','+252 63 7555644 · Sayladda district, Burao','<bdi dir="ltr">+252 63 7555644</bdi> · حي سيلدا (Sayladda)، برعو'],
 ['Foomka diiwaangelinta</h3>','Registration form</h3>','نموذج التسجيل</h3>'],
-['Buuxi magaca ardayga, fasalka iyo taleefanka waalidka. Waxay qaadanaysaa 2 daqiiqo.','Choose the student’s class and name. It takes about 2 minutes. The form is in Somali.','اختر فصل الطالب واسمه. يستغرق ذلك نحو دقيقتين. النموذج باللغة الصومالية.'],
+['Buuxi magaca ardayga, fasalka iyo taleefanka waalidka. Waxay qaadanaysaa 2 daqiiqo.','Choose the class and write the student’s full name in Arabic. It takes about 2 minutes. The form is in Somali.','اختر الفصل واكتب اسم الطالب الثلاثي بالعربية. يستغرق ذلك نحو دقيقتين. النموذج باللغة الصومالية.'],
 ['>Fur foomka diiwaangelinta</a>','>Open the registration form</a>','>افتح نموذج التسجيل</a>'],
 ['>Dhibaato? WhatsApp: <a','>Need help? WhatsApp: <a','>تحتاج مساعدة؟ واتساب: <a dir="ltr"'],
 ['>Sidee ayaan xogta u ilaalinnaa?</a>','>How do we handle your data?</a>','>كيف نتعامل مع بياناتك؟</a>'],

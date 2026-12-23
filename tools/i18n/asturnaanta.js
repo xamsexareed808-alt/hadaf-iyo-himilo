@@ -25,7 +25,7 @@ so: {
    '<b>Darbiga:</b> ardayda kale waxay arkaan qoraalka, magaca ma arkaan. Macallinku magaca wuu arkaa.',
    '<b>Buugga:</b> kama soo baxo bogga macallinka, laakiin wuxuu ku kaydsan yahay Sheet-ka barnaamijka ee macallinku maamulo.',
    '<b>Sheekooyinka:</b> ardaygu wuxuu doortaa in magaciisa la sheego, la qariyo, ama macallinka oo keliya uu arko. Magac lama faafiyo waalidka oo aan oggolaan.',
-   '<b>Foomka diiwaangelinta:</b> ardaygu magaciisa ayuu liis ka doortaa, sidaas darteed qofkii foomka furaa wuxuu arki karaa liiska magacyada fasalka.']],
+   '<b>Foomka diiwaangelinta:</b> ardaygu magaciisa isaga ayaa qora. Foomku ma muujiyo magacyada ardayda kale.']],
   ['Halka xogtu ku kaydsan tahay', [
    '<b>Google:</b> Forms, Classroom, Sheets, Drive iyo Firebase (gelitaanka Gmail-ka).',
    '<b>WhatsApp:</b> fariimaha aad noo soo dirto ama aan kuu dirno.',
@@ -66,7 +66,7 @@ en: {
    '<b>The Wall:</b> other students see the post but not the name. The teacher sees the name.',
    '<b>The notebook:</b> it does not appear on the teacher’s page, but it is stored in the programme’s Sheet, which the teacher manages.',
    '<b>Stories:</b> the student chooses whether their name is shown, hidden, or the story is for the teacher only. A name is not published without a parent’s permission.',
-   '<b>The registration form:</b> students pick their name from a list, so anyone who opens the form can see the class name lists.']],
+   '<b>The registration form:</b> students type their own name. The form does not show other students’ names.']],
   ['Where it is stored', [
    '<b>Google:</b> Forms, Classroom, Sheets, Drive and Firebase (Gmail sign-in).',
    '<b>WhatsApp:</b> messages you send us or we send you.',
@@ -107,7 +107,7 @@ ar: {
    '<b>الحائط:</b> يرى الطلاب الآخرون المنشور دون الاسم، ويرى المعلّم الاسم.',
    '<b>الدفتر:</b> لا يظهر في صفحة المعلّم، لكنه محفوظ في جدول بيانات البرنامج الذي يديره المعلّم.',
    '<b>القصص:</b> يختار الطالب أن يُذكر اسمه، أو يُخفى، أو أن تكون القصة للمعلّم فقط. ولا يُنشر اسم دون إذن وليّ الأمر.',
-   '<b>نموذج التسجيل:</b> يختار الطالب اسمه من قائمة، ولذلك يستطيع كل من يفتح النموذج أن يرى قوائم أسماء الفصول.']],
+   '<b>نموذج التسجيل:</b> يكتب الطالب اسمه بنفسه، ولا يعرض النموذج أسماء الطلاب الآخرين.']],
   ['أين تُحفظ', [
    '<b>Google:</b> خدمات Forms وClassroom وSheets وDrive وFirebase (الدخول بحساب Gmail).',
    '<b>واتساب:</b> الرسائل التي ترسلها إلينا أو نرسلها إليك.',
