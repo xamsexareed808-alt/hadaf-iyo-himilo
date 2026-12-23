@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xamsexareed808-alt.github.io/hadaf-iyo-himilo/sitemap.xml

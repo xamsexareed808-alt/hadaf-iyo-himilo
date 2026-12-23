@@ -1,0 +1,26 @@
+{
+ "name": "الهدف والطموح",
+ "short_name": "الهدف والطموح",
+ "description": "برنامج الهدف والطموح · معهد الهدى، برعو",
+ "lang": "ar",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf7ee",
+ "theme_color": "#13315c",
+ "icons": [
+  {
+   "src": "../icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "../icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "dir": "rtl"
+}

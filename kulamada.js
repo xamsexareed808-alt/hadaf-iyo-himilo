@@ -38,7 +38,7 @@ window.KULAMADA = [
   fariin:"Waxaan mas'uul ka ahay naftayda iyo mustaqbalkayga.",
   hordhac:"Ka saar naftaada hadallada sida:",
   qodobo:["\"Macallinka ayaa sabab u ah.\"","\"Saaxiibkay baa iga dhigay.\"","\"Waalidkay baa…\"","\"Waqti ma helin.\""],
-  aayad:{ar:"﴿وَكُلُّ إِنسَانٍ أَلْزَمْنَاهُ طَائِرَهُ فِي عُنُقِهِ﴾",so:"Qof kasta camalkiisa ayaan qoortiisa ku xirnay.",ref:"Al-Israa': 13"},
+  aayad:{ar:"﴿وَكُلَّ إِنسَانٍ أَلْزَمْنَاهُ طَائِرَهُ فِي عُنُقِهِ﴾",so:"Qof kasta camalkiisa ayaan qoortiisa ku xirnay.",ref:"Al-Israa': 13"},
   hawl:"Samee laba liis: waxyaabaha aad dadka ku eedeyso, iyo waxyaabaha adigu mas'uuliyaddooda leedahay.",
   hadaf:"Marka dhibaato dhacdo, ka hor intaadan qof kale eedayn, is weydii: \"Anigu qaybtee ayaan ku leeyahay?\""},
  {h:1,k:6,form:"1yAeOcRl4_BWXuEcp1LDLDG-DqJ7DJ2WvnsR_O-OVO3I",t:"Aqoontu Goorma ayay Qofka Beddeshaa?",fur:"2026-12-22",xir:"2026-12-23",
