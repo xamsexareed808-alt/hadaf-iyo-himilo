@@ -1182,7 +1182,7 @@ function bindAuto(){const c=document.getElementById('auc');if(!c)return;c.queryS
 function todoHtml(base,news,behind){const tl=base.filter(s=>tlNew(s)&&!localStorage.getItem(tlnK(s))).length,dp=((D&&D.darbi)||[]).filter(d=>d.s!=='ok').length,sp=((D&&D.sheeko)||[]).filter(x=>x.s==='sugaya'&&(cls==='all'||x.a.split('|')[0]===cls)).length,dg=base.filter(s=>s.deg.length).length;
  const kt=KALL.find(([k])=>kState(k)==='o'),kf=kt?base.filter(s=>s.done.includes(kt[0])).length:0;
  const R=[dg&&['f:deg','🚨',`<b>${dg}</b> arday ayaa qoray erayo culus · la hadal maanta`,'r'],news&&['f:new','💬',`<b>${news}</b> arday ayaa kuu soo jawaabay`,'g'],
-  kt&&['kv:'+kt[0],'📚',`${esc(kName(kt[1],kt[2]))} waa furan yahay maanta · <b>${kf}/${base.length}</b> ayaa buuxiyay`,'a'],
+  kt&&['kv:'+kt[0],'📚',`${esc(kName(kt[1],kt[2]))} waa furan yahay · <b>${kf}/${base.length}</b> ayaa buuxiyay`,'a'],
   tl&&['go:xir:tln','🔔',`<b>${tl}</b> arday ayaa talo u taal oo aan weli furin · WhatsApp ku ogeysii`,'a'],
   dp&&['go:bul:drbT','🧱',`<b>${dp}</b> qoraal ayaa Darbiga ku sugaya ansixintaada`,'a'],sp&&['go:bul:shT','📖',`<b>${sp}</b> sheeko cusub ayaa sugaya`,'a'],
   (()=>{const n=autoHold().length;return n&&['go:xir:auc','⚠️',`<b>${n}</b> arday ayaan fariinta tooska ah loo dirin (erayo culus) · adiga u qor`,'r']})(),behind&&['f:behind','⏰',`<b>${behind}</b> arday ayaa ka dambeeya (3+ kulan)`,'r']].filter(Boolean);
