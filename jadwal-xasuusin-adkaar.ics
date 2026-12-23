@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hadaf iyo Himilo//Jadwalkayga//SO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Adkaarta maalinlaha
+BEGIN:VEVENT
+UID:hh-jadwal-adkaar-subax@hadaf-iyo-himilo
+DTSTAMP:20261223T000000Z
+DTSTART:20270101T054500
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:📿 Adkaarta subaxda
+DESCRIPTION:Fur Jadwalkayga → Maanta → Adkaarta.
+URL:https://xamsexareed808-alt.github.io/hadaf-iyo-himilo/jadwal.html?t=maanta
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adkaarta subaxda
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hh-jadwal-adkaar-galab@hadaf-iyo-himilo
+DTSTAMP:20261223T000000Z
+DTSTART:20270101T163000
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:📿 Adkaarta galabta
+DESCRIPTION:Fur Jadwalkayga → Maanta → Adkaarta.
+URL:https://xamsexareed808-alt.github.io/hadaf-iyo-himilo/jadwal.html?t=maanta
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adkaarta galabta
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
