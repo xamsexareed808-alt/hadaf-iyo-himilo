@@ -396,7 +396,9 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .jd{transition:transform .15s}a.jd:hover{transform:scale(1.15)}
 .bd{transition:transform .18s}.bd:hover{transform:translateY(-3px)}
 .btn{transition:transform .15s,filter .15s,box-shadow .15s}.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
-@keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,166,46,.9)}100%{box-shadow:0 0 0 14px rgba(217,166,46,0)}}.flash{animation:flash 1s ease-out 2;border-radius:16px}.tj .tj-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.tj-i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:light-dark(#fff3d6,#3a2f12);flex:none}.tj-h small{color:var(--soft);font-weight:700;font-size:12.5px}.tj-h h3{margin:2px 0 0;font-size:19px}.tj-sk{margin-left:auto;font-size:18px;color:var(--gold);white-space:nowrap}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,166,46,.9)}100%{box-shadow:0 0 0 14px rgba(217,166,46,0)}}.flash{animation:flash 1s ease-out 2;border-radius:16px}.xas{margin-top:12px;padding:10px 12px;border-radius:12px;background:light-dark(#f6f0e1,#162d50);font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.xas .err{flex-basis:100%;margin:0}.xas .err:empty{display:none}.xr{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.xas select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:600 14px Inter,sans-serif}.btn.sm{padding:7px 14px;font-size:14px}.xas .tj-x{margin:0}
+.offb{position:sticky;top:0;z-index:30;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#5b4a12;color:#fff6d6;font-weight:700;font-size:14px;text-align:center}
+.tj .tj-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.tj-i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:light-dark(#fff3d6,#3a2f12);flex:none}.tj-h small{color:var(--soft);font-weight:700;font-size:12.5px}.tj-h h3{margin:2px 0 0;font-size:19px}.tj-sk{margin-left:auto;font-size:18px;color:var(--gold);white-space:nowrap}
 .saw{font-family:Cairo,'Noto Naskh Arabic',serif}.tj-go{width:100%;margin:4px 0 12px;min-height:52px;font-size:16px}.tj-g{max-width:470px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}.tjd{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line);background:transparent;display:grid;place-items:center;font:800 13px Inter,sans-serif;color:var(--soft);padding:0}.tjd.ok{background:var(--green);border:2px solid var(--green);color:#fff;font-size:17px}.tjd.now{border:2px solid var(--gold);color:var(--ink);box-shadow:0 0 0 3px rgba(217,166,46,.25)}.tjd.miss{border:2px solid var(--line);background:light-dark(#f1ede4,#1b2636);color:var(--soft)}button.tjd:not(:disabled){cursor:pointer}button.tjd:not(:disabled):hover{transform:translateY(-2px)}.tj-g.sm{gap:4px;max-width:300px;margin-top:6px}.tj-g.sm .tjd{border-radius:7px;font-size:11px}.tj-g.sm .tjd.ok{font-size:12px}
 .tj-pb{height:8px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}.tj-pb span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:99px}.tj-y{color:var(--amber);font-weight:700}.tj-x{background:none;border:0;color:var(--soft);font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;margin-top:8px;padding:4px 0}
 .tjq{border-radius:14px;padding:10px 14px;margin:0 0 10px;background:light-dark(#f6f0e1,#162d50);border-inline-start:4px solid var(--gold)}.tjq p{margin:0 0 4px}.tjq .ar{font:700 18px/1.6 Cairo,sans-serif}.tjq small{color:var(--soft);font-weight:700}
@@ -751,7 +753,7 @@ function notChromeAndroid(){return isAndroid&&!(navigator.userAgentData&&navigat
 function chromeBox(){const u=location.href.split('#')[0],h=u.replace(/^https?:\/\//,'');return `<div class="chbox"><b>💡 Ku fur Chrome</b><p>Browser-kan ama WhatsApp gudihiisa Gmail-ku si fiican uguma shaqeeyo. Boggan ku fur <b>Chrome</b>.</p><div class="row" style="justify-content:center">${isAndroid?`<a class="btn gold" href="intent://${esc(h)}#Intent;scheme=https;package=com.android.chrome;end">Ku fur Chrome</a>`:''}<button class="btn line" type="button" id="cpL">📋 Koobiyee link-ga</button></div></div>`}
 function bindChrome(){if(window._bc)return;window._bc=1;document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#cpL');if(t)cpy(location.href.split('#')[0],t)},{once:false})}
 function loading(m){main.innerHTML=`<div id="gate"><div><div class="spin"></div><p>${m}</p></div></div>`}
-function who(){document.getElementById('who').innerHTML=U?`${esc(U.email)}<br><button type="button" id="out">Ka bax</button>`:'';const o=document.getElementById('out');if(o)o.onclick=()=>{D=null;HHFB.signOut()}}
+function who(){document.getElementById('who').innerHTML=U?`${esc(U.email)}<br><button type="button" id="out">Ka bax</button>`:'';const o=document.getElementById('out');if(o)o.onclick=()=>{D=null;try{Object.keys(localStorage).filter(k=>k.startsWith('hzc:')).forEach(k=>localStorage.removeItem(k))}catch(e){}HHFB.signOut()}}
 
 async function onUser(u){U=u;who();
  if(!u){gate('Ku gal Gmail-kii aad ku diiwaangelisay. Waxaad arki doontaa kulamadaada, jawaabahaaga iyo koritaankaaga. Cid kale ma arki karto xogtaada.',true);main.insertAdjacentHTML('beforeend',faqHtml());return}
@@ -762,7 +764,8 @@ let syncT=0;
 async function load(sync,quiet){if(!quiet)loading('Xogtaada ayaa la soo dejinayaa…');let N=null;
  if(sync){try{N=await api({action:'sync'},25000)}catch(e){N=null}if(!N||!N.ok)N=null}
  if(!N){try{N=await api({})}catch(e){N=null}}
- if(quiet&&(!N||!N.ok))return;D=N;clearTimeout(syncT);if(D&&D.syncing)syncT=setTimeout(function f(){if(document.activeElement&&document.activeElement.id==='q'){syncT=setTimeout(f,15000);return}if(D&&D.role==='macallin'&&view==null)load(0,1)},90000);
+ if((!N||!N.ok)&&U){let c=null;try{c=JSON.parse(localStorage.getItem(CK())||'null')}catch(e){}if(c&&c.role==='arday'&&(!N||!navigator.onLine)){if(quiet&&D&&!D._off)return;D=c;D._off=1;qApply();student(quiet);return}}
+ if(quiet&&(!N||!N.ok))return;D=N;if(D&&D.ok&&D.role==='arday'){cacheSave();qApply();setTimeout(qFlush,500)}clearTimeout(syncT);if(D&&D.syncing)syncT=setTimeout(function f(){if(document.activeElement&&document.activeElement.id==='q'){syncT=setTimeout(f,15000);return}if(D&&D.role==='macallin'&&view==null)load(0,1)},90000);
  if(!D||!D.ok){gate('Xogta lama soo dejin karo hadda. Bogga dib u fur, ama mar dambe isku day.',false,`<p><button class="btn gold" id="rt" type="button">Isku day mar kale</button></p>`);const b=document.getElementById('rt');if(b)b.onclick=load;return}
  if(D.role==='macallin')teacher();else if(D.role==='arday'){student();celebrate();setTimeout(fpCheck,0)}else notFound()}
 
@@ -840,7 +843,7 @@ function tjHtml(s){if(!Array.isArray(s.tj))return '';const A=tjAct(s),pv=!!D._T;
   <button type="button" class="btn ${A.today?'line':'gold'} tj-go" data-tjm="${TODAY}" data-on="${A.today?0:1}" ${pv?'disabled':''}>${A.today?'✓ Maanta waad samaysay · taabo si aad uga noqoto':'✓ Maanta waan sameeyey'}</button>
   <div class="tj-g" style="--n:${Math.min(A.d,7)}">${A.days.map((k,i)=>{const dn=A.set.has(k),y=k===tjAdd(TODAY,-1)&&k>=A.b,c=dn?'ok':k===TODAY?'now':k<TODAY?'miss':'up';const can=!pv&&(k===TODAY||y);return `<button type="button" class="tjd ${c}" ${can?`data-tjm="${k}" data-on="${dn?0:1}"`:'disabled'} title="${tjDay(k)}" aria-label="Maalinta ${i+1}: ${dn?'waa la sameeyey':k<TODAY?'waa ka dhaafay':k===TODAY?'maanta':'weli'}"><i>${dn?'✓':c==='miss'?'·':i+1}</i></button>`}).join('')}</div>
   <div class="tj-pb"><span style="width:${p}%"></span></div><p class="small" style="margin:6px 0 0"><b>${A.done}/${A.d}</b> maalmood ayaad samaysay · ${A.d-A.ix} ayaa ka haray${A.set.has(tjAdd(TODAY,-1))||tjAdd(TODAY,-1)<A.b?'':' · <span class="tj-y">Shalay ma ilowday? Taabo maalintii shalay.</span>'}</p>
-  ${pv?'':`<button type="button" class="tj-x" data-tjx="${A.r}">Jooji tijaabadan</button>`}</section>`}
+  ${xasHtml(s)}${pv?'':`<button type="button" class="tj-x" data-tjx="${A.r}">Jooji tijaabadan</button>`}</section>`}
  const last=(s.tj||[]).slice(-1)[0],R=last&&last[6]==='on'?tjInfo(last):null;
  const res=R&&R.over?(()=>{const p=Math.round(100*R.done/R.d);return `<div class="tj-res"><b>${p>=80?'🏆':p>=50?'🌟':'🌱'} Natiijada: ${R.done}/${R.d} maalmood (${p}%)</b><p class="small" style="margin:4px 0 0">${esc(R.h)} · ${p>=80?'Mashaa Allaah! Caado ayaad dhisay. Sii wad.':p>=50?'Waad dadaashay! Mar kale isku day si aad u dhammaystirto.':'Bilow mar kale. Tallaabo yar oo joogto ah ayaa guul keenta.'}</p></div>`})():'';
  const H=habitData(s.ans||[]),mine=[H.good&&H.good.n,H.bad&&H.bad.n?'Jooji: '+H.bad.n:''].filter(Boolean).map(t=>String(t).slice(0,80));
@@ -851,7 +854,7 @@ function tjHtml(s){if(!Array.isArray(s.tj))return '';const A=tjAct(s),pv=!!D._T;
  <input class="tj-in" id="tjin" maxlength="80" placeholder="Ama adigu qor caadadaada…" value="${esc(TJS&&!TJH.some(x=>x[1]===TJS)&&!mine.includes(TJS)?TJS:'')}" ${pv?'disabled':''}>
  <p class="tj-l">Imisa maalmood?</p><div class="seg tj-n">${[7,14,21,30].map(n=>`<button type="button" data-tjn="${n}" aria-pressed="${TJD===n}">${n}</button>`).join('')}</div>
  <button type="button" class="btn gold tj-go" id="tjb" ${pv?'disabled':''}>🚀 Bilow tijaabada</button><p class="err" id="tje" role="status"></p></section>`}
-function bindTj(){const c=document.getElementById('tj');if(!c||D._T)return;const s=D.students[SI];
+function bindTj(){const c=document.getElementById('tj');if(!c||D._T)return;const s=D.students[SI];bindXas(s);
  c.querySelectorAll('[data-tjh]').forEach(b=>b.onclick=()=>{TJS=b.dataset.tjh;c.querySelectorAll('.tjc').forEach(x=>x.classList.toggle('on',x===b));const i=c.querySelector('#tjin');if(i)i.value=''});
  const inp=c.querySelector('#tjin');if(inp)inp.oninput=()=>{TJS=inp.value.trim();c.querySelectorAll('.tjc').forEach(x=>x.classList.remove('on'))};
  c.querySelectorAll('[data-tjn]').forEach(b=>b.onclick=()=>{TJD=+b.dataset.tjn;c.querySelectorAll('[data-tjn]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -860,13 +863,48 @@ function bindTj(){const c=document.getElementById('tj');if(!c||D._T)return;const
  c.querySelectorAll('[data-tjm]').forEach(b=>b.onclick=async()=>{const A=tjAct(s);if(!A)return;const day=b.dataset.tjm,on=b.dataset.on==='1',row=(s.tj||[]).find(x=>x[0]===A.r),L=row[5].slice();
   row[5]=on?[...new Set(L.concat([day]))].sort():L.filter(x=>x!==day);student(true);
   if(on){const n=tjAct(s);if(n.done===n.d){confetti(true);cheer(`🏆 Mashaa Allaah! ${n.d}-da maalmood oo dhan waad dhammaysay!`)}else if([7,14,21].includes(n.sk)){confetti(false);cheer(`🔥 ${n.sk} maalmood oo isku xiga! Sii wad.`)}else toast('✓ Waa la calaamadeeyay. Mashaa Allaah!')}
-  try{const r=await api({action:'tij',i:SI,r:A.r,day,on},60000);if(!r||!r.ok)throw 0}catch(x){row[5]=L;student(true);toast('Lama kaydin. Isku day mar kale.')}});
+  const it={action:'tij',i:SI,r:A.r,day,on};const queue=()=>{const q=qGet().filter(y=>!(y.r===it.r&&y.day===it.day));q.push(it);qSet(q);cacheSave();toast('📴 Waa la kaydiyey. Marka internet-ku soo laabto ayaa la dirayaa.')};
+  if(D._off||!navigator.onLine){queue();return}
+  try{const r=await api(it,60000);if(!r||!r.ok)throw 1;cacheSave()}catch(x){if(x!==1&&!navigator.onLine)queue();else if(x!==1){queue()}else{row[5]=L;student(true);toast('Lama kaydin. Isku day mar kale.')}}});
  const x=c.querySelector('[data-tjx]');if(x)x.onclick=async()=>{if(!confirm('Ma hubtaa inaad joojiso tijaabadan?'))return;x.disabled=true;try{const r=await api({action:'tij_jooji',i:SI,r:+x.dataset.tjx},60000);if(!r||!r.ok)throw 0;D=r;student(true)}catch(e){x.disabled=false;toast('Lama joojin. Isku day mar kale.')}}}
 // Macallinka: cidda tijaabo wadda
 function tjRow(s,i){const A=tjAct(s);if(!A)return '';const p=Math.round(100*A.done/A.d);return `<button type="button" class="tjr" data-tjs="${i}"><span class="tjr-n">${nm(s.n)} <small>${esc(s.f)}</small></span><span class="tjr-h">${esc(A.h)}</span><span class="pb"><span style="width:${p}%"></span></span><b>${A.done}/${A.d}</b><em class="${A.today?'ok':''}">${A.over?'✔ Dhammaatay':A.today?'✓ Maanta':'– Maanta'}</em></button>`}
 function tjTHtml(base){if(!D.students.length||!Array.isArray(D.students[0].tj))return '';const L=base.filter(s=>tjAct(s));
  return `<section class="card tjT" id="tjT"><h3 class="h3i">🔥 Tijaabada 21 maalmood <small class="cnt" style="margin-left:6px">${L.length}</small></h3>${L.length?`<p class="small" style="margin:0 0 8px">${L.filter(s=>tjAct(s).today).length} ayaa maanta calaamadeeyay. Taabo arday si aad u aragto.</p><div class="tjl">${L.sort((a,b)=>tjAct(b).done/tjAct(b).d-tjAct(a).done/tjAct(a).d).map(s=>tjRow(s,D.students.indexOf(s))).join('')}</div>`:'<p class="small" style="margin:0">Weli arday tijaabo ma bilaabin. Ardaydu waxay ka bilaabi karaan bogga hore ee Horumarkayga.</p>'}</section>`}
 function tjDet(s){const T=s.tj||[];if(!T.length)return '';return `<section class="card"><h3 class="h3i">🔥 Tijaabada</h3>${[...T].reverse().slice(0,3).map(x=>{const A=tjInfo(x);return `<div class="tjdt"><b>${esc(A.h)}</b> <small>${tjDay(A.b)} – ${tjDay(A.end)} · ${A.st==='on'?(A.over?'dhammaatay':'socota'):'la joojiyey'}</small><div class="tj-g sm" style="--n:${Math.min(A.d,7)}">${A.days.map(k=>`<span class="tjd ${A.set.has(k)?'ok':k===TODAY?'now':k<TODAY?'miss':'up'}" title="${tjDay(k)}"><i>${A.set.has(k)?'✓':''}</i></span>`).join('')}</div><p class="small" style="margin:4px 0 0"><b>${A.done}/${A.d}</b> maalmood</p></div>`}).join('')}</section>`}
+/* ---- Xasuusinta taleefanka (ogeysiis maalinle ah) ---- */
+const XK=s=>'hzx:'+s.f+'|'+s.n;
+const xasOK=()=>'Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
+let XH=20;
+function loadMsg(){return window.HHMSG?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='firebase-xasuusin.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+const hh=h=>String(h).padStart(2,'0')+':00';
+function xasHtml(s){if(D._T)return '';let X=null;try{X=JSON.parse(localStorage.getItem(XK(s))||'null')}catch(e){}
+ const sel=v=>`<select id="xh" aria-label="Saacadda xasuusinta">${[...Array(18)].map((_,i)=>i+5).map(h=>`<option value="${h}" ${h===v?'selected':''}>${hh(h)}</option>`).join('')}</select>`;
+ let inner;
+ if(!xasOK())inner=isIOS&&!isSA()?`📱 <b>iPhone:</b> si aad xasuusin u hesho, riix <b>Share ⬆️</b> → <b>Add to Home Screen</b>, kadib Horumarkayga ka fur shaashadda.`:'Taleefankan ama browser-kan xasuusin ma taageero. Isku day Chrome.';
+ else if(Notification.permission==='denied')inner='🔕 Ogeysiisyada waa la xiray. Browser-ka settings-kiisa (🔒 ciwaanka agtiisa) ka fur <b>Notifications</b>, kadib bogga dib u fur.';
+ else if(X&&X.tok)inner=`<span>🔔 Xasuusin: maalin kasta <b>${hh(X.h)}</b>, haddii aadan calaamadin.</span><span class="xr">${sel(X.h)}<button type="button" class="btn line sm" id="xon">Beddel</button><button type="button" class="tj-x" id="xoff">Jooji</button></span>`;
+ else inner=`<span>🔔 <b>I xasuusi</b> maalin kasta haddii aan ilaawo:</span><span class="xr">${sel(XH)}<button type="button" class="btn gold sm" id="xon">🔔 I xasuusi</button></span>`;
+ return `<div class="xas" id="xas">${inner}<p class="err" id="xe" role="status"></p></div>`}
+function bindXas(s){const c=document.getElementById('xas');if(!c)return;const e=c.querySelector('#xe'),sl=c.querySelector('#xh');if(sl)sl.onchange=()=>{XH=+sl.value};
+ const re=()=>{c.outerHTML=xasHtml(s);bindXas(s)};
+ const on=c.querySelector('#xon');if(on)on.onclick=async()=>{const h=+(sl?sl.value:XH);on.disabled=true;e.textContent='Waa la diyaarinayaa…';
+  try{const pm=await Notification.requestPermission();if(pm!=='granted'){re();return}
+   const reg=await navigator.serviceWorker.ready;await loadMsg();const tok=await HHMSG.token(reg);if(!tok)throw new Error('tok');
+   const r=await api({action:'xas',i:SI,tok,h},60000);if(!r||!r.ok)throw new Error('srv');localStorage.setItem(XK(s),JSON.stringify({h,tok}));re();toast('🔔 Xasuusinta waa la dejiyay: '+hh(h))}
+  catch(x){on.disabled=false;e.textContent=!navigator.onLine?'Internet ayaa loo baahan yahay.':'Xasuusinta lama dejin. Isku day mar kale.'}};
+ const off=c.querySelector('#xoff');if(off)off.onclick=async()=>{off.disabled=true;let X=null;try{X=JSON.parse(localStorage.getItem(XK(s))||'null')}catch(x){}
+  try{if(X&&X.tok){const r=await api({action:'xas',i:SI,tok:X.tok,h:-1},60000);if(!r||!r.ok)throw 0}await loadMsg().then(()=>HHMSG.off()).catch(()=>0);localStorage.removeItem(XK(s));re();toast('Xasuusinta waa la joojiyay')}catch(x){off.disabled=false;e.textContent='Lama joojin. Isku day mar kale.'}}}
+/* ---- Internet la'aan: xogtii ugu dambeysay + calaamadaynta oo la kaydiyo ---- */
+const CK=()=>'hzc:'+((U&&U.email)||''),QK=()=>'hzq:'+((U&&U.email)||'');
+function cacheSave(){try{if(D&&D.role==='arday'&&!D._T)localStorage.setItem(CK(),JSON.stringify({...D,_off:0}))}catch(e){}}
+const qGet=()=>{try{return JSON.parse(localStorage.getItem(QK())||'[]')}catch(e){return []}},qSet=q=>{try{q.length?localStorage.setItem(QK(),JSON.stringify(q)):localStorage.removeItem(QK())}catch(e){}};
+function qApply(){if(!D||D.role!=='arday')return;qGet().forEach(it=>{const st=D.students[it.i]||D.students[0];const row=st&&(st.tj||[]).find(x=>x[0]===it.r);if(!row)return;row[5]=it.on?[...new Set(row[5].concat([it.day]))].sort():row[5].filter(x=>x!==it.day)})}
+let qRun=0;async function qFlush(){if(qRun||!navigator.onLine||!U)return;let q=qGet();if(!q.length)return;qRun=1;let n=0;
+ try{while(q.length){let r;try{r=await api(q[0],30000)}catch(e){break}q.shift();qSet(q);n++}}finally{qRun=0}
+ if(n){toast('✓ Calaamadaynta internet la\'aanta waa la diray');if(D&&D._off)load(0,1)}}
+addEventListener('online',()=>{qFlush();if(D&&D._off)load(0,1)});
+const offBar=()=>`<div class="offb">📴 Internet ma jiro. Waxaad aragtaa xogtii ugu dambeysay${D.meta&&D.meta.updated?' ('+fmtD(D.meta.updated)+')':''}. Tijaabada waad calaamadin kartaa: marka internet-ku soo laabto ayaa la dirayaa.</div>`;
 function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(toast._t);toast._t=setTimeout(()=>el.className='',2400)}
 function heroHtml(s,cols){const done=s.done.length,tot=cols.length,p=tot?done/tot:0,[st]=status(done,tot),words=(s.ans||[]).reduce((q,a)=>q+wc(a[2]),0),nb=badges(s,cols).filter(b=>b.on).length;
  const nx=openCols(cols).find(c=>!s.done.includes(c[0])&&fUrl(c[0]));
@@ -1130,7 +1168,7 @@ function student(keep){main.className='stu';if(SI>=D.students.length)SI=0;const 
  const sw=D.students.length>1?`<div class="seg">${D.students.map((x,j)=>`<button type="button" data-si="${j}" aria-pressed="${j===SI}">${nm(x.n)}</button>`).join('')}</div>`:'';
  const body=STAB==='hadaf'?hadafHtml(s)+strengthsHtml(s)+caqHtml(s)+sheekoHtml(s):STAB==='chat'?chatHtml(s)+(darbiCard(s,SI)||darbiEmpty()):STAB==='buug'?buugHtml(s):STAB==='kul'?kulamadaHtml(s,cols)
   :heroHtml(s,cols)+'<div class="inst" id="inst" hidden></div>'+(lastM?peekHtml(lastM,unread):'')+tjHtml(s)+journeyHtml(s,cols)+habitsHtml(s)+sheekoCta(s)+badgesHtml(s,cols);
- main.innerHTML=sw+body+tabBar(unread&&STAB!=='chat');bindStudent(s);showInst();if(D._T)pvDecorate();if(!keep)window.scrollTo(0,0)}
+ main.innerHTML=(D._off?offBar():'')+sw+body+tabBar(unread&&STAB!=='chat');bindStudent(s);showInst();if(D._T)pvDecorate();if(!keep)window.scrollTo(0,0)}
 function goTab(t){STAB=t;HEDIT=false;if(!D._T)sessionStorage.setItem('stab',t);student()}
 // Kulan la buuxiyey oo aan weli ku jirin meta.cols (tusaale: hadda la furay) waa lagu daraa, si done/tot u saxnaado
 function withDone(cols,s){const ex=cols.slice();(s.done||[]).forEach(key=>{if(!ex.some(c=>c[0]===key)&&KD[key])ex.push([key,KD[key].h,KD[key].k])});return ex.sort((a,b)=>kCmp(a[0],b[0]))}
