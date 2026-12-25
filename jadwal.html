@@ -62,8 +62,8 @@ header.top p{margin:8px 0 0;color:#d3dced;max-width:56ch}
 .stars{color:var(--gold);letter-spacing:1px}
 .sum small{display:block;font-size:13px;line-height:1;margin-top:-2px}
 .tabs{position:sticky;top:calc(57px + env(safe-area-inset-top,0px));z-index:10;background:var(--bg);padding:14px 0 10px;margin-top:6px}
-.tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:var(--tint);padding:5px;border-radius:14px}
-.tabs button{border:0;background:transparent;border-radius:10px;padding:10px 4px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--soft);line-height:1.2}
+.tabs .wrap{display:flex;gap:4px;background:var(--tint);padding:5px;border-radius:14px}
+.tabs button{flex:1 1 auto;border:0;background:transparent;border-radius:10px;padding:10px 4px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--soft);line-height:1.2}
 .tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px rgba(15,40,76,.5)}
 section.panel{padding-bottom:30px}
 section.panel>h2{font-size:clamp(26px,5vw,34px);margin:10px 0 6px}
@@ -289,7 +289,7 @@ nav .cloud+.back{margin-left:8px}
 .acct{display:flex;align-items:center;gap:12px;margin:0 0 12px}
 .acct img{width:46px;height:46px;border-radius:50%;flex:none;background:var(--tint)}
 .acct b{display:block}.acct span{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
-@media(max-width:420px){.mrow{grid-template-columns:72px minmax(0,1fr) 42px;padding:7px 10px}.tabs button{font-size:11.5px;padding:10px 1px}.sm{font-size:9.5px}.data .btns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.mrow{grid-template-columns:72px minmax(0,1fr) 42px;padding:7px 10px}.tabs button{font-size:11.5px;padding:11px 1px;letter-spacing:-.01em}.tabs .wrap{gap:2px;padding:4px}.brand img{flex:none}nav .cloud span{display:none}.sm{font-size:9.5px}.data .btns{grid-template-columns:minmax(0,1fr)}}
 /* Eisenhower */
 .trow.q{grid-template-columns:40px minmax(0,1fr) auto}
 .qb{min-width:58px;height:34px;border-radius:10px;border:2px dashed var(--line);background:var(--bg);font:700 12px Inter,sans-serif;color:var(--soft);cursor:pointer;padding:0 6px}
@@ -329,6 +329,77 @@ nav .cloud+.back{margin-left:8px}
 .wrow span{font-size:14px;font-weight:600}
 .wrow b{text-align:right;font:700 15px Inter,sans-serif}
 .wrow input{width:100%;accent-color:var(--gold);height:32px}
+/* waxbarasho */
+.wxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.wxs button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 4px;font-weight:700;font-size:13px;line-height:1.2;color:var(--soft);cursor:pointer}
+.wxs button i{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 4px;border-radius:50%;background:var(--tint);color:var(--ink);font:700 13px Inter,sans-serif}
+.wxs button[aria-current=step]{border-color:var(--gold);color:var(--ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
+.wxs button[aria-current=step] i{background:var(--gold);color:#13315c}
+.wxs button.dn i{background:var(--green);color:#fff}
+.wxs button:disabled{opacity:.5;cursor:default}
+#wx .card>h3{font:700 18px Inter,sans-serif;margin:0 0 6px}
+#wx .card>.hint{margin:0 0 12px}
+.wxq{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.wxq button{border:1px dashed var(--gold);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 13px;font:600 14px Inter,sans-serif;cursor:pointer}
+.wxm{border-left:6px solid var(--blue);padding:14px}
+.wxm .r{display:flex;gap:8px;align-items:center}
+.wxm input[type=text],.wxm input[type=number]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+.wxm .r>input[type=text]{flex:1;font-weight:700}
+.wxn{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600;color:var(--soft)}
+.wxn span{flex:1}
+.wxn button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:20px;font-weight:700;cursor:pointer;flex:none}
+.wxn input[type=number]{width:62px!important;text-align:center;font-weight:700;-moz-appearance:textfield}
+.wxn input::-webkit-inner-spin-button{appearance:none}
+.wxm details{margin-top:8px}
+.wxm summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--goldtx);padding:8px 0}
+.wxm details label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center;margin:0 0 6px;font-weight:700;font-size:13px;color:var(--soft)}
+.wxm .del.ask{width:auto;padding:0 10px;background:#a3372a;color:#fff;font-weight:700;font-size:13px}
+.wxd{padding:12px 0;border-top:1px solid var(--line)}
+.wxd:first-of-type{border-top:0}
+.wxd b{display:block;margin-bottom:7px;overflow-wrap:anywhere}
+.wxd div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wxd button{--c:#b8432f;border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:46px;font-weight:700;font-size:15px;cursor:pointer;color:var(--soft)}
+.wxd button[data-v=j]{--c:#1e7a46}
+.wxd button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.wxt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wxt button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 2px;font-weight:700;font-size:12px;line-height:1.25;color:var(--soft);cursor:pointer}
+.wxt button i{display:block;font:700 21px Lora,serif;color:var(--ink)}
+.wxt button[aria-pressed=true]{background:var(--navy);border-color:var(--gold);color:#e8eef7}
+.wxt button[aria-pressed=true] i{color:#fff}
+.wxdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 14px}
+.wxdays button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:7px 0;font-size:11.5px;font-weight:700;color:var(--soft);cursor:pointer;line-height:1.25}
+.wxdays button i{display:block;font:700 17px Lora,serif;color:var(--ink)}
+.wxdays button em{display:block;font-style:normal;height:15px;font-size:11px}
+.wxdays button.today{border-color:var(--gold)}
+.wxdays button.full{background:var(--green);border-color:var(--green);color:#d9efe1}.wxdays button.full i{color:#fff}
+.wxdays button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#c7d3e6}.wxdays button[aria-pressed=true] i{color:#fff}
+.wxdays button.today[aria-pressed=true]{border-color:var(--gold)}
+.wxc{border-top:6px solid var(--blue)}.wxc.kh{border-top-color:var(--gold)}.wxc.ji{border-top-color:var(--green)}
+.wxr{--c:var(--blue);display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wxr.a{--c:#b8432f}.wxr.j{--c:#1e7a46}
+.wxr b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.wxr small{display:block;color:var(--soft);font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.wxr.done b,.wxr.done .mi{color:var(--soft)}
+.wxr .chk:disabled{opacity:.4;cursor:default}
+.wxr .mi{font:700 13px Inter,sans-serif;color:var(--soft);text-align:right;white-space:nowrap}
+.wxtag{display:inline-block;background:color-mix(in srgb,var(--c) 14%,var(--card));color:light-dark(var(--c),color-mix(in srgb,var(--c) 50%,#fff));border-radius:999px;padding:2px 9px;font:700 11.5px Inter,sans-serif;margin-top:3px}
+.wxh{font:700 15px Inter,sans-serif;margin:16px 0 4px}
+.wxv{padding:11px 0;border-top:1px solid var(--line)}
+.wxv b{display:block;overflow-wrap:anywhere}.wxv small{color:var(--soft);font-weight:600;font-size:13px}
+.wxv div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.wxv button{min-height:44px;border-radius:12px;border:2px solid var(--green);background:var(--green);color:#fff;font-weight:700;font-size:14px;cursor:pointer;padding:4px}
+.wxv button.no{background:transparent;color:var(--ink);border-color:var(--line)}
+.wxw{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.wxw.today{background:light-dark(#fff6dc,#1d355c);margin:0 -10px;padding:9px 10px;border-radius:10px}
+.wxw>b small{display:block;color:var(--soft);font-weight:600;font-size:12px}
+.wxw p{margin:0 0 3px;overflow-wrap:anywhere}.wxw p::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,var(--gold));margin-right:7px}
+.wxw p.a{--c:#b8432f}.wxw p.j{--c:#1e7a46}.wxw p.done{color:var(--soft)}.wxw p.done::after{content:" ✓";color:var(--green);font-weight:700}
+.wxp{padding:8px 0}.wxp div:first-child{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14.5px;margin-bottom:5px}
+.wxp span{color:var(--soft);white-space:nowrap}
+.wxgo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-top:6px solid var(--blue);cursor:pointer}
+.wxgo span{flex:1}.wxgo b{display:block}.wxgo small{color:var(--soft);font-weight:600;font-size:13.5px}
+.wxgo i{font-style:normal;color:var(--goldtx);font-weight:700}
+#p-wax .btn.big{width:100%;margin-bottom:14px;white-space:normal}
 /* adkaar */
 .adk{border-top:6px solid #2a8a86}
 .adk h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 17px Inter,sans-serif;margin-bottom:4px}
@@ -385,7 +456,7 @@ body.adkopen{overflow:hidden}
 .aend p{color:var(--soft);font-size:14px}
 @media print{
  :root{color-scheme:light}
- nav,.tabs,.saved,.addrow,.wis,.appbar,#salaad,#adkaar,#adkR,details.rama,.wchart,.timer,details.tip,.cue select,.del,.weeknav,.iconbtn,#p-xog,.noprint,.private{display:none!important}
+ nav,.tabs,.saved,.addrow,.wis,.appbar,#salaad,#waxDay,#wx .btn,.wxq,#adkaar,#adkR,details.rama,.wchart,.timer,details.tip,.cue select,.del,.weeknav,.iconbtn,#p-xog,.noprint,.private{display:none!important}
  body{background:#fff;font-size:12px}
  header.top{background:#fff;color:#13315c;padding:0 0 10px;border-bottom:3px solid #d9a62e}
  header.top p{color:#4b5b72}
@@ -433,6 +504,7 @@ body.adkopen{overflow:hidden}
 <div class="tabs pad"><div class="wrap" role="tablist" id="tabs">
   <button role="tab" data-t="hadaf">Hadafyada</button>
   <button role="tab" data-t="maanta">Maanta</button>
+  <button role="tab" data-t="wax">Waxbarasho</button>
   <button role="tab" data-t="caado">Toddobaad</button>
   <button role="tab" data-t="bil">Bisha</button>
   <button role="tab" data-t="xog">Keydi</button>
@@ -465,6 +537,7 @@ body.adkopen{overflow:hidden}
   </div>
   <div id="salaad"></div>
   <div id="adkaar"></div>
+  <div id="waxDay"></div>
   <div id="blocks"></div>
   <div id="tasks"></div>
   <div id="eis"></div>
@@ -477,6 +550,15 @@ body.adkopen{overflow:hidden}
   </div>
   <details class="tip"><summary>Sidee loo isticmaalaa?</summary><div>
    <ul><li><b>1-3-5:</b> subaxdii ama habeenkii hore qor hawlaha maalinta. Ka bilow hawsha weyn intaadan daalin.</li><li><b>Pomodoro:</b> 25 daqiiqo hal hawl oo keliya, taleefanka iska fogee. Kadib 5 daqiiqo naso. 4 jeer kadib naso 20 daqiiqo.</li><li><b>Adkaarta:</b> riix qaybta waqtigeeda la joogo, akhri oo taabo si aad u tiriso. <i>Kooban</i> ka bilow; markaad joogtayso <i>Dhammaan</i> u gudub.</li><li>Waqtiga salaadda u joogso: salaaddu waa nasashada ugu fiican.</li><li><b>Qorshaha 5-ta salaadood:</b> qayb kasta oo maalinta ah hal shaqo u qabo. Hawsha weyn dhig qaybta aad ugu firfircoon tahay.</li><li><b>Eisenhower:</b> hawl kasta riix badhankeeda midig si aad u doorato: <i>Samee</i> (muhiim + degdeg), <i>Qorshee</i> (muhiim, aan degdeg ahayn), <i>Yaree</i> (degdeg, aan muhiim ahayn), <i>Ka tag</i> (midna ma aha).</li><li><b>80/20:</b> furayaasha aad ku qortay Hadafyada ayaa ka muuqda Hawsha weyn. Riix si aad maanta u qorto.</li></ul>
+  </div></details>
+</section>
+
+<section class="panel" id="p-wax" role="tabpanel" hidden>
+  <h2>Jadwalka waxbarashada</h2>
+  <p class="lead">Geli maadooyinkaaga, sheeg kuwa adag iyo kuwa jilicsan, dabadeed jadwalka toddobaadka adiga ayuu kuu samaysmayaa.</p>
+  <div id="wx"></div>
+  <details class="tip"><summary>Sidee u shaqeeyaa jadwalku?</summary><div>
+   <ul><li><b>Sabti ilaa Arbaco:</b> maalin kasta maado adag iyo mid jilicsan. Ta adag ku hor mar, maskaxdu way firfircoon tahay.</li><li><b>Khamiis:</b> muraajaco guud oo maadooyinka oo dhan ah.</li><li><b>Jimce:</b> maalin cibaado. Cashar ma jiro.</li><li><b>Muraajacada:</b> cashar kasta oo aad dhammayso wuxuu kuu soo noqonayaa 1 maalin kadib, dabadeedna 3 maalmood kadib. Buugga xir, isku day inaad xasuusato, kadibna jawaab.</li><li>Haddii maalin ku dhaafto ha welwelin: casharku wuxuu u wareegayaa maalinta xigta ee maadadaas.</li></ul>
   </div></details>
 </section>
 
@@ -603,9 +685,19 @@ const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 const fresh=()=>({v:1,magac:"",sannad:today.getMonth()===11?today.getFullYear()+1:today.getFullYear(),
  hadaf:Object.fromEntries(GOALS.map(g=>[g.k,{hadaf:"",sabab:"",furo:"",smart:{},bilo:Array.from({length:12},()=>({t:"",ok:false}))}])),
- caado:DEF_HABITS.map(([n,cue])=>({id:uid(),n,cue})),calaamad:{},dib:{},maalin:{},abaal:[],kaydkii:null,salaad:{},adkaar:{},salaadAdj:{},ramadan:{},hijriAdj:0,wdib:{},xasuus:{saac:"20:00"}});
+ caado:DEF_HABITS.map(([n,cue])=>({id:uid(),n,cue})),calaamad:{},dib:{},maalin:{},abaal:[],kaydkii:null,salaad:{},adkaar:{},wax:{mado:[],saac:0,bilow:'',m:{}},salaadAdj:{},ramadan:{},hijriAdj:0,wdib:{},xasuus:{saac:"20:00"}});
+// Study schedule settings and clean-up of saved data (the schedule itself is further down)
+const WXT=[[60,'1','saac'],[90,'1½','saac'],[120,'2','saac'],[180,'3','saac'],[240,'4','saac']];
+const WXC=[["quraan","Quraan","Suuratul Kahf iyo wixii kale ee kuu fudud"],["dikri","Dikri iyo salliga Nabiga ﷺ","Maanta ku badi"],["jumca","Salaadda Jimcaha","Goor hore u diyaar garow"],["duco","Duco","Gaar ahaan saacadda ugu dambaysa Casarka kadib"]];
+const WXMAX=60,WXMM=20;
+const ISO=/^\d{4}-\d\d-\d\d$/;
+function wxNorm(w){const o=w&&typeof w==='object'&&!Array.isArray(w)?w:{};const cut=(t,n)=>typeof t==='string'?t.slice(0,n):'';
+ const mado=(Array.isArray(o.mado)?o.mado:[]).filter(m=>m&&typeof m==='object').slice(0,WXMM).map(m=>({id:/^[a-z0-9]+$/.test(m.id)?m.id:uid(),n:cut(m.n,40),d:m.d==='a'||m.d==='j'?m.d:'',
+  c:(Array.isArray(m.c)?m.c:[]).slice(0,WXMAX).map(c=>{c=c||{};return {t:cut(c.t,60),d:ISO.test(c.d)?c.d:'',s:[1,2].includes(c.s)?c.s:0,k:ISO.test(c.k)?c.k:''}})}));
+ const m={};Object.entries(o.m&&typeof o.m==='object'?o.m:{}).forEach(([k,v])=>{if(ISO.test(k)&&v&&typeof v==='object')m[k]={k:v.k&&typeof v.k==='object'?v.k:{},g:Array.isArray(v.g)?v.g:[],c:Array.isArray(v.c)?v.c:[]}});
+ return {mado,saac:WXT.some(t=>t[0]===o.saac)?o.saac:0,bilow:ISO.test(o.bilow)?o.bilow:'',m}}
 const valid=o=>o&&typeof o==='object'&&o.hadaf&&Array.isArray(o.caado)&&o.calaamad&&typeof o.calaamad==='object';
-const norm=o=>{const f=fresh();const x=Object.assign(f,o);GOALS.forEach(g=>{const h=x.hadaf[g.k]=Object.assign({hadaf:"",sabab:"",furo:"",bilo:[]},x.hadaf[g.k]||{});h.bilo=Array.from({length:12},(_,i)=>Object.assign({t:"",ok:false},h.bilo[i]||{}));h.smart=Object.assign({},h.smart||{})});x.dib=x.dib||{};x.maalin=(x.maalin&&typeof x.maalin==='object')?x.maalin:{};x.abaal=Array.isArray(x.abaal)?x.abaal:[];['salaad','adkaar','salaadAdj','ramadan','wdib'].forEach(k=>{if(!x[k]||typeof x[k]!=='object'||Array.isArray(x[k]))x[k]={}});x.hijriAdj=[-1,0,1].includes(x.hijriAdj)?x.hijriAdj:0;x.xasuus=Object.assign({saac:"20:00"},x.xasuus||{});if(!/^\d\d:\d\d$/.test(x.xasuus.saac))x.xasuus.saac="20:00";return x};
+const norm=o=>{const f=fresh();const x=Object.assign(f,o);GOALS.forEach(g=>{const h=x.hadaf[g.k]=Object.assign({hadaf:"",sabab:"",furo:"",bilo:[]},x.hadaf[g.k]||{});h.bilo=Array.from({length:12},(_,i)=>Object.assign({t:"",ok:false},h.bilo[i]||{}));h.smart=Object.assign({},h.smart||{})});x.dib=x.dib||{};x.maalin=(x.maalin&&typeof x.maalin==='object')?x.maalin:{};x.abaal=Array.isArray(x.abaal)?x.abaal:[];['salaad','adkaar','salaadAdj','ramadan','wdib'].forEach(k=>{if(!x[k]||typeof x[k]!=='object'||Array.isArray(x[k]))x[k]={}});x.wax=wxNorm(x.wax);x.hijriAdj=[-1,0,1].includes(x.hijriAdj)?x.hijriAdj:0;x.xasuus=Object.assign({saac:"20:00"},x.xasuus||{});if(!/^\d\d:\d\d$/.test(x.xasuus.saac))x.xasuus.saac="20:00";return x};
 let S;try{const raw=JSON.parse(localStorage.getItem(KEY));S=valid(raw)?norm(raw):fresh()}catch(e){S=fresh()}
 
 let tSaved;const toast=(m)=>{const el=document.getElementById('saved');el.textContent=m||'Waa la keydiyay ✓';el.classList.add('show');clearTimeout(tSaved);tSaved=setTimeout(()=>el.classList.remove('show'),1300)};
@@ -761,7 +853,7 @@ function renderDay(){
  document.getElementById('dLabel').textContent=(diff===0?'Maanta · ':diff===1?'Berri · ':diff===-1?'Shalay · ':'')+DAYS[dSel.getDay()]+' '+fmtD(dSel);
  let i0=0;document.getElementById('tasks').innerHTML=TG.map(g=>{const rows=h.slice(i0,i0+g.n).map((x,j)=>{const i=i0+j;const qd=EQ.find(e=>e.n===x.q);return `<div class="trow q"><button type="button" class="chk" data-tk="${i}" aria-pressed="${x.ok}" aria-label="Waa la dhammeeyay">${CHECK}</button><input type="text" data-tt="${i}" maxlength="80" value="${esc(x.t)}" placeholder="${esc(g.ph)}"><button type="button" class="qb" data-qi="${i}" data-qv="${x.q||0}" style="--qc:${qd?qd.c:'var(--soft)'}" aria-label="Sanduuqa Eisenhower: ${qd?qd.l:'lama dooran'}">${qd?qd.l:'＋ Nooc'}</button></div>`}).join('');const done=h.slice(i0,i0+g.n).filter(x=>x.ok).length;i0+=g.n;
   return `<article class="card tgroup" style="--c:${g.c}"><h3>${g.n} · ${g.t}<small>${done}/${g.n}</small></h3>${g.n===1?p80Html():''}${rows}</article>`}).join('');
- renderPomos();renderPrayer();renderAdkaar();renderBlocks();renderEis();
+ renderPomos();renderPrayer();renderAdkaar();renderWaxDay();renderBlocks();renderEis();
 }
 const tasksEl=document.getElementById('tasks');
 tasksEl.addEventListener('input',e=>{const i=e.target.dataset.tt;if(i===undefined)return;const k=iso(dSel);const x=dayRec(k).h[+i];x.t=e.target.value;if(!x.t.trim()&&x.q){delete x.q;const qb=tasksEl.querySelector(`[data-qi="${i}"]`);qb.dataset.qv=0;qb.textContent='＋ Nooc';qb.style.setProperty('--qc','var(--soft)')}tidy(k);save();renderEis()});
@@ -819,10 +911,148 @@ nm.value=S.magac||'';yr.value=S.sannad;
 nm.addEventListener('input',()=>{S.magac=nm.value.slice(0,60);save()});
 yr.addEventListener('change',()=>{const y=parseInt(yr.value,10);if(y>=2024&&y<=2100){S.sannad=y;save();renderGoals();renderChips();renderReview()}else yr.value=S.sannad});
 
+// ---------- waxbarasho: subjects, 6-day study schedule, spaced review
+// S.wax = {mado:[{id,n,d:'a'|'j'|'',c:[{t,d,s,k}]}], saac, bilow, m:{date:{k:{subject:lesson},g:[subjects],c:[worship]}}}
+// lesson: t = own name, d = date learnt, s = reviews passed (2 = finished), k = next review date
+const WXS=["Quraan","Tafsiir","Xadiis","Fiqhi","Siiro","Nahwe","Sarfi","Carabi","Ingiriisi","Xisaab","Fiisigis","Kimisteri","Bayooloji","Taariikh","Juqraafi"];
+let wxStep=0,wxDay=new Date(today),wxOpen=null;
+const wxAdd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const wxFrom=k=>new Date(k+'T00:00');
+const wxNo=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)-2; // day number, 0 = a Saturday
+const wxDi=d=>wxNo(d)%7; // 0-4 Sabti-Arbaco, 5 Khamiis, 6 Jimce
+const wxNamed=()=>S.wax.mado.filter(m=>m.n.trim());
+const wxReady=()=>{const M=wxNamed();return M.length>0&&M.every(m=>m.d)&&S.wax.saac>0};
+const wxLive=()=>wxReady()&&!!S.wax.bilow;
+const wxLes=(m,i)=>i<0||!m.c[i]?'Muraajacee casharradii hore':m.c[i].t.trim()||'Casharka '+(i+1);
+const wxRec=k=>S.wax.m[k]||{k:{},g:[],c:[]};
+const wxRecW=k=>S.wax.m[k]=S.wax.m[k]||{k:{},g:[],c:[]};
+const wxTidy=k=>{const r=S.wax.m[k];if(r&&!Object.keys(r.k).length&&!r.g.length&&!r.c.length)delete S.wax.m[k]};
+// Share T minutes by weight, in 5-minute steps when there is room for them
+function wxSplit(T,ws){const n=ws.length;if(!n)return [];const u=5*n<=T?5:1,U=Math.floor(T/u),sum=ws.reduce((a,b)=>a+b,0);
+ const raw=ws.map(w=>U*w/sum),out=raw.map(r=>Math.max(1,Math.floor(r)));let left=U-out.reduce((a,b)=>a+b,0);
+ raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left>0){out[i]++;left--}});
+ while(left<0){const i=out.indexOf(Math.max(...out));if(out[i]<2)break;out[i]--;left++}
+ return out.map(x=>x*u)}
+const wxRevMin=()=>Math.round(S.wax.saac/6/5)*5;
+// Subjects of a study day: hard then soft; the two lists keep rotating from week to week
+function wxPairs(){const M=wxNamed(),x=Math.max(M.filter(m=>m.d==='a').length,M.filter(m=>m.d==='j').length);return S.wax.saac>=180||(S.wax.saac>=120&&x>5)?2:1}
+function wxSlots(d){const n=wxNo(d),di=n%7;if(di>4)return [];const M=wxNamed(),H=M.filter(m=>m.d==='a'),J=M.filter(m=>m.d==='j'),P=wxPairs(),day=Math.floor(n/7)*5+di,out=[];
+ const put=m=>{if(m&&!out.includes(m))out.push(m)};
+ for(let p=0;p<P;p++){if(H.length&&J.length){put(H[(day*P+p)%H.length]);put(J[(day*P+p)%J.length])}
+  else{const A=H.length?H:J;put(A[(day*P*2+p*2)%A.length]);put(A[(day*P*2+p*2+1)%A.length])}}
+ return out}
+// Sessions of a day. Lessons already ticked stay; the rest are the next lessons not learnt yet, counted forward from today.
+function wxDayPlan(d){const used={},t0=wxNo(today),n=wxNo(d);
+ const one=x=>{const r=wxRec(iso(x)).k,L=wxSlots(x);wxNamed().forEach(m=>{if(m.id in r&&!L.includes(m))L.push(m)});
+  return L.map(m=>{if(m.id in r)return {m,i:+r[m.id],ok:true};const free=m.c.map((c,i)=>c.d?-1:i).filter(i=>i>=0);const u=used[m.id]=used[m.id]||0;if(n>=t0)used[m.id]++;return {m,i:u<free.length?free[u]:-1,ok:false}})};
+ let L=[];if(n>t0)for(let k=t0;k<=n;k++)L=one(wxAdd(today,k-t0));else L=one(d);
+ const mins=wxSplit(S.wax.saac-wxRevMin(),L.map(x=>x.m.d==='a'?3:2));return L.map((x,i)=>({...x,min:mins[i]}))}
+// Reviews: none on Friday, so a review that falls on Friday moves to Saturday
+const wxShow=k=>{const d=wxFrom(k);return wxDi(d)===6?iso(wxAdd(d,1)):k};
+function wxDue(d){const k=iso(d),t=+d===+today,L=[];if(wxDi(d)===6||d<today)return L;
+ wxNamed().forEach(m=>m.c.forEach((c,i)=>{if(!c.k)return;const s=wxShow(c.k);if(t?s<=k:s===k)L.push({m,i,c})}));return L}
+const wxCan=d=>d<=today&&iso(d)>=S.wax.bilow;
+function wxFull(d){const r=wxRec(iso(d)),di=wxDi(d);if(di===6)return WXC.every(c=>r.c.includes(c[0]));if(di===5){const M=wxNamed();return M.length>0&&M.every(m=>r.g.includes(m.id))}const L=wxDayPlan(d);return L.length>0&&L.every(x=>x.ok)}
+const wxDur=n=>{const h=Math.floor(n/60),m=n%60;return (h?h+' saac':'')+(h&&m?' iyo ':'')+(m?m+' daq':'')};
+const wxTag=m=>`<span class="wxtag">${m.d==='a'?'Adag':'Jilicsan'}</span>`;
+
+function wxForm1(){const M=S.wax.mado,have=M.map(m=>m.n.trim().toLowerCase());
+ return `<div class="card"><h3>1 · Geli maadooyinkaaga</h3><p class="hint">Riix maadada aad dhigato, ama mid kale qor. Kadib sheeg inta cashar (ama cutub) ee ku jirta.</p>
+ <div class="wxq">${WXS.filter(n=>!have.includes(n.toLowerCase())).map(n=>`<button type="button" data-wxs="${n}">＋ ${n}</button>`).join('')}</div>
+ <form id="wxAdd" class="addrow"><input type="text" id="wxNew" maxlength="40" placeholder="Maado kale" aria-label="Maado kale"><button class="btn navy" type="submit">Ku dar</button></form></div>
+ ${M.map(m=>`<article class="card wxm" data-m="${m.id}"><div class="r"><input type="text" data-wxn maxlength="40" value="${esc(m.n)}" placeholder="Magaca maadada" aria-label="Magaca maadada"><button type="button" class="del" data-wxdel aria-label="Tirtir ${esc(m.n)}">${TRASH}</button></div>
+ <div class="wxn"><span>Tirada casharrada</span><button type="button" data-wxc="-1" aria-label="Ka jar">−</button><input type="number" inputmode="numeric" min="1" max="${WXMAX}" value="${m.c.length}" data-wxcn aria-label="Tirada casharrada ${esc(m.n)}"><button type="button" data-wxc="1" aria-label="Ku dar">＋</button></div>
+ <details${wxOpen===m.id?' open':''}><summary>Magacyada casharrada (ikhtiyaari)</summary>${m.c.map((c,i)=>`<label><span>${i+1}${c.d?' ✓':''}</span><input type="text" data-wxl="${i}" maxlength="60" value="${esc(c.t)}" placeholder="Casharka ${i+1}"></label>`).join('')}</details></article>`).join('')}
+ <button class="btn gold big" type="button" data-wxgo="2"${wxNamed().length?'':' disabled style="opacity:.5"'}>Xiga: adag ama jilicsan →</button>`}
+function wxForm2(){const M=wxNamed(),T=S.wax.saac,left=M.filter(m=>!m.d).length;
+ let prev='';if(T){const R=wxRevMin(),n=wxPairs()*2,s=wxSplit(T-R,Array.from({length:n},(_,i)=>i%2?2:3));prev=`<p class="hint" style="margin:12px 0 0">Maalintii qiyaas ahaan: <b>${s.map((x,i)=>x+' daq '+(i%2?'jilicsan':'adag')).join(' + ')} + ${R} daq muraajaco</b>.${s[0]>45?' 25 daqiiqo kasta kadib 5 daqiiqo naso.':''}</p>`}
+ return `<div class="card"><h3>2 · Adag mise jilicsan?</h3><p class="hint">Maado kasta u calaamadee sida ay adiga kuugu tahay. Jilicsan waa ta kuu fudud.</p>
+ ${M.map(m=>`<div class="wxd" data-m="${m.id}"><b>${esc(m.n)}</b><div role="group" aria-label="${esc(m.n)}"><button type="button" data-v="a" aria-pressed="${m.d==='a'}">Adag</button><button type="button" data-v="j" aria-pressed="${m.d==='j'}">Jilicsan</button></div></div>`).join('')}</div>
+ <div class="card"><h3>Maalintii intee ayaad waxbaran kartaa?</h3><p class="hint">Dooro waqti aad maalin kasta joogtayn karto. Mar kasta waad beddeli kartaa.</p>
+ <div class="wxt">${WXT.map(([v,a,b])=>`<button type="button" data-wxt="${v}" aria-pressed="${T===v}"><i>${a}</i>${b}</button>`).join('')}</div>${prev}</div>
+ <button class="btn gold big" type="button" data-wxgo="3"${wxReady()?'':' disabled style="opacity:.5"'}>${S.wax.bilow?'Fur jadwalkayga →':'Samee jadwalkayga →'}</button>
+ ${wxReady()?'':`<p class="hint" style="text-align:center">${left?`Weli ${left} maado lama calaamadin.`:'Dooro waqtiga maalintii.'}</p>`}`}
+function wxDueHtml(d){const L=wxDue(d),t=+d===+today;if(!L.length)return t&&wxDi(d)<5?'<p class="wxh">🔁 Muraajacada maanta</p><p class="hint" style="margin:0">Maanta cashar muraajaco u baahan ma jiro. Casharka aad maanta dhammayso berri ayuu kuu soo noqonayaa.</p>':'';
+ return `<p class="wxh">🔁 ${t?'Muraajacada maanta':'Muraajacada maalintaas'} (${L.length})</p>${t?'<p class="hint" style="margin:0 0 6px">Buugga xir, isku day inaad xasuusato casharka, kadib jawaab.</p>':''}
+ ${L.map(({m,i,c})=>`<div class="wxv" data-m="${m.id}" data-i="${i}"><b>${esc(m.n)}: ${esc(wxLes(m,i))}</b><small>Waxaad dhigatay ${DAYS[wxFrom(c.d||c.k).getDay()]} ${fmtD(wxFrom(c.d||c.k))} · muraajacada ${c.s+1}/2</small>${t?'<div><button type="button" data-wxr="1">✓ Waan xasuustay</button><button type="button" class="no" data-wxr="0">↺ Dib u eeg</button></div>':''}</div>`).join('')}`}
+function wxDayCard(d){const k=iso(d),di=wxDi(d),r=wxRec(k),can=wxCan(d),t=+d===+today,head=(t?'Maanta · ':'')+DAYS[d.getDay()]+' '+fmtD(d);
+ const note=d>today?'<p class="hint" style="margin:10px 0 0">Maalintani weli ma iman. Marka la gaaro ayaad calaamadin kartaa.</p>':'';
+ const dis=can?'':' disabled';
+ if(di===6)return `<article class="card wxc ji"><h3>🕌 ${head}</h3><p class="hint">Maalin cibaado. Cashar iyo muraajaco midna ma jiro.</p>
+ ${WXC.map(([id,n,s])=>`<div class="wxr j${r.c.includes(id)?' done':''}"><button type="button" class="chk" data-wxw="${id}" aria-pressed="${r.c.includes(id)}" aria-label="${n}"${dis}>${CHECK}</button><div><b>${n}</b><small>${s}</small></div></div>`).join('')}${note}</article>`;
+ if(di===5){const M=[...wxNamed()].sort((a,b)=>a.d.localeCompare(b.d)),mn=wxSplit(S.wax.saac,M.map(m=>m.d==='a'?3:2)),w0=iso(weekStart(d));
+  return `<article class="card wxc kh"><h3>🔁 ${head}</h3><p class="hint">Muraajaco guud · ${wxDur(S.wax.saac)}. Maado kasta dib u eeg wixii aad ka dhigatay.</p>
+  ${M.map((m,j)=>{const wkL=m.c.map((c,i)=>c.d>=w0&&c.d<=k?wxLes(m,i):'').filter(Boolean),all=m.c.filter(c=>c.d).length,on=r.g.includes(m.id);
+   return `<div class="wxr ${m.d}${on?' done':''}"><button type="button" class="chk" data-wxg="${m.id}" aria-pressed="${on}" aria-label="${esc(m.n)}"${dis}>${CHECK}</button><div><b>${esc(m.n)}</b><small>${wkL.length?'Toddobaadkan: '+esc(wkL.join(', ')):all?`Dib u eeg ${all} cashar oo hore`:'Weli cashar lama dhammayn'}</small></div><span class="mi">${mn[j]} daq</span></div>`}).join('')}${note}${wxDueHtml(d)}</article>`}
+ if(k<S.wax.bilow)return `<article class="card wxc"><h3>${head}</h3><p class="hint" style="margin:0">Jadwalkaagu maalintan weli ma bilaaban.</p></article>`;
+ const L=wxDayPlan(d);
+ return `<article class="card wxc"><h3>📚 ${head}</h3><p class="hint">${wxDur(S.wax.saac)}: casharrada iyo ${wxRevMin()} daqiiqo muraajaco. Ta adag ku hor mar.</p>
+ ${L.map(x=>`<div class="wxr ${x.m.d}${x.ok?' done':''}"><button type="button" class="chk" data-wxk="${x.m.id}" data-i="${x.i}" aria-pressed="${x.ok}" aria-label="${esc(x.m.n)} waa la dhammeeyay"${dis}>${CHECK}</button><div><b>${esc(x.m.n)}</b><small>${esc(wxLes(x.m,x.i))}</small>${wxTag(x.m)}</div><span class="mi">${x.min} daq</span></div>`).join('')}${note}${wxDueHtml(d)}</article>`}
+function wxWeek(){const W=weekStart(wxDay);
+ return `<article class="card"><h3>Toddobaadka oo dhan</h3>${weekDays(W).map(d=>{const di=wxDi(d),k=iso(d),r=wxRec(k);let b;
+  if(di===6)b='<p class="j">Maalin cibaado</p>';else if(di===5)b='<p>Muraajaco guud: maadooyinka oo dhan</p>';
+  else if(k<S.wax.bilow)b='<span style="color:var(--soft)">–</span>';
+  else b=wxDayPlan(d).map(x=>`<p class="${x.m.d}${x.ok?' done':''}">${esc(x.m.n)}${x.ok||d>=today?': '+esc(wxLes(x.m,x.i)):''}</p>`).join('');
+  const n=di<5?wxDue(d).length:0;if(n)b+=`<p>Muraajaco: ${n} cashar</p>`;
+  return `<div class="wxw${+d===+today?' today':''}"><b>${DAYS[d.getDay()]}<small>${fmtD(d)}</small></b><div>${b}</div></div>`}).join('')}
+ <p class="hint" style="margin:10px 0 0"><span style="color:#b8432f">●</span> Adag &nbsp; <span style="color:#1e7a46">●</span> Jilicsan &nbsp; <span style="color:var(--gold)">●</span> Muraajaco</p></article>`}
+function wxProg(){const M=wxNamed(),P=wxPairs(),big=M.filter(m=>m.d==='a').length>5*P||M.filter(m=>m.d==='j').length>5*P;
+ return `<article class="card"><h3>Horumarkaaga</h3>${M.map(m=>{const n=m.c.filter(c=>c.d).length,x=m.c.filter(c=>c.s===2).length;return `<div class="wxp"><div><b>${esc(m.n)}</b><span>${n}/${m.c.length} cashar${x?` · ${x} la xasuustay`:''}</span></div><div class="bar" style="--c:${m.d==='a'?'#b8432f':'#1e7a46'}"><i style="width:${m.c.length?Math.round(100*n/m.c.length):0}%"></i></div></div>`}).join('')}
+ ${big?'<p class="hint" style="margin:8px 0 0">Maadooyin badan ayaad leedahay, markaa qaar toddobaadka xiga ayay iman doonaan. Si ay u wada galaan, waqtiga maalintii kordhi.</p>':''}</article>`}
+function wxPlanHtml(){const W=weekStart(wxDay),lo=weekStart(wxFrom(S.wax.bilow)),hi=wxAdd(weekStart(today),28);
+ const ar=(p,l,v,on)=>`<button class="iconbtn" type="button" data-wxwk="${v}" aria-label="${l}"${on?'':' disabled style="opacity:.35"'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></button>`;
+ return `<div class="weeknav">${ar('M15 5l-7 7 7 7','Toddobaadkii hore',-7,W>lo)}<b>${fmtD(W)} – ${fmtD(wxAdd(W,6))}</b>${ar('M9 5l7 7-7 7','Toddobaadka xiga',7,W<hi)}</div>
+ <div class="wxdays noprint">${weekDays(W).map(d=>`<button type="button" data-wxd="${iso(d)}" class="${+d===+today?'today':''}${iso(d)>=S.wax.bilow&&wxFull(d)?' full':''}" aria-pressed="${+d===+wxDay}" aria-label="${DAYS[d.getDay()]} ${fmtD(d)}">${DSHORT[d.getDay()]}<i>${d.getDate()}</i><em>${wxDi(d)===6?'🕌':wxDi(d)===5?'🔁':iso(d)>=S.wax.bilow&&wxFull(d)?'✓':''}</em></button>`).join('')}</div>
+ ${wxDayCard(wxDay)}${wxWeek()}${wxProg()}`}
+function renderWax(){const box=document.getElementById('wx');const live=wxLive();let s=wxStep||(live?3:wxNamed().length&&S.wax.mado.some(m=>m.d)?2:1);if(s===3&&!live)s=wxNamed().length?2:1;if(s===2&&!wxNamed().length)s=1;
+ const ok=[wxNamed().length>0,wxReady(),live];
+ box.innerHTML=`<div class="wxs noprint">${['Maadooyinka','Adag / jilicsan','Jadwalka'].map((t,i)=>`<button type="button" data-wxgo="${i+1}" class="${ok[i]?'dn':''}"${s===i+1?' aria-current="step"':''}${i===1&&!ok[0]||i===2&&!ok[1]?' disabled':''}><i>${ok[i]?'✓':i+1}</i>${t}</button>`).join('')}</div>`+(s===1?wxForm1():s===2?wxForm2():wxPlanHtml());
+ renderWaxDay()}
+// Short card in the Maanta tab
+function renderWaxDay(){const el=document.getElementById('waxDay');if(!wxLive()){el.innerHTML='<button type="button" class="card wxgo" data-wxopen><span><b>📚 Jadwalka waxbarashada</b><small>Geli maadooyinkaaga si jadwalku kuugu samaysmo</small></span><i>Fur →</i></button>';return}
+ const di=wxDi(dSel),k=iso(dSel),n=wxDue(dSel).length;let t;
+ if(di===6)t='Maalin cibaado. Cashar ma jiro.';else if(di===5)t=`Muraajaco guud: ${wxRec(k).g.length}/${wxNamed().length} maado`;else if(k<S.wax.bilow){el.innerHTML='';return}else t=wxDayPlan(dSel).map(x=>(x.ok?'✓ ':'')+esc(x.m.n)).join(' · ');
+ if(n)t+=`<br>🔁 Muraajaco: ${n} cashar`;
+ el.innerHTML=`<button type="button" class="card wxgo" data-wxopen><span><b>📚 Casharrada ${+dSel===+today?'maanta':DAYS[dSel.getDay()]}</b><small>${t}</small></span><i>Fur →</i></button>`}
+document.getElementById('waxDay').addEventListener('click',e=>{if(!e.target.closest('[data-wxopen]'))return;if(wxLive())wxStep=3;wxDay=new Date(dSel);renderWax();show('wax');window.scrollTo({top:document.querySelector('.tabs').offsetTop-60})});
+const wxEl=document.getElementById('wx');
+const wxM=e=>{const a=e.target.closest('[data-m]');return a&&S.wax.mado.find(m=>m.id===a.dataset.m)};
+const wxNew=n=>{n=n.trim();if(!n)return;if(S.wax.mado.length>=WXMM){toast('Ugu badnaan '+WXMM+' maado');return}
+ if(S.wax.mado.some(m=>m.n.trim().toLowerCase()===n.toLowerCase())){toast('Maadadan horey ayaa loo geliyay');return}
+ S.wax.mado.push({id:uid(),n:n.slice(0,40),d:'',c:Array.from({length:10},()=>({t:'',d:'',s:0,k:''}))});wxStep=1;save();renderWax()};
+// Lessons already learnt are never cut off when the number goes down
+const wxCount=(m,n)=>{const min=Math.max(1,m.c.reduce((a,c,i)=>c.d?i+1:a,0));n=Math.min(WXMAX,Math.max(min,Math.round(n)||min));while(m.c.length<n)m.c.push({t:'',d:'',s:0,k:''});m.c.length=n;save();renderWax()};
+wxEl.addEventListener('submit',e=>{e.preventDefault();wxNew(document.getElementById('wxNew').value);const i=document.getElementById('wxNew');i&&i.focus()});
+wxEl.addEventListener('toggle',e=>{if(e.target.tagName!=='DETAILS'||!e.target.isConnected)return;const m=wxM(e);if(e.target.open)wxOpen=m&&m.id;else if(m&&wxOpen===m.id)wxOpen=null},true);
+wxEl.addEventListener('input',e=>{const m=wxM(e);if(!m)return;const d=e.target.dataset;if('wxn' in d)m.n=e.target.value;else if('wxl' in d)m.c[+d.wxl].t=e.target.value;else return;save();
+ const g=wxEl.querySelector('.big');g.disabled=!wxNamed().length;g.style.opacity=g.disabled?.5:1;renderWaxDay()});
+wxEl.addEventListener('change',e=>{if('wxcn' in e.target.dataset){const m=wxM(e);if(m)wxCount(m,+e.target.value)}});
+wxEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,m=wxM(e);
+ if(d.wxs)return wxNew(d.wxs);
+ if('wxdel' in d){if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='Tirtir?';setTimeout(()=>{if(b.isConnected){b.classList.remove('ask');b.innerHTML=TRASH}},3000);return}
+  S.wax.mado=S.wax.mado.filter(x=>x!==m);Object.keys(S.wax.m).forEach(k=>{const r=S.wax.m[k];delete r.k[m.id];r.g=r.g.filter(x=>x!==m.id);wxTidy(k)});save();return renderWax()}
+ if(d.wxc)return wxCount(m,m.c.length+ +d.wxc);
+ if(d.wxgo){wxStep=+d.wxgo;if(wxStep===3){wxDay=new Date(today);if(!S.wax.bilow){S.wax.bilow=iso(today);save(true);toast('Jadwalkaagu waa diyaar ✓')}}renderWax();window.scrollTo({top:document.querySelector('.tabs').offsetTop-60});return}
+ if(d.v&&m){m.d=d.v;save(true);return renderWax()}
+ if(d.wxt){S.wax.saac=+d.wxt;save(true);return renderWax()}
+ if(d.wxd){wxDay=wxFrom(d.wxd);return renderWax()}
+ if(d.wxwk){const x=wxAdd(wxDay,+d.wxwk);wxDay=+weekStart(x)===+weekStart(today)?new Date(today):+d.wxwk>0?weekStart(x):x;return renderWax()}
+ const k=iso(wxDay);
+ if(d.wxk){const s=S.wax.mado.find(x=>x.id===d.wxk),i=+d.i,r=wxRecW(k),on=!(d.wxk in r.k),c=s.c[i];
+  if(on){r.k[d.wxk]=i;if(c)Object.assign(c,{d:k,s:0,k:iso(wxAdd(wxDay,1))})}else{delete r.k[d.wxk];if(c)Object.assign(c,{d:'',s:0,k:''});wxTidy(k)}
+  save(true);renderWax();toast(!on?'Waa laga saaray':c?'Masha Allah! Muraajacadiisu waa '+DAYS[wxFrom(wxShow(c.k)).getDay()]:'Masha Allah! ✓');return}
+ if(d.wxg||d.wxw){const r=wxRecW(k),a=d.wxg?r.g:r.c,v=d.wxg||d.wxw,j=a.indexOf(v);if(j<0)a.push(v);else a.splice(j,1);wxTidy(k);save();return renderWax()}
+ if(d.wxr){const c=m.c[+b.closest('[data-i]').dataset.i];
+  if(d.wxr==='0'){c.s=0;c.k=iso(wxAdd(today,1));toast('Hagaag, '+DAYS[wxFrom(wxShow(c.k)).getDay()]+' ayuu kuu soo noqonayaa')}
+  else if(c.s>=1){c.s=2;c.k='';toast('Masha Allah! Casharkan waad xasuustay 🎉')}
+  // second review: 3 days after the lesson, and at least 2 days after this one
+  else{c.s=1;const a=wxAdd(wxFrom(c.d),3),z=wxAdd(today,2);c.k=iso(a>z?a:z);toast('Fiican! Mar kale: '+DAYS[wxFrom(wxShow(c.k)).getDay()])}
+  save(true);return renderWax()}});
+
 // ---------- tabs
 const tabs=[...document.querySelectorAll('#tabs [data-t]')];
 const show=t=>{tabs.forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);document.getElementById('p-'+b.dataset.t).hidden=!on});try{localStorage.setItem(KEY+'-tab',t)}catch(e){}};
-tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);if(b.dataset.t==='maanta')renderDay();window.scrollTo({top:document.querySelector('.tabs').offsetTop-60,behavior:'smooth'})});
+tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);if(b.dataset.t==='maanta')renderDay();if(b.dataset.t==='wax')renderWax();window.scrollTo({top:document.querySelector('.tabs').offsetTop-60,behavior:'smooth'})});
 show(new URLSearchParams(location.search).get('t')||localStorage.getItem(KEY+'-tab')||'hadaf');
 
 // ---------- save / load / print
@@ -1102,7 +1332,7 @@ const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d=
 const gate=document.getElementById('gate'),gbox=document.getElementById('gbox');
 const setCloud=(st,txt)=>{const c=document.getElementById('cloud');c.hidden=!U;c.className='cloud'+(st?' '+st:'');c.querySelector('span').textContent=txt};
 function kooban(){const st=streaks(),gs=GOALS.map(g=>goalPct(g.k)),ws=wkSal(weekStart(today));
- const days=Object.keys(S.calaamad).concat(Object.keys(S.maalin),Object.keys(S.salaad),Object.keys(S.adkaar)).sort();
+ const days=Object.keys(S.calaamad).concat(Object.keys(S.maalin),Object.keys(S.salaad),Object.keys(S.adkaar),Object.keys(S.wax.m)).sort();
  return {streak:st.cur,best:st.best,hadaf:Math.round(gs.reduce((a,b)=>a+b,0)/3),hadafyo:GOALS.map(g=>String(S.hadaf[g.k].hadaf||'').slice(0,200)),
   toddobaad:weekPct(weekStart(today)),salaad:ws.n,salaadOf:ws.of,dib:Object.values(S.dib).filter(r=>r&&(r.qorshe||r.guul||r.hagaaji||r.qiimeyn)).length,
   abaal:(S.abaal||[]).length,maalintii:days[days.length-1]||'',sannad:+S.sannad}}
@@ -1161,7 +1391,7 @@ function startCloud(){if(started||!window.HHFB)return;started=true;HHFB.onUser(o
 window.addEventListener('hhfb-ready',startCloud);
 setTimeout(()=>{if(!window.HHFB&&!started){gateLogin(navigator.onLine?'Wax baa khaldamay. Bogga dib u fur.':'Internet ma jiro. Marka ugu horreysa internet ayaa loo baahan yahay.')}},8000);
 
-function renderAll(){checkBadges(true);renderStreak();renderRamadan();renderGoals();renderDay();renderHabits();renderChips();renderReview();renderSum();renderApp();renderRem();renderNudge();renderAcct();lastSave()}
+function renderAll(){checkBadges(true);renderStreak();renderRamadan();renderGoals();renderDay();renderWax();renderHabits();renderChips();renderReview();renderSum();renderApp();renderRem();renderNudge();renderAcct();lastSave()}
 renderAll();startCloud();
 }
 </script>
