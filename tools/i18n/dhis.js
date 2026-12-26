@@ -12,12 +12,14 @@ const PRIV = { so: 'asturnaanta.html', en: 'en/privacy.html', ar: 'ar/privacy.ht
 const alt = (P, l) => `<link rel="canonical" href="${BASE + P[l]}">\n` + Object.keys(P).map(x => `<link rel="alternate" hreflang="${x}" href="${BASE + P[x]}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${BASE + P.en}">`;
 const menu = (P, l) => { const up = l === 'so' ? './' : '../'; return Object.keys(P).map(x => `<a href="${(up + P[x]).replace(/^\.\/(?=.)/, '')}" lang="${x}" hreflang="${x}"${x === 'ar' ? ' dir="rtl"' : ''}${x === l ? ' aria-current="true"' : ''}>${NAMES[x]}</a>`).join(''); };
 const between = (s, a, b, v) => { const i = s.indexOf(a), j = s.indexOf(b); if (i < 0 || j < i) throw Error('Lama helin ' + a); return s.slice(0, i + a.length) + v + s.slice(j); };
-const AR_FONT = 'family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700';
+const AR_FONT = 'family=IBM+Plex+Sans+Arabic:wght@400;600;700';
 const AR_CSS = `html[lang=ar] body,html[lang=ar] .btn,html[lang=ar] .khead .n,html[lang=ar] .kbody h4,html[lang=ar] .qcard .n{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;letter-spacing:0}
 html[lang=ar] :is(h1,h2,h3){font-family:Amiri,"Traditional Arabic",serif;line-height:1.35;letter-spacing:0}
-html[lang=ar] :is(.brand,.stats b,.q p,.fariin,.qcard .big){font-family:Amiri,"Traditional Arabic",serif}
+html[lang=ar] :is(.brand,.stats b,.q p,.fariin,.qcard .big,.nxt strong,.faq summary,.arch .lvld>summary b){font-family:Amiri,"Traditional Arabic",serif}
 html[lang=ar] :is(.q p,.fariin,.lvl .ask,.hero h1 em){font-style:normal}
-html[lang=ar] .hero{background:radial-gradient(circle at 22% 42%,rgba(217,166,46,.22),transparent 55%),linear-gradient(180deg,#13315c 0%,#0f284c 100%)}
+@media(min-width:761px){html[lang=ar] .hero{background:radial-gradient(ellipse 60% 75% at 26% 62%,rgba(243,190,84,.5),rgba(217,166,46,.16) 48%,transparent 74%),linear-gradient(180deg,#0b1d38 0%,#13315c 46%,#2c5f97 100%)}}
+html[lang=ar] .scene{transform:scaleX(-1)}
+html[lang=ar] .khead{background:radial-gradient(circle at 8% 0,rgba(217,166,46,.5),transparent 46%),var(--navy)}
 `;
 
 // --- bogga hore
@@ -67,7 +69,7 @@ ${alt(PRIV, l)}
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Inter:wght@400;600;700${l === 'ar' ? '&' + AR_FONT : ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Inter:wght@400;600;700${l === 'ar' ? '&family=Amiri:wght@400;700&' + AR_FONT : ''}&display=swap" rel="stylesheet">
 <style>
 ${css}
 *{box-sizing:border-box;min-width:0}

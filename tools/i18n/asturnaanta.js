@@ -5,7 +5,7 @@ module.exports = {
 so: {
  title: 'Asturnaanta xogta · Hadaf iyo Himilo', brand: 'Hadaf iyo Himilo', back: 'Bogga hore',
  desc: 'Xogta ardayda ee barnaamijka Hadaf iyo Himilo ururiyo, sababta, cidda arki karta, iyo sida loo codsado in la saxo ama la tirtiro.',
- h1: 'Asturnaanta xogta', upd: 'La cusboonaysiiyay: 23 Disembar 2026',
+ h1: 'Asturnaanta xogta', upd: 'La cusboonaysiiyay: 26 Disembar 2026',
  lead: 'Boggani wuxuu ardayda iyo waalidka u sharxayaa xogta barnaamijku ururiyo, sababta, iyo cidda arki karta.',
  sum: ['Xogta waxaa loo isticmaalaa in ardayga la caawiyo oo horumarkiisa lala socdo.', 'Ardaygu wuxuu Horumarkayga ku arkaa xogtiisa oo keliya. Macallinku wuxuu arkaa xogta ardayda oo dhan.', 'Website-ku ma laha xayeysiis iyo qalab lagu raadraaco booqdayaasha.'],
  s: [
@@ -13,6 +13,7 @@ so: {
    '<b>Diiwaangelinta:</b> fasalka, magaca ardayga iyo Gmail-kiisa.',
    '<b>Warbixinnada kulamada:</b> wixii ardaygu ku qoro foomamka iyo Google Classroom, Gmail-kiisa iyo waqtiga uu diray. Su\'aalaha qaarkood waa shakhsi: waxa uu ku fiican yahay ama ku liito, caadooyinkiisa iyo hadafyadiisa.',
    '<b>Horumarkayga:</b> lambarka WhatsApp, fariimaha ardayga iyo macallinka, hadafka, buugga, qoraallada Darbiga, sheekada ardaygu qoro, iyo tirada iyo waqtiga uu bogga furay.',
+   '<b>Tijaabada 21 maalmood:</b> caadada ardaygu doorto iyo maalmaha uu calaamadiyo. Haddii uu xasuusinta daaro, waxaa la kaydiyaa saacadda uu doortay iyo aqoonsi taleefanka lagu diro ogeysiiska.',
    '<b>Qoraallada macallinka:</b> talooyinka, iyo hadafyada iyo caqabadaha laga soo koobay wixii ardaygu qoray.',
    '<b>Jadwalkayga (tijaabo):</b> ardaygii isticmaala, jadwalka iyo hadafyada uu ku qoro ayaa akoonkiisa ku kaydsama.']],
   ['Sababta aan u isticmaalno', [
@@ -31,7 +32,7 @@ so: {
    '<b>WhatsApp:</b> fariimaha aad noo soo dirto ama aan kuu dirno.',
    '<b>GitHub Pages:</b> website-ka ayaa halkaas ku jira. Xogta ardayda laguma kaydiyo. Farta (font) bogga waxay ka timaaddaa Google Fonts.',
    '<b>Qalabka AI:</b> macallinku wuxuu isticmaalaa Claude (Anthropic) si uu u habeeyo oo u falanqeeyo qoraallada ardayda. "Kaaliyaha AI" ee website-ku waa adeeg Google ah; ha ku qorin sir ama xog shakhsi ah.',
-   '<b>Taleefankaaga:</b> browser-ku wuxuu kaydiyaa calaamado yaryar, sida qaybta aad furtay ama fariinta aad aragtay.',
+   '<b>Taleefankaaga:</b> browser-ku wuxuu kaydiyaa calaamado yaryar, sida qaybta aad furtay ama fariinta aad aragtay. Horumarkayga wuxuu sidoo kale taleefanka ku kaydiyaa nuqul xogtaada ah si uu internet la\'aan u furmo; waa la tirtiraa marka aad riixdo "Ka bax".',
    'Shirkadahani waxay leeyihiin shuruucdooda asturnaanta, xogtuna waxay ku jiri kartaa waddamo kale.']],
   ['Muddada xogta la hayo', ['Weli lama dejin muddo go\'an oo xogta si toos ah loogu tirtiro. Marka la go\'aamiyo, halkan ayaa lagu qori doonaa.']],
   ['Waxa aad codsan karto', [
@@ -46,7 +47,7 @@ so: {
 en: {
  title: 'Privacy · Hadaf iyo Himilo', brand: 'Hadaf iyo Himilo', back: 'Home',
  desc: 'What student information the Hadaf iyo Himilo programme collects, why, who can see it, and how to ask for it to be corrected or deleted.',
- h1: 'Privacy', upd: 'Last updated: 23 December 2026',
+ h1: 'Privacy', upd: 'Last updated: 26 December 2026',
  lead: 'This page explains to students and parents what information the programme collects, why, and who can see it.',
  sum: ['Information is used to help students and follow their progress.', 'In My Progress, a student sees only their own information. The teacher sees the information of all students.', 'The website has no advertising and no visitor-tracking tools.'],
  s: [
@@ -54,6 +55,7 @@ en: {
    '<b>Registration:</b> the student’s class, name and Gmail address.',
    '<b>Session reports:</b> what the student writes in the forms and in Google Classroom, their Gmail address and the time of sending. Some questions are personal: strengths and weaknesses, habits and goals.',
    '<b>My Progress (Horumarkayga):</b> WhatsApp number, messages between student and teacher, goal, notebook, posts on the group Wall, any story the student writes, and how often and when the page was opened.',
+   '<b>21-day trial:</b> the habit the student chooses and the days they mark. If reminders are turned on, we also store the chosen hour and an identifier used to send notifications to the phone.',
    '<b>Teacher’s notes:</b> advice, and the goals and challenges summarised from what the student wrote.',
    '<b>Jadwalkayga (trial planner):</b> for students who use it, the schedule and goals they enter are saved to their account.']],
   ['Why we use it', [
@@ -72,7 +74,7 @@ en: {
    '<b>WhatsApp:</b> messages you send us or we send you.',
    '<b>GitHub Pages:</b> hosts the website itself. Student information is not stored there. The page fonts load from Google Fonts.',
    '<b>AI tools:</b> the teacher uses Claude (Anthropic) to organise and analyse student writing. The website’s “AI assistant” is a Google service; please do not enter secrets or personal information there.',
-   '<b>Your device:</b> the browser keeps small markers, such as which section you opened or which message you have seen.',
+   '<b>Your device:</b> the browser keeps small markers, such as which section you opened or which message you have seen. My Progress also keeps a copy of your information on the device so it opens offline; it is deleted when you press “Ka bax” (sign out).',
    'These companies have their own privacy policies, and information may be held in other countries.']],
   ['How long we keep it', ['No fixed period for automatic deletion has been set yet. Once it is decided, it will be written here.']],
   ['What you can ask for', [
@@ -87,7 +89,7 @@ en: {
 ar: {
  title: 'الخصوصية · الهدف والطموح', brand: 'الهدف والطموح', back: 'الصفحة الرئيسية',
  desc: 'ما بيانات الطلاب التي يجمعها برنامج الهدف والطموح، ولماذا، ومن يمكنه رؤيتها، وكيف تطلب تصحيحها أو حذفها.',
- h1: 'الخصوصية', upd: 'آخر تحديث: 23 ديسمبر 2026',
+ h1: 'الخصوصية', upd: 'آخر تحديث: 26 ديسمبر 2026',
  lead: 'توضّح هذه الصفحة للطلاب وأولياء الأمور ما البيانات التي يجمعها البرنامج، ولماذا، ومن يمكنه رؤيتها.',
  sum: ['تُستخدم البيانات لمساعدة الطالب ومتابعة تقدّمه.', 'في صفحة «تقدّمي» يرى الطالب بياناته هو فقط، ويرى المعلّم بيانات جميع الطلاب.', 'ليس في الموقع إعلانات ولا أدوات لتتبّع الزوار.'],
  s: [
@@ -95,6 +97,7 @@ ar: {
    '<b>التسجيل:</b> فصل الطالب واسمه وبريده على Gmail.',
    '<b>تقارير اللقاءات:</b> ما يكتبه الطالب في النماذج وفي Google Classroom، وبريده على Gmail ووقت الإرسال. وبعض الأسئلة شخصي: نقاط القوة والضعف، والعادات، والأهداف.',
    '<b>صفحة «تقدّمي» (Horumarkayga):</b> رقم واتساب، والرسائل بين الطالب والمعلّم، والهدف، والدفتر، ومنشورات حائط المجموعة، والقصة التي يكتبها الطالب، وعدد مرات فتح الصفحة ووقتها.',
+   '<b>تجربة 21 يومًا:</b> العادة التي يختارها الطالب والأيام التي يعلّمها. وإذا فعّل التذكير، نحفظ أيضًا الساعة التي اختارها ومعرّفًا يُستخدم لإرسال الإشعارات إلى الهاتف.',
    '<b>ملاحظات المعلّم:</b> النصائح، والأهداف والتحديات الملخّصة مما كتبه الطالب.',
    '<b>الجدول (Jadwalkayga، تجريبي):</b> يُحفظ في حساب من يستخدمه ما يكتبه فيه من جدول وأهداف.']],
   ['لماذا نستخدمها', [
@@ -113,7 +116,7 @@ ar: {
    '<b>واتساب:</b> الرسائل التي ترسلها إلينا أو نرسلها إليك.',
    '<b>GitHub Pages:</b> يستضيف الموقع نفسه، ولا تُحفظ فيه بيانات الطلاب. وتُحمَّل خطوط الصفحة من Google Fonts.',
    '<b>أدوات الذكاء الاصطناعي:</b> يستخدم المعلّم Claude (من Anthropic) لتنظيم كتابات الطلاب وتحليلها. أما «المساعد الذكي» في الموقع فهو خدمة من Google، فلا تكتب فيه أسرارًا أو بيانات شخصية.',
-   '<b>جهازك:</b> يحفظ المتصفح علامات صغيرة، مثل القسم الذي فتحته أو الرسالة التي قرأتها.',
+   '<b>جهازك:</b> يحفظ المتصفح علامات صغيرة، مثل القسم الذي فتحته أو الرسالة التي قرأتها. وتحفظ صفحة «تقدّمي» أيضًا نسخة من بياناتك على الجهاز لتعمل دون إنترنت، وتُحذف عند الضغط على «Ka bax» (تسجيل الخروج).',
    'لهذه الشركات سياسات خصوصية خاصة بها، وقد تُحفظ البيانات في بلدان أخرى.']],
   ['مدة الاحتفاظ بالبيانات', ['لم تُحدَّد بعد مدة ثابتة للحذف التلقائي. وعند تحديدها ستُكتب هنا.']],
   ['ما الذي يمكنك طلبه', [
