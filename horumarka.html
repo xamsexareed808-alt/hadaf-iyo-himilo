@@ -633,6 +633,17 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .ttabs .tt{display:none}.ttabs .ts{display:block}.ttabs .te{font-size:19px}
 .ttabs .tb{position:absolute;top:2px;right:calc(50% - 22px);font-size:10px;padding:0 5px}
 main.wide{padding-bottom:92px}}
+/* Laba badhan: Jadwalkayga / Horumarkayga */
+.lbd{text-align:center;padding:26px 18px}.lbd h2{margin:2px 0 6px}
+.lbg{display:grid;gap:12px;margin-top:18px}
+.lb{border:1px solid light-dark(transparent,#4a6796)!important;display:flex;align-items:center;gap:14px;width:100%;text-align:start;text-decoration:none;font:inherit;border-radius:20px;padding:18px 16px;cursor:pointer;background:#13315c;color:#fff;box-shadow:0 6px 18px rgba(19,49,92,.18);transition:transform .15s}
+.lb.j{background:#d9a62e;color:#13315c}.lb:active{transform:scale(.985)}
+.lb:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lb .le{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:rgba(255,255,255,.18)}.lb.j .le{background:rgba(255,255,255,.45)}
+.lb .lt{flex:1;min-width:0}.lb b{display:block;font:700 21px/1.2 Lora,serif}.lb small{display:block;font-size:14px;line-height:1.35;margin-top:3px}
+.lb i{font-style:normal;font-weight:800;font-size:20px}
+.jln{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--gold);color:var(--ink);font-weight:700;text-decoration:none}.jln span{flex:1}
+@media(min-width:640px){.lbg{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -756,7 +767,8 @@ function loading(m){main.innerHTML=`<div id="gate"><div><div class="spin"></div>
 function who(){document.getElementById('who').innerHTML=U?`${esc(U.email)}<br><button type="button" id="out">Ka bax</button>`:'';const o=document.getElementById('out');if(o)o.onclick=()=>{D=null;try{Object.keys(localStorage).filter(k=>k.startsWith('hzc:')).forEach(k=>localStorage.removeItem(k))}catch(e){}HHFB.signOut()}}
 
 async function onUser(u){U=u;who();
- if(!u){gate('Ku gal Gmail-kii aad ku diiwaangelisay. Waxaad arki doontaa kulamadaada, jawaabahaaga iyo koritaankaaga. Cid kale ma arki karto xogtaada.',true);main.insertAdjacentHTML('beforeend',faqHtml());return}
+
+ if(!u){DOOR=false;sessionStorage.removeItem('door');gate('Ku gal Gmail-kii aad ku diiwaangelisay. Waxaad arki doontaa kulamadaada, jawaabahaaga iyo koritaankaaga. Cid kale ma arki karto xogtaada.',true);main.insertAdjacentHTML('beforeend',faqHtml());return}
  if(!API){gate('Boggan dhowaan ayuu furmayaa. Mahadsanid samirkaaga!',false);return}
  await load()}
 async function api(b,ms){const t=await HHFB.user().getIdToken();const c=new AbortController(),tm=ms?setTimeout(()=>c.abort(),ms):0;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:t}),signal:c.signal});return await r.json()}finally{clearTimeout(tm)}}
@@ -767,7 +779,7 @@ async function load(sync,quiet){if(!quiet)loading('Xogtaada ayaa la soo dejinaya
  if((!N||!N.ok)&&U){let c=null;try{c=JSON.parse(localStorage.getItem(CK())||'null')}catch(e){}if(c&&c.role==='arday'&&(!N||!navigator.onLine)){if(quiet&&D&&!D._off)return;D=c;D._off=1;qApply();student(quiet);return}}
  if(quiet&&(!N||!N.ok))return;D=N;if(D&&D.ok&&D.role==='arday'){cacheSave();qApply();setTimeout(qFlush,500)}clearTimeout(syncT);if(D&&D.syncing)syncT=setTimeout(function f(){if(document.activeElement&&document.activeElement.id==='q'){syncT=setTimeout(f,15000);return}if(D&&D.role==='macallin'&&view==null)load(0,1)},90000);
  if(!D||!D.ok){gate('Xogta lama soo dejin karo hadda. Bogga dib u fur, ama mar dambe isku day.',false,`<p><button class="btn gold" id="rt" type="button">Isku day mar kale</button></p>`);const b=document.getElementById('rt');if(b)b.onclick=load;return}
- if(D.role==='macallin')teacher();else if(D.role==='arday'){student();celebrate();setTimeout(fpCheck,0)}else notFound()}
+ if(D.role==='macallin'){if(!toJadwal())teacher()}else if(D.role==='arday'){student();celebrate();setTimeout(fpCheck,0)}else notFound()}
 
 function notFound(){const t=`Assalaamu calaykum macallin. App-ka Horumarkayga ma gali karo.\nMagacayga: \nFasalkayga: \n\n(Hoostan ha beddelin)\n${D.email}`;
  gate(`Gmail-kan kuma jiro liiska ardayda is-diiwaangelisay:<br><b style="display:block;font-size:19px;margin:8px 0;overflow-wrap:anywhere;color:var(--ink)">${esc(D.email)}</b><b>Haddii aadan is-diiwaangelin:</b> marka hore is-diiwaangeli. Arday aan is-diiwaangelin ma geli karo app-ka, mana qaadan karo casharrada.<br><br><b>Haddii aad is-diiwaangelisay</b> laakiin Gmail kale ku gashay: riix badhanka cagaaran, ku qor magacaaga iyo fasalkaaga, kadib dir. Macallinku wuu ku xiri doonaa.`,false,
@@ -821,7 +833,7 @@ function confetti(big){if(matchMedia('(prefers-reduced-motion: reduce)').matches
  const t0=performance.now(),D0=big?6000:4000;const f=t=>{const el=t-t0;x.clearRect(0,0,W,H);x.globalAlpha=el>D0-900?Math.max(0,(D0-el)/900):1;let live=0;for(const p of P){p.sw+=.06;p.x+=p.vx+Math.sin(p.sw)*.7;p.y+=p.vy;p.r+=p.vr;if(p.y<H+20)live++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,Math.max(1,p.h*Math.abs(Math.cos(p.sw))));x.restore()}if(el<D0&&live)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
 function cheer(t){let el=document.getElementById('cheer');if(!el){el=document.createElement('div');el.id='cheer';el.setAttribute('role','status');el.onclick=()=>el.className='';document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(cheer._t);cheer._t=setTimeout(()=>el.className='',6500)}
 // Dabaaldeg: marka ardaygu soo galo oo uu dhammeeyay kulamada furan (ama kulan cusub), iyo isla marka uu foom diro
-function celebrate(fresh){if(!D||D.role!=='arday'||D._T)return;const s=D.students[SI]||D.students[0];if(!s)return;
+function celebrate(fresh){if(!D||D.role!=='arday'||D._T||!DOOR)return;const s=D.students[SI]||D.students[0];if(!s)return;
  const done=s.done||[],open=KALL.filter(([k])=>kState(k)!=='u').map(([k])=>k),all=open.length>0&&open.every(k=>done.includes(k)),full=KALL.length>0&&KALL.every(([k])=>done.includes(k));
  const lk='cf:'+s.f+'|'+s.n,prev=(localStorage.getItem(lk)||'').split(',').filter(Boolean),nw=done.filter(k=>!prev.includes(k)),fn=String(s.n||'').trim().split(/\s+/)[0];localStorage.setItem(lk,done.join(','));
  const msg=full?`🎓 Mashaa Allaah ${fn}! Barnaamijka oo dhan (${KALL.length} kulan) waad dhammaysay. Allaha kugu barakeeyo!`:all?`🏆 Mashaa Allaah ${fn}! Dhammaan ${open.length}-da kulan ee furan waad dhammaysay. Sii wad!`:'';
@@ -1161,13 +1173,23 @@ function kulamadaHtml(s,cols){const done=s.done.length,tot=cols.length;
  return `${sK30(s)}${s.cab?`<section class="card"><h3>Koritaankayga</h3>${growth(s,D.meta.cabQ)}</section>`:''}${waCard(s)}${faqHtml()}
  <footer>Xogta waxaa la cusboonaysiiyay: ${fmtD(D.meta.updated)} · waxay is cusboonaysiisaa 5-tii daqiiqoba mar<br>Cid kale ma arki karto xogtaada, macallinka mooyee. · <a href="${WA}" style="color:var(--goldtx)">Su'aal? WhatsApp</a></footer>`}
 function tabBar(unread){return `<div class="tabbar" role="navigation" aria-label="Qaybaha bogga">${TABS.map(([id,ic,l])=>`<button type="button" data-tab="${id}" aria-current="${STAB===id?'page':'false'}">${I(ic,22)}<span>${l}</span>${id==='chat'&&unread?'<i class="dotb" aria-label="Fariin cusub"></i>':''}</button>`).join('')}</div>`}
+/* Gmail iyo WhatsApp kadib: ardaygu wuxuu kala doortaa Jadwalkayga (jadwal.html) iyo Horumarkayga (boggan).
+   #jadwal = bogga hore ayuu ka yimid isagoo jadwalka raba; #horumar = jadwalka ayuu ka yimid. */
+let DOOR=sessionStorage.getItem('door')==='1';
+if(location.hash==='#horumar'){DOOR=true;sessionStorage.setItem('door','1');history.replaceState(null,'',location.pathname+location.search)}
+function toJadwal(){if(location.hash!=='#jadwal')return false;history.replaceState(null,'',location.pathname+location.search);loading('Jadwalkaaga ayaa la furayaa…');location.href='jadwal.html';GOJ=1;return true}
+let GOJ=0;window.addEventListener('pageshow',e=>{if(!GOJ||!e.persisted)return;GOJ=0;if(D&&D.ok)D.role==='macallin'?teacher():student()});
+function doorHtml(s){return `<section class="card lbd"><p class="small" style="margin:0">Ku soo dhowow</p><h2>${nm(s.n)}</h2><p class="small" style="margin:0">Xaggee rabtaa inaad gasho?</p><div class="lbg">
+ <a class="lb j" href="jadwal.html"><span class="le" aria-hidden="true">📅</span><span class="lt"><b>Jadwalkayga</b><small>Hadafyada, maanta iyo waxbarashada sannadka 2027</small></span><i aria-hidden="true">→</i></a>
+ <button class="lb" type="button" id="doorH"><span class="le" aria-hidden="true">📊</span><span class="lt"><b>Horumarkayga</b><small>Kulamada, hadafka iyo fariimaha macallinka</small></span><i aria-hidden="true">→</i></button></div></section>`}
 function student(keep){main.className='stu';if(SI>=D.students.length)SI=0;const s=D.students[SI],cols=withDone(D.meta.cols||[],s);
- if(!s.wa&&!D._T){main.innerHTML=`<section class="card gate"><div class="gic">📲</div><p class="small" style="margin:0">Ku soo dhowow</p><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><h3 style="margin:16px 0 6px">Hal tallaabo ka hor</h3><p class="small" style="margin:0 0 4px">Si aad u gasho Horumarkaaga, geli lambarkaaga WhatsApp. Macallinku wuxuu kugu ogeysiin doonaa marka uu talo kuu soo diro. Macallinka oo keliya ayaa arka.</p><div class="talo" id="wa${SI}"><div class="row" style="margin-top:10px"><input type="tel" inputmode="tel" placeholder="063 7555644" aria-label="Lambarka WhatsApp" maxlength="16"><button class="btn gold" type="button" data-wan="${SI}">Kaydi oo gal</button></div><p class="err small" role="status"></p></div></section>`;bindStudent(s);return}
+ if(!s.wa&&!D._T){main.innerHTML=`<section class="card gate"><div class="gic">📲</div><p class="small" style="margin:0">Ku soo dhowow</p><h2>${nm(s.n)}</h2><span class="chip ar" dir="rtl">${esc(s.f)}</span><h3 style="margin:16px 0 6px">Hal tallaabo ka hor</h3><p class="small" style="margin:0 0 4px">Si aad u gasho Jadwalkaaga iyo Horumarkaaga, geli lambarkaaga WhatsApp. Macallinku wuxuu kugu ogeysiin doonaa marka uu talo kuu soo diro. Macallinka oo keliya ayaa arka.</p><div class="talo" id="wa${SI}"><div class="row" style="margin-top:10px"><input type="tel" inputmode="tel" placeholder="063 7555644" aria-label="Lambarka WhatsApp" maxlength="16"><button class="btn gold" type="button" data-wan="${SI}">Kaydi oo gal</button></div><p class="err small" role="status"></p></div></section>`;bindStudent(s);return}
+ if(!D._T){if(toJadwal())return;if(!DOOR){main.innerHTML=(D._off?offBar():'')+doorHtml(s);document.getElementById('doorH').onclick=()=>{DOOR=true;sessionStorage.setItem('door','1');student();celebrate()};return}}
  const tlKey='tls:'+s.f+'|'+s.n,lastM=[...(s.tl||[])].reverse().find(m=>m[1]!=='arday'),unread=!D._T&&!!lastM&&lastM[0]>(localStorage.getItem(tlKey)||'');
  if(STAB==='chat'&&!D._T&&s.tl&&s.tl.length)localStorage.setItem(tlKey,s.tl[s.tl.length-1][0]);
  const sw=D.students.length>1?`<div class="seg">${D.students.map((x,j)=>`<button type="button" data-si="${j}" aria-pressed="${j===SI}">${nm(x.n)}</button>`).join('')}</div>`:'';
  const body=STAB==='hadaf'?hadafHtml(s)+strengthsHtml(s)+caqHtml(s)+sheekoHtml(s):STAB==='chat'?chatHtml(s)+(darbiCard(s,SI)||darbiEmpty()):STAB==='buug'?buugHtml(s):STAB==='kul'?kulamadaHtml(s,cols)
-  :heroHtml(s,cols)+'<div class="inst" id="inst" hidden></div>'+(lastM?peekHtml(lastM,unread):'')+tjHtml(s)+journeyHtml(s,cols)+habitsHtml(s)+sheekoCta(s)+badgesHtml(s,cols);
+  :(D._T?'':'<a class="jln" href="jadwal.html">📅 <span>Jadwalkayga sannadka</span>→</a>')+heroHtml(s,cols)+'<div class="inst" id="inst" hidden></div>'+(lastM?peekHtml(lastM,unread):'')+tjHtml(s)+journeyHtml(s,cols)+habitsHtml(s)+sheekoCta(s)+badgesHtml(s,cols);
  main.innerHTML=(D._off?offBar():'')+sw+body+tabBar(unread&&STAB!=='chat');bindStudent(s);showInst();if(D._T)pvDecorate();if(!keep)window.scrollTo(0,0)}
 function goTab(t){STAB=t;HEDIT=false;if(!D._T)sessionStorage.setItem('stab',t);student()}
 // Kulan la buuxiyey oo aan weli ku jirin meta.cols (tusaale: hadda la furay) waa lagu daraa, si done/tot u saxnaado
