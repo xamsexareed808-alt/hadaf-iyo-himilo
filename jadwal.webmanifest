@@ -1,7 +1,7 @@
 {
  "name": "Jadwalkayga · Hadaf iyo Himilo",
  "short_name": "Jadwalkayga",
- "description": "Jadwalkaaga sannadka: hadafyada, maanta, salaadaha, hab-dhaqanka iyo dib-u-eegista. Xogtu waxay ku jirtaa taleefankaaga oo keliya.",
+ "description": "Jadwalkaaga sannadka: hadafyada, maanta, salaadaha, hab-dhaqanka iyo dib-u-eegista. Xogtu waxay ku keydsantaa akoonkaaga.",
  "lang": "so",
  "id": "./jadwal.html",
  "start_url": "./jadwal.html?app=1",

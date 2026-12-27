@@ -25,10 +25,10 @@ window.HHFB = {
   emu,
   onUser(cb) { return onAuthStateChanged(auth, cb); },
   user() { return auth.currentUser; },
-  async signIn() {
+  async signIn(noRedirect) { // noRedirect: Safari blocks the redirect way on github.io, so show the error instead
     try { return await signInWithPopup(auth, provider); }
     catch (e) {
-      if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(e.code)) return signInWithRedirect(auth, provider);
+      if (!noRedirect && ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(e.code)) return signInWithRedirect(auth, provider);
       throw e;
     }
   },
