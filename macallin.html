@@ -55,6 +55,7 @@ main{max-width:900px;margin:0 auto;padding:16px max(4vw,14px) 40px}
 .goal{border-top:5px solid var(--c)}
 .goal h3{font:700 16px Inter,sans-serif;display:flex;justify-content:space-between;gap:8px}
 .goal p{margin:6px 0}
+.q{color:var(--soft)}
 .goal .q{color:var(--soft);font-size:14px}
 .ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;margin-top:6px;font-size:13.5px}
 .ms span.ok{color:var(--green);font-weight:700}
@@ -93,6 +94,8 @@ const MONTHS=["Janaayo","Febraayo","Maarso","Abriil","May","Juun","Luulyo","Agoo
 const DSH=["Axd","Isn","Sal","Arb","Kha","Jim","Sab"];
 const QS=[["qorshe","Qorshee"],["guul","Samee"],["adag","Hubi"],["hagaaji","Hagaaji"],["mahad","Shukri"]];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// 🔒 stands where the student marked a text private. The words themselves arrive encrypted and cannot be opened here
+const LOCK='🔒',QH='<span class="q">🔒 Qarsoodi: ardayga oo keliya ayaa arki kara</span>',tx=t=>t===LOCK?QH:esc(t);
 const pad=n=>String(n).padStart(2,'0');const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const weekStart=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+1)%7));return x};
@@ -113,7 +116,7 @@ async function onUser(u){U=u;who();if(!u){gate('Ku gal akoonka Google-ka ee lagu
 async function load(){gate('Xogta ardayda ayaa la soo dejinayaa…');try{ALL=(await HHFB.listStudents()).map(parse)}catch(e){gate('Xogta lama soo dejin karo ('+esc(e.code||e.message)+'). Bogga dib u fur.');return}
  const h=location.hash.slice(1);if(h&&ALL.find(s=>s.uid===h))detail(h);else list()}
 // Students write these records themselves, so only plain numbers and text are let through
-function parse(r){let x={};try{x=JSON.parse(r.xog||'{}')||{}}catch(e){}const k={...(r.kooban||{})};['streak','best','hadaf','toddobaad','salaad','salaadOf','dib','abaal'].forEach(f=>{k[f]=Math.max(0,Math.round(+k[f])||0)});k.hadafyo=Array.isArray(k.hadafyo)?k.hadafyo:['','',''];if(!Array.isArray(x.caado))x.caado=[];return {uid:r.uid,magac:r.magac||'(magac la\'aan)',fasal:r.fasal,email:r.email,updated:r.updated,k,x,ago:daysAgo(r.updated)}}
+function parse(r){let x={};try{x=JSON.parse(r.xog||'{}')||{}}catch(e){}const k={...(r.kooban||{})};['streak','best','hadaf','toddobaad','salaad','salaadOf','dib','abaal','qar'].forEach(f=>{k[f]=Math.max(0,Math.round(+k[f])||0)});k.hadafyo=Array.isArray(k.hadafyo)?k.hadafyo:['','',''];if(!Array.isArray(x.caado))x.caado=[];return {uid:r.uid,magac:r.magac||'(magac la\'aan)',fasal:r.fasal,email:r.email,updated:r.updated,k,x,ago:daysAgo(r.updated)}}
 function list(){location.hash='';const L=ALL.filter(s=>(cls==='all'||s.fasal===cls)&&(!onlyLate||s.ago>=7)&&(!q||(s.magac+' '+s.email).toLowerCase().includes(q)));
  L.sort((a,b)=>b.ago-a.ago||a.magac.localeCompare(b.magac));
  const base=ALL.filter(s=>cls==='all'||s.fasal===cls);const act=base.filter(s=>s.ago<7).length;const avg=base.length?Math.round(base.reduce((a,s)=>a+(s.k.toddobaad||0),0)/base.length):0;
@@ -123,28 +126,28 @@ function list(){location.hash='';const L=ALL.filter(s=>(cls==='all'||s.fasal===c
  <div class="tools"><input id="q" type="search" placeholder="Raadi magac…" value="${esc(q)}" aria-label="Raadi"><button class="btn ${onlyLate?'navy':'line'}" id="late" type="button">⚠ 7+</button><button class="btn line" id="csv" type="button">CSV</button><button class="btn line" id="rf" type="button" aria-label="Cusbooneysii">↻</button></div>
  <p class="lead" style="margin:-4px 0 10px;font-size:13.5px">Celceliska hab-dhaqanka toddobaadka: <b>${avg}%</b></p>
  <div id="lst">${L.length?L.map(s=>`<button class="st" type="button" data-u="${esc(s.uid)}" style="--c:${agoCol(s.ago)}"><b>${esc(s.magac)} <small>· ${FASAL[s.fasal]||''}</small></b><span class="ago">${agoTxt(s.ago)}</span>
-  <span class="meta"><span>🔥 ${s.k.streak||0}</span><span>📅 ${s.k.toddobaad||0}%</span><span>🎯 ${s.k.hadaf||0}%</span><span>🕌 ${s.k.salaad||0}/${s.k.salaadOf||0}</span><span>📖 ${s.k.dib||0} dib-u-eegis</span></span></button>`).join(''):'<p class="empty">Arday weli ma jiro.</p>'}</div>`;
+  <span class="meta"><span>🔥 ${s.k.streak||0}</span><span>📅 ${s.k.toddobaad||0}%</span><span>🎯 ${s.k.hadaf||0}%</span><span>🕌 ${s.k.salaad||0}/${s.k.salaadOf||0}</span><span>📖 ${s.k.dib||0} dib-u-eegis</span>${s.k.qar?`<span>🔒 ${s.k.qar} qarsoodi</span>`:''}</span></button>`).join(''):'<p class="empty">Arday weli ma jiro.</p>'}</div>`;
  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;list()});
  document.getElementById('late').onclick=()=>{onlyLate=!onlyLate;list()};
  document.getElementById('rf').onclick=load;
  const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;list();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
  document.getElementById('csv').onclick=csv;
  document.getElementById('lst').onclick=e=>{const b=e.target.closest('[data-u]');if(b)detail(b.dataset.u)}}
-function csv(){const rows=[['Magac','Fasal','Email','Markii ugu dambeysay','Streak','Toddobaad %','Hadaf %','Salaad','Dib-u-eegis','Hadafka diinta','Hadafka waxbarashada','Hadafka shakhsi']];
- ALL.forEach(s=>rows.push([s.magac,FASAL[s.fasal]||'',s.email,s.updated?iso(new Date(s.updated)):'',s.k.streak||0,s.k.toddobaad||0,s.k.hadaf||0,(s.k.salaad||0)+'/'+(s.k.salaadOf||0),s.k.dib||0,...(s.k.hadafyo||['','',''])]));
+function csv(){const rows=[['Magac','Fasal','Email','Markii ugu dambeysay','Streak','Toddobaad %','Hadaf %','Salaad','Dib-u-eegis','Qarsoodi','Hadafka diinta','Hadafka waxbarashada','Hadafka shakhsi']];
+ ALL.forEach(s=>rows.push([s.magac,FASAL[s.fasal]||'',s.email,s.updated?iso(new Date(s.updated)):'',s.k.streak||0,s.k.toddobaad||0,s.k.hadaf||0,(s.k.salaad||0)+'/'+(s.k.salaadOf||0),s.k.dib||0,s.k.qar,...(s.k.hadafyo||['','','']).map(t=>t===LOCK?'Qarsoodi':t)]));
  const t='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/^(?=[=+\-@])/,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='ardayda-jadwalka-'+iso(today)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 async function detail(uid){const s=ALL.find(x=>x.uid===uid);if(!s)return list();location.hash=uid;const x=s.x||{};window.scrollTo(0,0);
  const ws=weekStart(today),days=Array.from({length:7},(_,i)=>{const d=new Date(ws);d.setDate(d.getDate()+i);return d});
- const hab=(x.caado||[]).map(h=>`<div class="hab"><span>${esc(h.n)}</span>${days.map(d=>`<i class="${((x.calaamad||{})[iso(d)]||[]).includes(h.id)?'on':''}" title="${DSH[d.getDay()]} ${d.getDate()}"></i>`).join('')}</div>`).join('');
- const goals=GOALS.map(g=>{const h=(x.hadaf||{})[g.k]||{};const b=(h.bilo||[]).map((m,i)=>m&&m.t&&m.t.trim()?`<span class="${m.ok?'ok':''}">${m.ok?'✓':'○'} ${MONTHS[i].slice(0,3)}: ${esc(m.t)}</span>`:'').join('');const sm=Object.values(h.smart||{}).filter(Boolean).length;
-  return `<article class="card goal" style="--c:${g.c}"><h3>${g.t}<small style="color:var(--soft)">SMART ${sm}/5</small></h3><p>${h.hadaf?esc(h.hadaf):'<span class="q">Weli lama qorin</span>'}</p>${h.sabab?`<p class="q">Sababta: ${esc(h.sabab)}</p>`:''}${h.furo?`<p class="q">80/20: ${esc(h.furo)}</p>`:''}${b?`<div class="ms">${b}</div>`:''}</article>`}).join('');
- const wk=Object.entries(x.wdib||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4).map(([k,r])=>`<div class="rv"><b>Toddobaadka ${esc(k)}</b>${r.fiican?`<p>✓ ${esc(r.fiican)}</p>`:''}${r.hagaaji?`<p>→ ${esc(r.hagaaji)}</p>`:''}</div>`).join('');
- const mo=Object.entries(x.dib||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,3).map(([k,r])=>{const [y,m]=k.split('-');return `<div class="rv"><b>${MONTHS[+m-1]} ${y}${r.qiimeyn?' · '+'★'.repeat(Math.min(5,Math.max(0,+r.qiimeyn||0))):''}</b>${QS.map(([qk,ql])=>r[qk]?`<p><i>${ql}:</i> ${esc(r[qk])}</p>`:'').join('')}</div>`}).join('');
+ const hab=(x.caado||[]).map(h=>`<div class="hab"><span>${h.n===LOCK?'🔒 Hab-dhaqan qarsoodi ah':esc(h.n)}</span>${days.map(d=>`<i class="${((x.calaamad||{})[iso(d)]||[]).includes(h.id)?'on':''}" title="${DSH[d.getDay()]} ${d.getDate()}"></i>`).join('')}</div>`).join('');
+ const goals=GOALS.map(g=>{const h=(x.hadaf||{})[g.k]||{};const M=(h.bilo||[]).filter(m=>m&&m.t&&String(m.t).trim());const b=M.some(m=>m.t===LOCK)?`<span>🔒 ${M.filter(m=>m.ok).length}/${M.length} tallaabo la dhammeeyay</span>`:(h.bilo||[]).map((m,i)=>m&&m.t&&m.t.trim()?`<span class="${m.ok?'ok':''}">${m.ok?'✓':'○'} ${MONTHS[i].slice(0,3)}: ${esc(m.t)}</span>`:'').join('');const sm=Object.values(h.smart||{}).filter(Boolean).length;
+  return `<article class="card goal" style="--c:${g.c}"><h3>${g.t}<small style="color:var(--soft)">SMART ${sm}/5</small></h3><p>${h.hadaf?tx(h.hadaf):'<span class="q">Weli lama qorin</span>'}</p>${h.sabab&&h.sabab!==LOCK?`<p class="q">Sababta: ${esc(h.sabab)}</p>`:''}${h.furo&&h.furo!==LOCK?`<p class="q">80/20: ${esc(h.furo)}</p>`:''}${b?`<div class="ms">${b}</div>`:''}</article>`}).join('');
+ const wk=Object.entries(x.wdib||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4).map(([k,r])=>`<div class="rv"><b>Toddobaadka ${esc(k)}</b>${r.fiican?`<p>✓ ${tx(r.fiican)}</p>`:''}${r.hagaaji?`<p>→ ${tx(r.hagaaji)}</p>`:''}</div>`).join('');
+ const mo=Object.entries(x.dib||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,3).map(([k,r])=>{const [y,m]=k.split('-');return `<div class="rv"><b>${MONTHS[+m-1]} ${y}${r.qiimeyn?' · '+'★'.repeat(Math.min(5,Math.max(0,+r.qiimeyn||0))):''}</b>${QS.map(([qk,ql])=>r[qk]?`<p><i>${ql}:</i> ${tx(r[qk])}</p>`:'').join('')}</div>`}).join('');
  const wax=x.wax&&Array.isArray(x.wax.mado)?x.wax.mado.filter(z=>z&&z.n):[];
  const waxH=wax.map(z=>{const c=Array.isArray(z.c)?z.c:[],n=c.filter(y=>y&&y.d).length;return `<div class="rv" style="border-left-color:${z.d==='a'?'#b8432f':'#1e7a46'}"><p><b style="display:inline;text-transform:none;font-size:15px;color:var(--ink)">${esc(z.n)}</b> · ${z.d==='a'?'Adag':z.d==='j'?'Jilicsan':'aan la calaamadin'} · ${n}/${c.length} cashar · ${c.filter(y=>y&&y.s===2).length} la xasuustay</p></div>`}).join('');
  main.innerHTML=`<button class="back" type="button" id="bk">← Ardayda</button>
  <div class="dh"><div><h2>${esc(s.magac)}</h2><span>${FASAL[s.fasal]||''} · ${esc(s.email)}</span></div></div>
- <div class="chips"><span style="color:${agoCol(s.ago)}">⏱ ${agoTxt(s.ago)}</span><span>🔥 ${s.k.streak||0} (ugu dheer ${s.k.best||0})</span><span>📅 ${s.k.toddobaad||0}% toddobaad</span><span>🎯 ${s.k.hadaf||0}% hadaf</span><span>🕌 ${s.k.salaad||0}/${s.k.salaadOf||0}</span><span>🏅 ${s.k.abaal||0}/8</span></div>
+ <div class="chips"><span style="color:${agoCol(s.ago)}">⏱ ${agoTxt(s.ago)}</span><span>🔥 ${s.k.streak||0} (ugu dheer ${s.k.best||0})</span><span>📅 ${s.k.toddobaad||0}% toddobaad</span><span>🎯 ${s.k.hadaf||0}% hadaf</span><span>🕌 ${s.k.salaad||0}/${s.k.salaadOf||0}</span><span>🏅 ${s.k.abaal||0}/8</span>${s.k.qar?`<span>🔒 ${s.k.qar} qoraal oo qarsoodi ah</span>`:''}</div>
  <section class="card"><h3 style="margin-bottom:8px">💬 Faallo u dir ardayga</h3><div id="fl"><p class="q" style="color:var(--soft)">…</p></div><textarea id="ft" maxlength="600" placeholder="Tusaale: Masha Allah, toddobaadkan waad dadaashay! Hadafka waxbarashada tallaabo bileed u qor."></textarea><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn gold" id="fs" type="button">Dir</button></div><p class="q" style="color:var(--soft);font-size:13px;margin:6px 0 0">Ardaygu wuxuu arkayaa marka uu jadwalka furo.</p></section>
  <h3 style="margin:16px 0 8px">Hadafyada</h3>${goals}
  <section class="card"><h3>Jadwalka waxbarashada${+(x.wax||{}).saac?` <small style="color:var(--soft)">${x.wax.saac/60} saac maalintii</small>`:''}</h3>${waxH||'<p class="q" style="color:var(--soft)">Weli lama samayn</p>'}</section>
