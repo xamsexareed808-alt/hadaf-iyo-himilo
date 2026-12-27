@@ -35,7 +35,7 @@ for (const [i, l] of [[1, 'en'], [2, 'ar']]) {
   h = between(h, '<!--lang-->', '<!--/lang-->', menu(HOME, l)).replace('<span>SO</span>', `<span>${l === 'ar' ? 'ع' : 'EN'}</span>`);
   h = h.replace(`property="og:url" content="${BASE}"`, `property="og:url" content="${BASE + HOME[l]}"`);
   h = h.split('href="asturnaanta.html"').join('href="privacy.html"');
-  h = h.replace(/(src|href)="(logo-sm\.png|logo\.png|apple-touch-icon\.png|img\/[^"]+|horumarka\.html|kulamada\.js|su-aalaha\.js)"/g, '$1="../$2"');
+  h = h.replace(/(src|href)="(logo-sm\.png|logo\.png|apple-touch-icon\.png|img\/[^"]+|horumarka\.html|jadwal\.html|kulamada\.js|su-aalaha\.js)"/g, '$1="../$2"');
   h = h.replace('<script src="../su-aalaha.js"></script>', '<script src="../su-aalaha.js"></script>\n<script src="tarjumaad.js"></script>\n<script src="../i18n/ku-dar.js"></script>');
   if (l === 'ar') h = h.replace('&display=swap', '&' + AR_FONT + '&display=swap').replace('</style>\n</head>', AR_CSS + '</style>\n</head>');
   h = h.replace('<!doctype html>\n', '<!doctype html>\n<!-- Ha gacan ku beddelin: waxaa dhisay tools/i18n/dhis.js -->\n');

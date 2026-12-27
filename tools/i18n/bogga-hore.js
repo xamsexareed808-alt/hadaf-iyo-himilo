@@ -52,6 +52,16 @@ module.exports = [
 ['>Fur Google Classroom</a>','>Open Google Classroom</a>','>افتح Google Classroom</a>'],
 ['<a class="btn gold" href="horumarka.html">📊 Horumarkayga</a>','<a class="btn gold" href="horumarka.html">📊 My Progress</a>','<a class="btn gold" href="horumarka.html">📊 تقدّمي</a>'],
 ['>Dhibaato? WhatsApp</a>','>Need help? WhatsApp</a>','>تحتاج مساعدة؟ واتساب</a>'],
+// --- jadwalka 2027
+['<a href="#jadwalka">Jadwalka 2027</a>','<a href="#jadwalka">2027 Planner</a>','<a href="#jadwalka">جدول 2027</a>'],
+['<h2>Jadwalka Sannadka 2027</h2>','<h2>2027 Yearly Planner</h2>','<h2>جدول عام 2027</h2>'],
+['Qorshee sannadkaaga oo dhan: hadafyadaada, maalintaada iyo waxbarashadaada. Ku gal Gmail-kaaga.','Plan your whole year: your goals, your day and your studies. Sign in with your Gmail. The planner is in Somali.','خطّط لعامك كله: أهدافك ويومك ودراستك. ادخل بحسابك على Gmail. الجدول باللغة الصومالية.'],
+['<b>🎯 Hadafyada</b><span>Saddex hadaf iyo tallaabo bil kasta.</span>','<b>🎯 Goals</b><span>Three goals, with a step for every month.</span>','<b>🎯 الأهداف</b><span>ثلاثة أهداف وخطوة لكل شهر.</span>'],
+['<b>🕌 Maanta</b><span>Salaadaha, Quraanka, dikriga iyo hawlaha maanta.</span>','<b>🕌 Today</b><span>Prayers, Quran, dhikr and today’s tasks.</span>','<b>🕌 اليوم</b><span>الصلوات والقرآن والذكر ومهام اليوم.</span>'],
+['<b>📚 Waxbarashada</b><span>Maadooyinka, waqtiga iyo muraajacada.</span>','<b>📚 Study</b><span>Subjects, study time and revision.</span>','<b>📚 الدراسة</b><span>المواد والوقت والمراجعة.</span>'],
+['<b>📈 Dib-u-eegista</b><span>Toddobaadka iyo bisha: maxaa kuu shaqeeyay?</span>','<b>📈 Review</b><span>Each week and month: what worked for you?</span>','<b>📈 المراجعة</b><span>كل أسبوع وكل شهر: ما الذي نجح معك؟</span>'],
+['>📅 Fur Jadwalka 2027</a>','>📅 Open the 2027 planner</a>','>📅 افتح جدول 2027</a>'],
+
 // --- horumarkayga
 ['✨ Cusub','✨ New','✨ جديد'],
 ['<h2>Horumarkayga</h2>','<h2>My Progress (Horumarkayga)</h2>','<h2>تقدّمي (Horumarkayga)</h2>'],
