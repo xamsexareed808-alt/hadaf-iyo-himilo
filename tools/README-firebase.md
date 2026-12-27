@@ -6,7 +6,7 @@
 - Security rules: `firestore.rules` (paste into Firebase console → Firestore → Rules → Publish).
 - Teachers: Firestore collection `macallimiin`, document ID = teacher's Gmail in lower case.
 - Students: `ardayda/{uid}` = { magac, fasal (rabic | thalith-a | thalith-b), email, xog (planner JSON), kooban (summary), updated }.
-- Private texts ("Qarsoodi"): inside `xog` each one is replaced by 🔒; the words are only in `xog.qx`, encrypted on the phone (AES-GCM). `xog.qar` lists which fields are private. The key is kept on the student's phone and written down by the student, never uploaded, so it cannot be recovered. No rules change is needed.
+- Private texts ("Qarsoodi"): inside `xog` each one is replaced by 🔒; the words are only in `xog.qx`, encrypted on the phone (AES-GCM). `xog.qar` lists which fields are private. The student chooses the password; the key is made from it on the phone (PBKDF2-SHA256, 600,000 rounds, random salt). Neither is uploaded, so a forgotten password cannot be recovered. `xog.qo` lists the ids of replaced keys, so other phones know to ask for the new password. Students from before 28 Dec 2026 may still have a 16-character code until they choose a password. No rules change is needed.
 - Teacher notes: `ardayda/{uid}/faallo/{id}`.
 - Teacher page: `macallin.html`.
 - Local test: run the Auth + Firestore emulators and open `jadwal.html?emu=1` on localhost.

@@ -452,7 +452,10 @@ main{padding-bottom:76px!important}
 .qbox h2{font-size:23px;margin:0 0 8px}
 .qbox p{margin:0 0 12px;font-size:15px}
 .qcode{display:block;text-align:center;background:var(--tint);border-radius:14px;padding:14px 6px;margin:0 0 12px;font:700 clamp(17px,5.4vw,22px)/1.3 ui-monospace,Menlo,monospace;letter-spacing:.03em;-webkit-user-select:all;user-select:all}
-.qbox input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 10px;font:700 17px ui-monospace,Menlo,monospace;text-align:center;text-transform:uppercase}
+.qbox input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 10px;font:600 17px ui-monospace,Menlo,monospace}
+.qbox label.f{display:block;font-weight:700;font-size:14px;margin:0 0 10px}.qbox label.f input{margin-top:5px}
+.qbox .opt{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}.qbox .opt input{width:20px;height:20px;padding:0;flex:none}
+.qbox .lnk{border:0;background:none;color:inherit;text-decoration:underline;font:600 14px Inter,sans-serif;padding:8px 0;margin:-6px 0 8px;cursor:pointer}
 .qbox .btns{display:grid;gap:8px;margin-top:12px}.qbox .btn{white-space:normal}
 .qbox .err{color:light-dark(#a3372a,#f2a197);font-weight:600;font-size:14px;min-height:1.4em;margin:8px 0 0}
 .qbox ul,#qarCard ul{margin:0 0 12px;padding-left:20px;font-size:14.5px}
@@ -750,7 +753,7 @@ const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 const fresh=()=>({v:1,magac:"",sannad:today.getMonth()===11?today.getFullYear()+1:today.getFullYear(),
  hadaf:Object.fromEntries(GOALS.map(g=>[g.k,{hadaf:"",sabab:"",furo:"",smart:{},bilo:Array.from({length:12},()=>({t:"",ok:false}))}])),
- caado:DEF_HABITS.map(([n,cue])=>({id:uid(),n,cue})),calaamad:{},dib:{},maalin:{},abaal:[],kaydkii:null,salaad:{},adkaar:{},wax:{mado:[],saac:0,bilow:'',m:{}},salaadAdj:{},ramadan:{},hijriAdj:0,wdib:{},xasuus:{saac:"20:00"},qar:{},qx:{}});
+ caado:DEF_HABITS.map(([n,cue])=>({id:uid(),n,cue})),calaamad:{},dib:{},maalin:{},abaal:[],kaydkii:null,salaad:{},adkaar:{},wax:{mado:[],saac:0,bilow:'',m:{}},salaadAdj:{},ramadan:{},hijriAdj:0,wdib:{},xasuus:{saac:"20:00"},qar:{},qx:{},qo:{}});
 // Study schedule settings and clean-up of saved data (the schedule itself is further down)
 const WXT=[[60,'1','saac'],[90,'1½','saac'],[120,'2','saac'],[180,'3','saac'],[240,'4','saac']];
 const WXC=[["quraan","Quraan","Suuratul Kahf iyo wixii kale ee kuu fudud"],["dikri","Dikri iyo salliga Nabiga ﷺ","Maanta ku badi"],["jumca","Salaadda Jimcaha","Goor hore u diyaar garow"],["duco","Duco","Gaar ahaan saacadda ugu dambaysa Casarka kadib"]];
@@ -764,19 +767,28 @@ function wxNorm(w){const o=w&&typeof w==='object'&&!Array.isArray(w)?w:{};const 
 // ---------- private texts ("Qarsoodi")
 // S.qar = {path: key id}: what the student marked private. On the student's own phone S holds the real text.
 // Everything that leaves the phone (account, backup file) goes through qSeal: each private text is replaced by 🔒 and the
-// real words travel only inside S.qx[key id], encrypted (AES-GCM). The code that opens them stays on the phone and with
-// the student; it is never put in S, so neither teachers nor the owner of the database can read these texts.
+// real words travel only inside S.qx[key id], encrypted (AES-GCM). The student chooses the password; the key is made from it
+// with PBKDF2 and a random salt. Neither is ever put in S, so teachers and the owner of the database cannot read these texts.
+// The phone keeps the key, not the password. Before 28 Dec 2026 the page gave out a 16-character code instead ("code" below);
+// it still works until the student chooses a password. S.qo = ids of keys that were replaced: other phones then ask for the new one.
 const LOCK='🔒',QID=/^[0-9a-f]{16}$/,QP=/^(h:(diin|waxbarasho|shakhsi)|c:[a-z0-9]{1,20}|t:\d{4}-\d\d-\d\d:[0-8]|b:\d{4}-\d\d-\d\d:[0-5]|d:\d{4}-\d\d:(qorshe|guul|adag|hagaaji|mahad)|w:\d{4}-\d\d-\d\d:(fiican|hagaaji)|r:\d{4}:(quraan|sadaqo|shakhsi))$/;
-const FURK=KEY+'-fur-';let fur=null; // {code,id}: this phone's key
+const FURK=KEY+'-fur-';let fur=null; // this phone's key: {id,k,s,n} from a password or {id,code}, and old:[the keys it replaced]
 const furKey=()=>FURK+(localStorage.getItem(KEY+'-uid')||'x');
-const furLoad=()=>{let f=null;try{f=JSON.parse(localStorage.getItem(furKey()))}catch(e){}f=f&&QID.test(f.id)&&f.code?f:null;if(!f||!fur||f.id!==fur.id)fur=f};
+const qBare=f=>f.code?{id:f.id,code:f.code}:{id:f.id,k:f.k,s:f.s,n:f.n},qDump=f=>JSON.stringify({...qBare(f),old:(f.old||[]).map(qBare)});
+const furLoad=()=>{const ok=f=>f&&QID.test(f.id)&&(f.code||f.k);let f=null;try{f=JSON.parse(localStorage.getItem(furKey()))}catch(e){}
+ if(ok(f)){f={...qBare(f),old:(Array.isArray(f.old)?f.old:[]).filter(ok).map(qBare)}}else f=null;if(!f||!fur||qDump(f)!==qDump(fur))fur=f};
 const qB64=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t)},qUn=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 const qClean=t=>String(t).toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
 const qShow=c=>c.match(/.{4}/g).join('-');
-async function qDerive(code){const E=new TextEncoder(),k=await crypto.subtle.importKey('raw',E.encode(code),'PBKDF2',false,['deriveBits']);
- const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('hh-jadwal-qarsoodi-v1'),iterations:200000},k,384));
- return {id:[...b.slice(32,40)].map(x=>x.toString(16).padStart(2,'0')).join(''),key:await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt'])}}
-const qKey=f=>f.p||(f.p=qDerive(f.code).then(d=>d.key,e=>{f.p=null;throw e}));
+async function qBits(t,salt,n,len){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']);
+ return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:n},k,len))}
+async function qDerive(code){const b=await qBits(code,new TextEncoder().encode('hh-jadwal-qarsoodi-v1'),200000,384);return {id:qHex(b.slice(32,40)),raw:b.slice(0,32)}}
+const qHex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),qRnd=n=>crypto.getRandomValues(new Uint8Array(n)),QITER=600000;
+// Same password on every keyboard: "smart" quotes and dashes, and a space added at the end, must not matter
+const qPass=t=>String(t).normalize('NFKC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2010-\u2015]/g,'-').trim();
+const qPwKey=async(t,s,n)=>qB64(await qBits(t,qUn(s),n,256));
+async function qMake(t){const s=qB64(qRnd(16));return {id:qHex(qRnd(8)),k:await qPwKey(t,s,QITER),s,n:QITER}}
+const qKey=f=>f.p||(f.p=(async()=>crypto.subtle.importKey('raw',f.k?qUn(f.k):(await qDerive(f.code)).raw,'AES-GCM',false,['encrypt','decrypt']))().catch(e=>{f.p=null;throw e}));
 // The places in X that one path covers, as [object, property]. mk: create what is missing
 function qSlots(X,p,mk){const [a,b,c]=p.split(':'),sub=(o,k)=>o[k]&&typeof o[k]==='object'?o[k]:mk?(o[k]={}):{};
  if(a==='h'){const h=X.hadaf[b];return [[h,'hadaf'],[h,'sabab'],[h,'furo'],...h.bilo.map(m=>[m,'t'])]}
@@ -793,13 +805,15 @@ const qLockN=()=>Object.keys(S.qar).filter(p=>qLocked(p)&&qGet(S,p).some(Boolean
 async function qSeal(src){const X=JSON.parse(JSON.stringify(src)),sec={},f=fur;
  Object.keys(X.qar).forEach(p=>{const v=qGet(X,p);if(f&&X.qar[p]===f.id&&v.some(Boolean))sec[p]=v;qSlots(X,p).forEach(([o,k],i)=>{if(v[i])o[k]=v[i].trim()?LOCK:''})});
  if(f){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await qKey(f),new TextEncoder().encode(JSON.stringify(sec))));
-  const u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);X.qx[f.id]=qB64(u)}
+  const u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);if(Object.keys(sec).length||!X.qo[f.id])X.qx[f.id]=(f.k?`p1.${f.n}.${f.s}.`:'')+qB64(u)}
  return X}
-// Puts back the texts this phone has the key for. Throws when they cannot be read, so nothing is overwritten
-async function qOpen(X,f=fur){const b=f&&X.qx[f.id];if(!b)return X;const u=qUn(b);
- const sec=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await qKey(f),u.slice(12))));
- Object.entries(sec).forEach(([p,v])=>{if(X.qar[p]!==f.id||!Array.isArray(v))return;qSlots(X,p,1).forEach(([o,k],i)=>{if(typeof v[i]==='string'&&(!o[k]||o[k]===LOCK))o[k]=v[i]})});
- delete X.qx[f.id];return X}
+async function qRead(f,b){const u=qUn(b.split('.').pop());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await qKey(f),u.slice(12))))}
+// Texts this phone can read under a key that was replaced now belong to the current key
+function qMine(X){let m=false;if(fur)Object.keys(X.qar).forEach(p=>{const k=X.qar[p];if(k!==fur.id&&!(k in X.qx)&&fur.old.some(o=>o.id===k)){X.qar[p]=fur.id;m=true}});return m}
+function qPut(X,sec){Object.entries(sec).forEach(([id,t])=>{Object.entries(t).forEach(([p,v])=>{if(X.qar[p]!==id||!Array.isArray(v))return;qSlots(X,p,1).forEach(([o,k],i)=>{if(typeof v[i]==='string'&&(!o[k]||o[k]===LOCK))o[k]=v[i]})});delete X.qx[id]});return qMine(X)}
+// Puts back the texts this phone has a key for. Throws when they cannot be read, so nothing is overwritten.
+// True when some were still under a replaced key. Starts again if the password changes meanwhile
+async function qOpen(X){for(;;){const f=fur,sec={};if(!f)return false;for(const g of [f,...f.old])if(X.qx[g.id])sec[g.id]=await qRead(g,X.qx[g.id]);if(f===fur)return qPut(X,sec)}}
 // An old copy of this page (before Qarsoodi) can send a private text in the open: noticed here, then sealed again
 const qLeak=X=>Object.keys(X.qar).some(p=>qGet(X,p).some(t=>t&&t!==LOCK));
 // Before two versions are merged: a text this phone cannot open is always taken from the account
@@ -808,9 +822,10 @@ function qPrep(a,o){new Set([...Object.keys(a.qar),...Object.keys(o.qar)]).forEa
  const v=qGet(o,p);if(v.length)qSlots(a,p,v.some(Boolean)).forEach(([x,k],i)=>{x[k]=v[i]||''});if(ko)a.qar[p]=ko;else delete a.qar[p]})}
 const valid=o=>o&&typeof o==='object'&&o.hadaf&&Array.isArray(o.caado)&&o.calaamad&&typeof o.calaamad==='object';
 const norm=o=>{const f=fresh();const x=Object.assign(f,o);GOALS.forEach(g=>{const h=x.hadaf[g.k]=Object.assign({hadaf:"",sabab:"",furo:"",bilo:[]},x.hadaf[g.k]||{});h.bilo=Array.from({length:12},(_,i)=>Object.assign({t:"",ok:false},h.bilo[i]||{}));h.smart=Object.assign({},h.smart||{})});x.dib=x.dib||{};x.maalin=(x.maalin&&typeof x.maalin==='object')?x.maalin:{};x.abaal=Array.isArray(x.abaal)?x.abaal:[];['salaad','adkaar','salaadAdj','ramadan','wdib'].forEach(k=>{if(!x[k]||typeof x[k]!=='object'||Array.isArray(x[k]))x[k]={}});x.wax=wxNorm(x.wax);x.hijriAdj=[-1,0,1].includes(x.hijriAdj)?x.hijriAdj:0;x.xasuus=Object.assign({saac:"20:00"},x.xasuus||{});if(!/^\d\d:\d\d$/.test(x.xasuus.saac))x.xasuus.saac="20:00";
- const ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};x.qar=Object.fromEntries(Object.entries(ob(x.qar)).filter(([p,k])=>QP.test(p)&&QID.test(k)));x.qx=Object.fromEntries(Object.entries(ob(x.qx)).filter(([k,b])=>QID.test(k)&&typeof b==='string'));return x};
+ const ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};x.qar=Object.fromEntries(Object.entries(ob(x.qar)).filter(([p,k])=>QP.test(p)&&QID.test(k)));x.qx=Object.fromEntries(Object.entries(ob(x.qx)).filter(([k,b])=>QID.test(k)&&typeof b==='string'));x.qo=Object.fromEntries(Object.keys(ob(x.qo)).filter(k=>QID.test(k)).map(k=>[k,1]));return x};
 furLoad();
 let S;try{const raw=JSON.parse(localStorage.getItem(KEY));S=valid(raw)?norm(raw):fresh()}catch(e){S=fresh()}
+qMine(S);
 
 let tSaved;const toast=(m)=>{const el=document.getElementById('saved');el.textContent=m||'Waa la keydiyay ✓';el.classList.add('show');clearTimeout(tSaved);tSaved=setTimeout(()=>el.classList.remove('show'),1300)};
 let tW;const save=(quiet)=>{const nb=checkBadges();S.updated=Date.now();cloudQueue();try{localStorage.setItem(KEY,JSON.stringify(S));if(nb){clearTimeout(tW);setTimeout(()=>toast('Abaalmarin cusub: '+nb.e+' '+nb.t+' 🎉'),400)}else if(!quiet){clearTimeout(tW);tW=setTimeout(()=>toast(),350)}}catch(e){toast('Lama keydin karo: meel ma jirto')}renderSum();renderStreak();if(!document.activeElement||!document.activeElement.matches('input,textarea'))renderStart()};
@@ -874,39 +889,72 @@ function qPaint(p){const on=!!S.qar[p];document.querySelectorAll(`[data-qf="${p}
 const qsR=document.getElementById('qsR');let qBack=null,qBusy=false;
 function qClose(){if(qsR.hidden)return;qsR.hidden=true;qsR.innerHTML='';if(qBack&&qBack.isConnected)qBack.focus();qBack=null}
 function qSheet(html,sel){qBack=document.activeElement;qsR.innerHTML=`<div class="qbox">${html}</div>`;qsR.hidden=false;qsR.querySelector(sel).focus()}
-function qCodeSheet(first){qSheet(`<h2 id="qsT">${first?'🔒 Hadda waa qarsoodi':'🔑 Furahaaga qarsoodiga'}</h2>
- ${first?'<p>Adiga oo keliya ayaa akhrin kara. Macallinku wuxuu arkaa calaamadda 🔒 oo keliya.</p>':''}<p><b>Furahan hadda qoro oo kaydso.</b> Waxaa lagu weydiinayaa markaad taleefan kale isticmaasho, ama aad jadwalka ka furto Home Screen-ka.</p>
- <code class="qcode">${qShow(fur.code)}</code><ul><li>Haddii furuhu kaa lumo, cidna qoraalka kuuma soo celin karto, xitaa macallinku.</li><li>Furaha cidna ha u dirin.</li><li>Marka hore riix Qarsoodi, kadib qor. Wixii macallinku horey u arkay lama celin karo.</li></ul>
- <div class="btns"><button class="btn navy" type="button" data-qcopy>Koobi furaha</button><button class="btn gold" type="button" data-qx>✓ Waan qortay</button></div>`,'[data-qcopy]')}
-function qAskSheet(){qSheet(`<h2 id="qsT">🔑 Geli furahaaga</h2><p>Qoraalkaaga qarsoodiga ah meeshan waa ka xiran yahay. Geli furihii aad qoratay (16 xaraf iyo tiro). Taleefankii hore wuxuu kaaga jiraa tabka <b>Keydi</b>.</p>
- <form><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Furahaaga"><p class="err" role="alert"></p><div class="btns"><button class="btn gold" type="submit">Fur</button><button class="btn line" type="button" data-qx>Hadda ma aha</button><button class="btn red" type="button" data-qlost>Furihii waa iga lumay</button></div></form>`,'input')}
-async function qToggle(p){if(qBusy)return;if(qLocked(p))return qAskSheet();let first=false;
+const qLive=()=>Object.keys(S.qx).some(k=>!S.qo[k]); // a password that was made on another phone and is still in use
+const qStale=()=>!!fur&&!!S.qo[fur.id]; // this phone's password was replaced on another phone
+function qCodeSheet(){qSheet(`<h2 id="qsT">🔑 Furahaaga hore</h2><p>Kani waa furihii 16-ka xaraf ee bogga ku siiyay. Haddii aad rabto, ku beddel password aad adigu doorato.</p>
+ <code class="qcode">${qShow(fur.code)}</code><div class="btns"><button class="btn gold" type="button" data-qnew>Password aan doorto ku beddel</button><button class="btn navy" type="button" data-qcopy>Koobi furaha</button><button class="btn line" type="button" data-qx>Xir</button></div>`,'[data-qnew]')}
+const qEye='<label class="opt"><input type="checkbox" data-qeye> I tus waxa aan qorayo</label>',qIn=(n,l,ac)=>`<label class="f">${l}<input type="password" name="${n}" autocomplete="${ac}" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100" required></label>`;
+// The student chooses a password. p: the text to make private afterwards. noOld: the old password was forgotten, but this phone is still open
+let qFor=null;
+function qNewSheet(p,noOld){if(!window.crypto||!crypto.subtle){toast('Browser-kan qarsoodi ma taageero');return}
+ qFor=p||null;const ch=fur&&!qStale(),old=ch&&fur.k&&!noOld;
+ qSheet(`<h2 id="qsT">${ch?'🔑 Beddel passwordka':'🔒 Samee password'}</h2><p>${ch?'Qoraalladaadii hore waa kuu harayaan. Passwordka cusub ayaa furaya.':'Adigu dooro passwordka fura qoraalkaaga qarsoodiga ah.'} <b>Macallinku ma arki karo.</b></p>
+ <form data-qf-new>${old?qIn('o','Passwordkii hore','current-password')+'<button class="lnk" type="button" data-qforgot>Kii hore waan iloobay</button>':''}${qIn('a','Password cusub (ugu yaraan 8 xaraf)','new-password')}${qIn('b','Mar kale ku qor','new-password')}${qEye}
+ <button class="lnk" type="button" data-qgen style="margin:4px 0 0">🎲 Ii samee mid adag</button><p class="err" role="alert"></p>
+ <ul><li><b>Ha iloobin.</b> Haddii uu kaa lumo, cidna qoraalka kuuma soo celin karto, xitaa macallinku.</li><li>Ha u dirin cid kale. Ha isticmaalin passwordka Gmail-kaaga.</li>${ch?'<li>Taleefannadaada kale passwordka cusub ayay ku weydiin doonaan.</li>':'<li>Marka hore riix Qarsoodi, kadib qor. Wixii macallinku horey u arkay lama celin karo.</li>'}</ul>
+ <div class="btns"><button class="btn gold" type="submit">${ch?'Beddel':'Samee'}</button><button class="btn line" type="button" data-qx>Hadda ma aha</button></div></form>`,'input')}
+function qWeak(t){const l=t.toLowerCase();if([...t].length<8)return 'Passwordku waa inuu ahaadaa ugu yaraan 8 xaraf.';if(!/\p{L}/u.test(t))return 'Xarfo ku dar. Tirooyin keliya (sida lambarka taleefanka) waa la qiyaasi karaa.';
+ const w=l.replace(/[^\p{L}]/gu,''),nm=((S.magac||'')+' '+(U&&U.email||'').split('@')[0]).toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+ if(new Set(l).size<4||/^(password|passwordka|furaha|qarsoodi|jadwalka|jadwalkayga|hadafiyohimilo|qwerty|qwertyuiop|abcdefgh|abc|iloveyou|bismillah)$/.test(w)||nm.includes(w)||nm.join('').startsWith(w)&&w.length>2)return 'Passwordkan si fudud ayaa loo qiyaasi karaa. Isku day 3 erey oo aan isku xirnayn.';return ''}
+async function qSetPass(fm){if(qBusy)return;const er=fm.querySelector('.err'),v=n=>fm.elements[n]?qPass(fm.elements[n].value):null,t=v('a'),o=v('o'),was=fur,w=qWeak(t),me=U&&U.uid;
+ if(w){er.textContent=w;return}if(t!==v('b')){er.textContent='Labada password isku mid ma aha.';return}
+ qBusy=true;er.textContent='Waa la qufulayaa…';let bad='';
+ try{if(o!==null&&!(await qIs(o,was)))bad='Passwordkii hore ma saxna.';else if(o!==null&&o===t)bad='Kani waa kii hore. Mid cusub dooro.';
+  else{const f=await qMake(t);if(fur!==was||!was&&qLive()||(U&&U.uid)!==me)bad='Wax baa isbeddelay. Mar kale isku day.';
+   else{const p=qFor;qAdopt(f);if(p&&!qLocked(p))S.qar[p]=fur.id;qClose();save(true);renderAll();toast(was?'🔑 Passwordka waa la beddelay':'🔒 Macallinku ma arki karo')}}}
+ catch(e){bad='Lama samayn karo. Mar kale isku day.'}finally{qBusy=false;if(bad)er.textContent=bad}}
+// Ways the typed text can be meant: exactly, or a made-up XXXX-XXXX-XXXX-XXXX typed without dashes or in small letters
+const qTries=t=>{const c=qClean(t);return c.length===16?[...new Set([qPass(t),qShow(c)])]:[qPass(t)]};
+async function qIs(t,f){for(const x of qTries(t))if(await qPwKey(x,f.s,f.n)===f.k)return true;return false}
+// This phone gets a new current key; everything it can read moves along. The key is stored first: if that fails, nothing has changed
+function qAdopt(f){const was=fur?[fur,...fur.old]:[];f={...qBare(f),old:was.filter(k=>k.id!==f.id).map(qBare)};localStorage.setItem(furKey(),qDump(f));fur=f;f.old.forEach(k=>S.qo[k.id]=1);qMine(S)}
+function qAskSheet(){qSheet(`<h2 id="qsT">🔑 Geli passwordkaaga</h2><p>${qStale()?'Passwordka waxaad ku beddeshay taleefan kale. Halkan ku qor kan cusub.':'Qoraalkaaga qarsoodiga ah meeshan waa ka xiran yahay. Geli passwordkii aad dooratay, ama furihii 16-ka xaraf ee hore.'}</p>
+ <form>${qIn('o','Passwordkaaga','current-password')}${qEye}<p class="err" role="alert"></p><p class="hint">Ma iloobtay? Taleefan uu weli ku furan yahay ayaad ka beddeli kartaa: tabka <b>Keydi</b>, kadib <b>Beddel passwordka</b>.</p><div class="btns"><button class="btn gold" type="submit">Fur</button><button class="btn line" type="button" data-qx>Hadda ma aha</button><button class="btn red" type="button" data-qlost>Waan iloobay, meel kalena ugama furna</button></div></form>`,'input')}
+async function qToggle(p){if(qBusy)return;if(qLocked(p))return qAskSheet();
  if(S.qar[p]){if(!confirm('Ma ka qaadaysaa qarsoodiga? Macallinku wuu arki karaa qoraalkan.'))return;delete S.qar[p]}
- else{furLoad();if(!fur){if(Object.keys(S.qx).length)return qAskSheet(); // a key was already made on another phone
-   if(!window.crypto||!crypto.subtle){toast('Browser-kan qarsoodi ma taageero');return}
-   qBusy=true;try{const code=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>'0123456789ABCDEFGHJKMNPQRSTVWXYZ'[x&31]).join(''),d=await qDerive(code),f={code,id:d.id};localStorage.setItem(furKey(),JSON.stringify(f));fur=f;first=true}
-   catch(e){toast('Lama samayn karo furaha. Mar kale isku day');return}finally{qBusy=false}}
-  S.qar[p]=fur.id}
+ else{furLoad();qMine(S);if(!fur||qStale())return qLive()?qAskSheet():qNewSheet(p);S.qar[p]=fur.id}
  save(true);qPaint(p);if(p[0]==='h'){renderReview();renderDay()}if(p[0]==='t')renderEis();
- if(first)qCodeSheet(true);else toast(S.qar[p]?'🔒 Macallinku ma arki karo':'🔓 Macallinku wuu arki karaa')}
-async function qUnlock(t){const code=qClean(t),er=qsR.querySelector('.err');if(qBusy)return;if(code.length!==16){er.textContent='Furuhu waa 16 xaraf iyo tiro.';return}
- qBusy=true;er.textContent='Waa la hubinayaa…';
- try{const d=await qDerive(code);if(!S.qx[d.id]){er.textContent='Furahani ma saxna. Mar kale hubi.';return}
-  const f={code,id:d.id},own=fur?Object.keys(S.qar).filter(p=>S.qar[p]===fur.id):[];S=await qOpen(S,f);own.forEach(p=>S.qar[p]=f.id);localStorage.setItem(furKey(),JSON.stringify(f));fur=f;
-  qClose();save(true);renderAll();toast('🔓 Waa kuu furan yahay')}
- catch(e){er.textContent='Lama furi karo. Mar kale isku day.'}finally{qBusy=false}}
-function qLost(){if(!confirm('Haddii furuhu lumo, qoraalladii qarsoodiga ahaa lama soo celin karo. Ma tirtiraa si aad mar kale u bilowdo?'))return;if(!confirm('Mar kale xaqiiji: qoraallada qarsoodiga ah way tirmayaan.'))return;
- Object.keys(S.qar).filter(qLocked).forEach(p=>{if(p[0]==='c')qSlots(S,p).forEach(([o,k])=>o[k]='Hab-dhaqan');else qSlots(S,p).forEach(([o,k])=>{if(o[k])o[k]=''});delete S.qar[p]});S.qx={};qClose();save(true);renderAll();toast('Waa la tirtiray')}
+ toast(S.qar[p]?'🔒 Macallinku ma arki karo':'🔓 Macallinku wuu arki karaa')}
+// The key that opens blob b of S.qx, or null when the typed text is wrong
+async function qFind(t,id,b){const m=/^p1\.(\d{6,7})\.([\w+/=]+)\./.exec(b),L=[];
+ if(m)for(const x of qTries(t))L.push({id,k:await qPwKey(x,m[2],+m[1]),s:m[2],n:+m[1]});
+ else{const code=qClean(t);if(code.length===16&&(await qDerive(code)).id===id)L.push({id,code})}
+ for(const f of L)try{return {f,sec:await qRead(f,b)}}catch(e){if(e.name!=='OperationError')throw e}
+ return null}
+async function qUnlock(t){const er=qsR.querySelector('.err');if(qBusy)return;if(!qPass(t)){er.textContent='Qor passwordkaaga.';return}
+ qBusy=true;er.textContent='Waa la hubinayaa…';let bad='Passwordkani ma saxna. Mar kale hubi.';
+ try{for(const id of Object.keys(S.qx).sort((a,b)=>(S.qo[a]||0)-(S.qo[b]||0))){const b=S.qx[id],r=await qFind(t,id,b);if(!r)continue;
+   if(S.qx[id]!==b){bad='Wax baa isbeddelay. Mar kale isku day.';break}
+   if(fur&&S.qo[id]){const f={...qBare(fur),old:[...fur.old,qBare(r.f)]};localStorage.setItem(furKey(),qDump(f));fur=f}else qAdopt(r.f); // an old backup file opened with its old password joins the current one
+   qPut(S,{[id]:r.sec});bad='';qClose();save(true);renderAll();toast('🔓 Waa kuu furan yahay');break}}
+ catch(e){bad='Lama furi karo. Mar kale isku day.'}finally{qBusy=false;if(bad)er.textContent=bad}}
+function qLost(){if(!confirm('Haddii passwordku lumo, qoraalladii qarsoodiga ahaa lama soo celin karo. Ma tirtiraa si aad mar kale u bilowdo?'))return;if(!confirm('Mar kale xaqiiji: qoraallada qarsoodiga ah way tirmayaan.'))return;
+ Object.keys(S.qar).filter(qLocked).forEach(p=>{if(p[0]==='c')qSlots(S,p).forEach(([o,k])=>o[k]='Hab-dhaqan');else qSlots(S,p).forEach(([o,k])=>{if(o[k])o[k]=''});delete S.qar[p]});Object.keys(S.qx).forEach(k=>S.qo[k]=1);S.qx={};qClose();save(true);renderAll();toast('Waa la tirtiray')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qs]');if(b){e.preventDefault();qToggle(b.dataset.qs);return}
- if(e.target.closest('[data-qopen]')||e.target.closest('[data-lk]')&&!e.target.closest('#qsR')){qAskSheet();return}if(e.target.closest('[data-qkey]')){furLoad();if(fur)qCodeSheet()}});
-qsR.addEventListener('click',async e=>{if(e.target.closest('[data-qx]'))qClose();else if(e.target.closest('[data-qlost]'))qLost();else if(e.target.closest('[data-qcopy]'))try{await navigator.clipboard.writeText(qShow(fur.code));toast('Furaha waa la koobiyay ✓')}catch(_){toast('Lama koobiyi karin. Gacanta ku qor')}});
-qsR.addEventListener('submit',e=>{e.preventDefault();qUnlock(e.target.querySelector('input').value)});
+ if(e.target.closest('[data-qopen]')||e.target.closest('[data-lk]')&&!e.target.closest('#qsR')){qAskSheet();return}if(e.target.closest('[data-qkey]')){furLoad();if(fur&&fur.code)qCodeSheet()}if(e.target.closest('[data-qnew]')&&!qBusy){furLoad();qMine(S);qStale()&&qLive()?qAskSheet():qNewSheet()}});
+qsR.addEventListener('click',async e=>{if(e.target.closest('[data-qx]'))qClose();else if(e.target.closest('[data-qlost]'))qLost();else if(e.target.closest('[data-qforgot]')){if(!qBusy&&confirm('Taleefankan qoraalkaagu weli waa ku furan yahay, markaa password cusub waad samayn kartaa adigoon kii hore gelin. Ma sii wadnaa?'))qNewSheet(null,true)}
+ else if(e.target.closest('[data-qgen]')){const f=e.target.closest('form'),c=qShow([...qRnd(16)].map(x=>'0123456789ABCDEFGHJKMNPQRSTVWXYZ'[x&31]).join(''));f.elements.a.value=f.elements.b.value=c;qSee(f,true);f.querySelector('.err').textContent='Hadda meel ku qoro, kadib riix badhanka hoose.'}
+ else if(e.target.closest('[data-qcopy]'))try{await navigator.clipboard.writeText(qShow(fur.code));toast('Furaha waa la koobiyay ✓')}catch(_){toast('Lama koobiyi karin. Gacanta ku qor')}});
+const qSee=(f,on)=>{f.querySelectorAll('input[name]').forEach(i=>i.type=on?'text':'password');f.querySelector('[data-qeye]').checked=on};
+qsR.addEventListener('change',e=>{if(e.target.matches('[data-qeye]'))qSee(e.target.form,e.target.checked)});
+qsR.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('[data-qf-new]'))qSetPass(e.target);else qUnlock(e.target.elements.o.value)});
+window.addEventListener('storage',e=>{if(e.key===furKey()){furLoad();qMine(S);renderAll()}}); // the password was changed in another tab
 document.addEventListener('keydown',e=>{if(e.key==='Escape')qClose()});
-const qBar=()=>{const n=qLockN();return n?`<div class="ban"><span class="em">🔒</span><p>${n} qoraal oo qarsoodi ah ayaa xiran<small>Geli furahaaga si aad u aragto</small></p><button class="btn navy" type="button" data-qopen>Fur</button></div>`:''};
+const qBar=()=>{const n=qLockN(),st=!n&&qStale()&&qLive();return n||st?`<div class="ban"><span class="em">🔒</span><p>${n?n+' qoraal oo qarsoodi ah ayaa xiran':'Passwordkaaga qarsoodiga waa la beddelay'}<small>${n?'Geli passwordkaaga si aad u aragto':'Geli kan cusub'}</small></p><button class="btn navy" type="button" data-qopen>Fur</button></div>`:''};
 function renderQar(){const n=qCount(),l=qLockN();
  document.getElementById('qarCard').innerHTML=`<h3 style="margin-bottom:4px">🔒 Qarsoodi</h3><p class="hint" style="margin:0 0 8px">${n?`Waxaad haysataa <b>${n}</b> qoraal oo qarsoodi ah.`:'Weli wax qarsoodi ah ma lihid. Hadaf, hawl ama qoraal kasta agtiisa ka riix 🔓.'}</p>
- <ul><li><b>Macallinku ma arki karo:</b> waxa aad ku qortay meesha 🔒 leh.</li><li><b>Macallinku wuu arki karaa:</b> inta qoraal ee qarsoodi ah, calaamadaha ✓ iyo boqolleyda, iyo wax kasta oo aan 🔒 lahayn. Maadooyinka iyo casharrada mar walba wuu arkaa.</li><li>Faylka <b>Keydi</b> wuu xiran yahay: furahaaga ayaa furaya. PDF-ka laguma daabaco qoraalka qarsoodiga ah.</li></ul>
- <div class="btns">${fur?'<button class="btn navy" type="button" data-qkey>🔑 I tus furahayga</button>':''}${l?'<button class="btn gold" type="button" data-qopen>Geli furaha</button>':''}</div>`}
+ <ul><li><b>Macallinku ma arki karo:</b> waxa aad ku qortay meesha 🔒 leh.</li><li><b>Macallinku wuu arki karaa:</b> inta qoraal ee qarsoodi ah, calaamadaha ✓ iyo boqolleyda, iyo wax kasta oo aan 🔒 lahayn. Maadooyinka iyo casharrada mar walba wuu arkaa.</li><li>Faylka <b>Keydi</b> wuu xiran yahay: passwordkaaga ayaa furaya. PDF-ka laguma daabaco qoraalka qarsoodiga ah.</li></ul>
+ <div class="btns">${l||qStale()&&qLive()?'<button class="btn gold" type="button" data-qopen>Geli passwordka</button>':''}${fur&&!qStale()?`<button class="btn ${fur.code?'gold':'navy'}" type="button" data-qnew>🔑 ${fur.code?'Password aan doorto':'Beddel passwordka'}</button>${fur.code?'<button class="btn navy" type="button" data-qkey>I tus furihii hore</button>':''}`:qLive()?'':'<button class="btn navy" type="button" data-qnew>🔑 Samee password</button>'}</div>`}
 // ---------- goals
 function renderGoals(){
  const cm=(+S.sannad===today.getFullYear())?today.getMonth():-1;
@@ -1342,10 +1390,10 @@ document.getElementById('bSave').onclick=async()=>{S.kaydkii=Date.now();save(tru
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 const fileEl=document.getElementById('file');
 document.getElementById('bLoad').onclick=()=>fileEl.click();
-fileEl.onchange=()=>{const f=fileEl.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{let o=JSON.parse(rd.result);if(!valid(o))throw 0;o=await qOpen(norm(o));if(!confirm('Xogta hadda jadwalkaaga ku jirta waxaa beddelaya faylkan. Ma hubtaa?'))return;
- Object.keys(S.qar).forEach(p=>{if(!o.qar[p]&&fur&&S.qar[p]===fur.id)o.qar[p]=S.qar[p]}); // a file from before a text was made private must not open it again
+fileEl.onchange=()=>{const f=fileEl.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{let o=JSON.parse(rd.result);if(!valid(o))throw 0;o=norm(o);await qOpen(o);if(!confirm('Xogta hadda jadwalkaaga ku jirta waxaa beddelaya faylkan. Ma hubtaa?'))return;
+ Object.keys(S.qar).forEach(p=>{if(!o.qar[p]&&fur&&S.qar[p]===fur.id)o.qar[p]=S.qar[p]});Object.assign(o.qo,S.qo);qMine(o); // a file from before a text was made private must not open it again
  S=o;save(true);nm.value=S.magac||'';yr.value=S.sannad;renderAll();toast('Waa la soo celiyay ✓')}catch(e){alert('Faylkan ma aha jadwal sax ah. Dooro faylka jadwalkayga-….json.')}fileEl.value=''};rd.readAsText(f)};
-document.getElementById('bClear').onclick=()=>{if(!confirm('Ma hubtaa inaad tirtirto wax kasta? Marka hore keydi nuqul.'))return;if(!confirm('Mar kale xaqiiji: xogta taleefanka iyo tan akoonkaaga labadaba way tirmayaan, dibna looma soo celin karo.'))return;S=fresh();kaReset();save(true);nm.value='';yr.value=S.sannad;renderAll();toast('Waa la tirtiray')};
+document.getElementById('bClear').onclick=()=>{if(!confirm('Ma hubtaa inaad tirtirto wax kasta? Marka hore keydi nuqul.'))return;if(!confirm('Mar kale xaqiiji: xogta taleefanka iyo tan akoonkaaga labadaba way tirmayaan, dibna looma soo celin karo.'))return;const qo=S.qo;S=fresh();S.qo=qo;kaReset();save(true);nm.value='';yr.value=S.sannad;renderAll();toast('Waa la tirtiray')};
 let openState=[];
 window.addEventListener('beforeprint',()=>{const ds=[...document.querySelectorAll('details.months')];openState=ds.map(d=>d.open);ds.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>{document.querySelectorAll('details.months').forEach((d,i)=>{if(i in openState)d.open=openState[i]})});
@@ -1646,7 +1694,7 @@ function mergeS(a,b){if(Array.isArray(a)&&Array.isArray(b)){const o=x=>x&&typeof
 // Reads the account's copy and brings S up to date. Throws when the account cannot be reached. Nothing is written before a read has worked.
 async function cloudPull(){const id=U.uid,r=await tmo(HHFB.getStudent(id),8000);if(!U||U.uid!==id)throw {code:'user-changed'};cloudRead=Date.now();
  let o=null;try{o=JSON.parse(r.xog);if(!valid(o))o=null}catch(e){}
- let leak=false;if(o){o=norm(o);leak=qLeak(o);o=await qOpen(o);if(!U||U.uid!==id)throw {code:'user-changed'}}
+ let leak=false;if(o){o=norm(o);leak=qLeak(o);leak=await qOpen(o)||leak;if(!U||U.uid!==id)throw {code:'user-changed'}}
  if(o&&(o.updated||0)!==getBase()){const mine=S.updated&&S.updated!==getBase()&&S.updated!==o.updated;
   if(mine){qPrep(S,o);const qx={...S.qx,...o.qx};S=norm(mergeS(S,o));S.qx=qx}else S=o;
   if(mine||leak){S.updated=Date.now();cloudDirty=true}
@@ -1689,7 +1737,7 @@ async function onLogin(u){
  U=u;const owner=localStorage.getItem(OWNK);
  if(owner&&owner!==u.uid){S=fresh();kaReset();delete ui.adk;delete ui.seenF;delete ui.bil;startSeen=false;uiSave();try{localStorage.removeItem(KEY+'-prof');localStorage.removeItem(BASEK);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}} // another student used this phone before
  try{localStorage.setItem(OWNK,u.uid)}catch(e){}
- furLoad();
+ furLoad();qMine(S);try{await qOpen(S)}catch(e){console.warn(e)}if(!U||U.uid!==u.uid)return;
  try{prof=JSON.parse(localStorage.getItem(KEY+'-prof'))}catch(e){prof=null}
  setCloud('off','Waa la xiriirayaa…');cloudFails=0;
  let r=null,read=false;try{r=await cloudPull();read=true}catch(e){if(!U||U.uid!==u.uid)return;console.warn(e);setCloud('off','Offline')}
@@ -1708,7 +1756,7 @@ function renderAcct(){const c=document.getElementById('acctCard');if(!U){c.hidde
  <div class="btns"><button class="btn line" type="button" id="aEdit">Beddel magaca/fasalka</button><button class="btn line" type="button" id="aOut">Ka bax</button></div>
  ${isT?'<a class="btn navy" href="macallin.html" style="width:100%;margin-top:10px">🧑‍🏫 Bogga macallinka</a>':''}<p class="hint">Xogtaadu waxay ku keydsan tahay akoonkaaga. Taleefan kale haddii aad ku gasho, way kuu soo baxaysaa.</p>`;
  document.getElementById('aEdit').onclick=()=>gateProfile();
- document.getElementById('aOut').onclick=async()=>{if(!confirm('Ma ka baxaysaa? Xogtaadu akoonkaaga ayay ku keydsan tahay.'+(Object.keys(S.qar).length?' Hubi inaad furahaaga qarsoodiga meel ku qoratay.':'')))return;const wait=Date.now()+15000;while(cloudBusy&&Date.now()<wait)await new Promise(z=>setTimeout(z,200));if(cloudDirty)await cloudPush();
+ document.getElementById('aOut').onclick=async()=>{if(!confirm('Ma ka baxaysaa? Xogtaadu akoonkaaga ayay ku keydsan tahay.'+(Object.keys(S.qar).length?' Hubi inaad xasuusan tahay passwordkaaga qarsoodiga.':'')))return;const wait=Date.now()+15000;while(cloudBusy&&Date.now()<wait)await new Promise(z=>setTimeout(z,200));if(cloudDirty)await cloudPush();
   if(cloudDirty&&!confirm('Internet-ku waa liitaa: wixii ugu dambeeyay weli akoonkaaga kuma keydsana. Haddii aad hadda baxdo way lumayaan. Ma ka baxaysaa?'))return;
   clearTimeout(cloudT);cloudDirty=false;try{localStorage.removeItem(BASEK);localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-prof');localStorage.removeItem(OWNK)}catch(e){}S=fresh();kaReset();HHFB.signOut()}}
 gate.hidden=false;gbox.innerHTML='<img src="logo-sm.png" alt=""><p style="margin-top:18px">Waa la furayaa…</p>';
