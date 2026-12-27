@@ -22,6 +22,7 @@ so: {
    'In la garto ardayga caawimo degdeg ah u baahan. Nidaamku wuxuu si toos ah u calaamadiyaa ereyo muujin kara dhibaato, macallinka ayaana eega.']],
   ['Cidda arki karta', [
    '<b>Ardayga:</b> xogtiisa oo keliya, marka uu Gmail-kiisa ku galo. Waxaa dheer qoraallada Darbiga ee kooxdiisa.',
+   '<b>Lambarka WhatsApp:</b> macallinka iyo cidda uu Sheet-ka barnaamijka la wadaago oo keliya ayaa arki kara. Ardayda kale ma arkaan. Waxaa loo isticmaalaa in ardayga lagala soo xiriiro barnaamijka oo keliya.',
    '<b>Macallinka iyo cidda uu Sheet-ka barnaamijka la wadaago:</b> xogta ardayda oo dhan.',
    '<b>Darbiga:</b> ardayda kale waxay arkaan qoraalka, magaca ma arkaan. Macallinku magaca wuu arkaa.',
    '<b>Buugga:</b> kama soo baxo bogga macallinka, laakiin wuxuu ku kaydsan yahay Sheet-ka barnaamijka ee macallinku maamulo.',
@@ -64,6 +65,7 @@ en: {
    'To notice a student who needs help urgently. The system automatically marks words that may point to a problem, and the teacher reviews them.']],
   ['Who can see it', [
    '<b>The student:</b> only their own information, after signing in with their Gmail, plus the Wall posts of their own group.',
+   '<b>WhatsApp number:</b> only the teacher, and anyone the teacher shares the programme’s Sheet with, can see it. Other students cannot. It is used only to contact the student about the programme.',
    '<b>The teacher, and anyone the teacher shares the programme’s Sheet with:</b> the information of all students.',
    '<b>The Wall:</b> other students see the post but not the name. The teacher sees the name.',
    '<b>The notebook:</b> it does not appear on the teacher’s page, but it is stored in the programme’s Sheet, which the teacher manages.',
@@ -106,6 +108,7 @@ ar: {
    'للانتباه إلى الطالب الذي يحتاج مساعدة عاجلة. يضع النظام تلقائيًا علامة على كلمات قد تدل على مشكلة، ثم يراجعها المعلّم.']],
   ['من يمكنه رؤيتها', [
    '<b>الطالب:</b> بياناته هو فقط بعد الدخول بحسابه على Gmail، إضافة إلى منشورات حائط مجموعته.',
+   '<b>رقم واتساب:</b> لا يراه إلا المعلّم ومن يشاركه المعلّم جدول بيانات البرنامج (Sheet). لا يراه الطلاب الآخرون، ويُستخدم فقط للتواصل مع الطالب بشأن البرنامج.',
    '<b>المعلّم ومن يشاركه المعلّم جدول بيانات البرنامج:</b> بيانات جميع الطلاب.',
    '<b>الحائط:</b> يرى الطلاب الآخرون المنشور دون الاسم، ويرى المعلّم الاسم.',
    '<b>الدفتر:</b> لا يظهر في صفحة المعلّم، لكنه محفوظ في جدول بيانات البرنامج الذي يديره المعلّم.',
