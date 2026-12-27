@@ -2,7 +2,7 @@
 import { initializeApp } from 'firebase/app';
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver,
   GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, connectAuthEmulator, signInWithCredential } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, deleteDoc, collection, getDocs, addDoc, query, orderBy, limit, serverTimestamp } from 'firebase/firestore/lite';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, updateDoc, increment, deleteDoc, collection, getDocs, addDoc, query, orderBy, limit, serverTimestamp } from 'firebase/firestore/lite';
 
 const cfg = {
   apiKey: "AIzaSyCFJkjFzJMhnAVWYCiK9pbMne6ZU8i8WUc",
@@ -34,7 +34,9 @@ window.HHFB = {
   },
   signOut() { return signOut(auth); },
   async getStudent(uid) { const s = await getDoc(doc(db, 'ardayda', uid)); return s.exists() ? { ...s.data(), updated: ts(s.data().updated) } : null; },
-  saveStudent(uid, d) { return setDoc(doc(db, 'ardayda', uid), { ...d, updated: Date.now() }); },
+  // merge: kooban.furay / furayT (visits) are written by visit() and must survive a save
+  saveStudent(uid, d) { return setDoc(doc(db, 'ardayda', uid), { ...d, updated: Date.now() }, { merge: true }); },
+  visit(uid) { return updateDoc(doc(db, 'ardayda', uid), { 'kooban.furay': increment(1), 'kooban.furayT': Date.now() }); },
   deleteStudent(uid) { return deleteDoc(doc(db, 'ardayda', uid)); },
   async listStudents() { const q = await getDocs(collection(db, 'ardayda')); return q.docs.map(d => ({ uid: d.id, ...d.data(), updated: ts(d.data().updated) })); },
   async isTeacher(email) { try { return (await getDoc(doc(db, 'macallimiin', String(email).toLowerCase()))).exists(); } catch (e) { return 'err:' + (e && (e.code || e.message) || '?'); } },
