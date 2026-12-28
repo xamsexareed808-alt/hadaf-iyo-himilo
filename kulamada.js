@@ -1,3 +1,7 @@
+// DIIWAANGELINTA ARDAYDA CUSUB: true = furan, false = xiran.
+// Website-ka (3 luqadood) iyo Horumarkayga labaduba halkan ayay ka akhriyaan. Foomka Google-ka gaar ayaa loo xiraa ama loo furaa.
+window.DIIWAANGELIN_FURAN=false;
+
 /* form: Google Form-ka kulanka (aqoonsiga foomka). Heer 1: foomamka "Heer 1 · Kulanka Xaad" (isla kuwa Classroom iyo Horumarkayga).
    Xogta kulamada iyo ogeysiisyada. Laga soo qaatay "Jadwalka Kulanyada" iyo dukumentiyada Kulanka ee Google Drive.
    Taariikhaha: YYYY-MM-DD. Kulanku wuxuu furmaa 05:00, wuxuuna xirmaa 23:59 maalinta "xir". */
