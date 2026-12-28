@@ -268,6 +268,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:380px){nav .wrap{gap:10px}.brand{font-size:16px;gap:8px}.lang summary{padding:0 9px}}
 .note a{color:#f3d58a}
 [data-diiwaan][hidden]{display:none!important}
+.join .wrap:has(>.regcard[hidden]){grid-template-columns:minmax(0,1fr)}
 html[lang=ar] body,html[lang=ar] .btn,html[lang=ar] .khead .n,html[lang=ar] .kbody h4,html[lang=ar] .qcard .n{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;letter-spacing:0}
 html[lang=ar] :is(h1,h2,h3){font-family:Amiri,"Traditional Arabic",serif;line-height:1.35;letter-spacing:0}
 html[lang=ar] :is(.brand,.stats b,.q p,.fariin,.qcard .big,.nxt strong,.faq summary,.arch .lvld>summary b){font-family:Amiri,"Traditional Arabic",serif}
@@ -429,7 +430,7 @@ html[lang=ar] .khead{background:radial-gradient(circle at 8% 0,rgba(217,166,46,.
     <details open><summary>ما هو برنامج «الهدف والطموح»؟</summary><p>برنامج أعدّه معهد الهدى في برعو لطلابه. يساعد الطالب على معرفة نفسه، وتحديد هدف واضح، وأن يصبح الشخص الذي يريده.</p></details>
     <details><summary>ما الفرق بين الهدف والطموح؟</summary><p>الهدف يخبرك إلى أين تريد أن تصل، والطموح يمنحك السبب الذي يجعلك تصل.</p></details>
     <details><summary>كم عدد اللقاءات، ومتى تُعقد؟</summary><p>3 مستويات و30 لقاءً، في كل مستوى 10 لقاءات. يُفتح كل لقاء يوم الثلاثاء 5:00 صباحًا ويُغلق يوم الأربعاء 11:59 مساءً بتوقيت برعو (UTC+3).</p></details>
-    <details><summary>كيف أسجّل؟</summary><p data-diiwaan="furan" hidden>افتح نموذج التسجيل، واختر الفصل، واكتب اسمك الثلاثي بالعربية. تصلك دعوة Google Classroom على حساب Gmail. التسجيل حاليًا لطلاب معهد الهدى.</p><p data-diiwaan="xiran">التسجيل مغلق حاليًا. سنعلن في هذه الصفحة عند إعادة فتحه.</p></details>
+    <details data-diiwaan="furan" hidden><summary>كيف أسجّل؟</summary><p>افتح نموذج التسجيل، واختر الفصل، واكتب اسمك الثلاثي بالعربية. تصلك دعوة Google Classroom على حساب Gmail. التسجيل حاليًا لطلاب معهد الهدى.</p></details>
     <details><summary>كيف يشارك وليّ الأمر؟</summary><p>يسأل وليّ الأمر ابنه أو ابنته بعد كل لقاء عمّا تعلّمه، ويوقّع بطاقة التقدّم الأسبوعية.</p></details>
     <details><summary>من يرى بيانات الطالب وكتاباته؟</summary><p>يرى الطالب بياناته هو فقط، ويرى المعلّم بيانات جميع الطلاب. اقرأ التفاصيل في <a href="privacy.html" style="color:inherit;font-weight:700">صفحة الخصوصية</a>.</p></details>
   </div>
@@ -438,7 +439,7 @@ html[lang=ar] .khead{background:radial-gradient(circle at 8% 0,rgba(217,166,46,.
 <section class="band join" id="diiwaangelin"><div class="wrap">
   <div>
     <h2 data-diiwaan="furan" hidden>تسجيل الطالب</h2>
-    <h2 data-diiwaan="xiran">التسجيل مغلق</h2>
+    <h2 data-diiwaan="xiran">مواعيد البرنامج</h2>
     <p class="lead">تُفتح اللقاءات يوم الثلاثاء، وتُسلَّم الأنشطة عبر Google Classroom.<span data-diiwaan="furan" hidden> التسجيل حاليًا لطلاب معهد الهدى.</span></p>
     <ul class="facts">
       <li>بداية البرنامج: <span class="v">3 نوفمبر 2026</span></li>
@@ -450,12 +451,6 @@ html[lang=ar] .khead{background:radial-gradient(circle at 8% 0,rgba(217,166,46,.
     </ul>
     <p style="margin:22px 0 0"><a class="btn gold" href="https://wa.me/252637555644" target="_blank" rel="noopener">لديك سؤال؟ تواصل معنا عبر واتساب</a></p>
     <p style="margin:8px 0 0;color:#d9efe1"><bdi dir="ltr">+252 63 7555644</bdi> · حي سيلدا (Sayladda)، برعو</p>
-  </div>
-  <div class="regcard" data-diiwaan="xiran">
-    <h3 style="margin-bottom:8px">لا نسجّل طلابًا جددًا في الوقت الحالي</h3>
-    <p style="margin:0 0 16px;color:#4b5b72">عند إعادة فتح التسجيل ستجد النموذج هنا. ولا يتغيّر شيء بالنسبة للطلاب المسجّلين.</p>
-    <a class="btn gold" href="../horumarka.html">افتح صفحة تقدّمي</a>
-    <p style="margin:14px 0 0;font-size:14px;color:#4b5b72"><a href="privacy.html" style="color:#13315c;font-weight:700">كيف نتعامل مع بياناتك؟</a></p>
   </div>
   <div class="regcard" data-diiwaan="furan" hidden>
     <h3 style="margin-bottom:8px">نموذج التسجيل</h3>

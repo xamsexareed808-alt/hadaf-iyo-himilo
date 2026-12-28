@@ -267,6 +267,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:380px){nav .wrap{gap:10px}.brand{font-size:16px;gap:8px}.lang summary{padding:0 9px}}
 .note a{color:#f3d58a}
 [data-diiwaan][hidden]{display:none!important}
+.join .wrap:has(>.regcard[hidden]){grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -421,7 +422,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
     <details open><summary>Waa maxay Hadaf iyo Himilo?</summary><p>Waa barnaamij Machadka Al Huda ee Burco u sameeyay ardaydiisa. Wuxuu ardayga ka caawiyaa inuu is-garto, hadaf cad dejisto, oo uu noqdo qofka uu doonayo.</p></details>
     <details><summary>Maxay ku kala duwan yihiin hadaf iyo himilo?</summary><p>Hadafku wuxuu kuu sheegaa halkaad rabto inaad gaadho; himiladuna waxay ku siisaa sababta aad u gaadhayso.</p></details>
     <details><summary>Imisa kulan ayuu leeyahay, goormase la qabtaa?</summary><p>Waa 3 heer iyo 30 kulan, heer kastana waa 10 kulan. Kulan kasta wuxuu furmaa Salaasada 5:00 subaxnimo, wuxuuna xirmaa Arbacada 11:59 habeennimo.</p></details>
-    <details><summary>Sidee ayaa la isku diiwaangeliyaa?</summary><p data-diiwaan="furan" hidden>Fur foomka diiwaangelinta, dooro fasalka, kadibna magacaaga oo saddexan ku qor Carabi. Casuumaadda Google Classroom waxaa laguugu soo dirayaa Gmail-kaaga.</p><p data-diiwaan="xiran">Diiwaangelintu hadda waa xiran tahay. Marka dib loo furo, boggan ayaa lagu soo ogeysiin doonaa.</p></details>
+    <details data-diiwaan="furan" hidden><summary>Sidee ayaa la isku diiwaangeliyaa?</summary><p>Fur foomka diiwaangelinta, dooro fasalka, kadibna magacaaga oo saddexan ku qor Carabi. Casuumaadda Google Classroom waxaa laguugu soo dirayaa Gmail-kaaga.</p></details>
     <details><summary>Waalidku sidee buu uga qayb qaataa?</summary><p>Waalidku kulan kasta kadib wuxuu ilmihiisa weydiiyaa wixii uu bartay, wuxuuna saxiixaa kaarka horumarka toddobaadlaha.</p></details>
     <details><summary>Yaa arka xogta iyo qoraallada ardayga?</summary><p>Ardaygu xogtiisa oo keliya ayuu arkaa, macallinkuna xogta ardayda oo dhan. Faahfaahinta ka akhri <a href="asturnaanta.html" style="color:inherit;font-weight:700">bogga asturnaanta</a>.</p></details>
   </div>
@@ -430,7 +431,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 <section class="band join" id="diiwaangelin"><div class="wrap">
   <div>
     <h2 data-diiwaan="furan" hidden>Diiwaangeli ardayga</h2>
-    <h2 data-diiwaan="xiran">Diiwaangelintu waa xiran tahay</h2>
+    <h2 data-diiwaan="xiran">Jadwalka barnaamijka</h2>
     <p class="lead">Kulamadu waxay furmaan Salaasada, hawlahana waxaa lagu soo gudbiyaa Google Classroom.</p>
     <ul class="facts">
       <li>Bilowga barnaamijka: <span class="v">3 Nofembar 2026</span></li>
@@ -442,12 +443,6 @@ footer dd{margin:0;overflow-wrap:anywhere}
     </ul>
     <p style="margin:22px 0 0"><a class="btn gold" href="https://wa.me/252637555644" target="_blank" rel="noopener">Su'aal? Nagala soo xiriir WhatsApp</a></p>
     <p style="margin:8px 0 0;color:#d9efe1">+252 63 7555644 · Burco, xaafadda Sayladda</p>
-  </div>
-  <div class="regcard" data-diiwaan="xiran">
-    <h3 style="margin-bottom:8px">Arday cusub hadda lama diiwaangelinayo</h3>
-    <p style="margin:0 0 16px;color:#4b5b72">Marka diiwaangelinta dib loo furo, foomka halkan ayaad ka heli doontaa. Ardayda hore u diiwaangashan waxba iskama beddelin.</p>
-    <a class="btn gold" href="horumarka.html">Fur Horumarkayga</a>
-    <p style="margin:14px 0 0;font-size:14px;color:#4b5b72"><a href="asturnaanta.html" style="color:#13315c;font-weight:700">Sidee ayaan xogta u ilaalinnaa?</a></p>
   </div>
   <div class="regcard" data-diiwaan="furan" hidden>
     <h3 style="margin-bottom:8px">Foomka diiwaangelinta</h3>

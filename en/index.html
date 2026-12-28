@@ -268,6 +268,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:380px){nav .wrap{gap:10px}.brand{font-size:16px;gap:8px}.lang summary{padding:0 9px}}
 .note a{color:#f3d58a}
 [data-diiwaan][hidden]{display:none!important}
+.join .wrap:has(>.regcard[hidden]){grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -422,7 +423,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
     <details open><summary>What is Hadaf iyo Himilo?</summary><p>It is a programme that Al Huda Institute in Burao created for its students. It helps students know themselves, set a clear goal and become the person they want to be.</p></details>
     <details><summary>What is the difference between a goal (hadaf) and an aspiration (himilo)?</summary><p>A goal tells you where you want to arrive; an aspiration gives you the reason to get there.</p></details>
     <details><summary>How many sessions are there, and when?</summary><p>There are 3 levels and 30 sessions, 10 in each level. Each session opens on Tuesday at 5:00 AM and closes on Wednesday at 11:59 PM, Burao time (UTC+3).</p></details>
-    <details><summary>How do I register?</summary><p data-diiwaan="furan" hidden>Open the registration form, choose the class and write your full name in Arabic. The Google Classroom invitation is sent to your Gmail. Registration is currently for students of Al Huda Institute.</p><p data-diiwaan="xiran">Registration is currently closed. We will announce it on this page when it reopens.</p></details>
+    <details data-diiwaan="furan" hidden><summary>How do I register?</summary><p>Open the registration form, choose the class and write your full name in Arabic. The Google Classroom invitation is sent to your Gmail. Registration is currently for students of Al Huda Institute.</p></details>
     <details><summary>How do parents take part?</summary><p>After every session, parents ask their child what they learned, and they sign the weekly progress card.</p></details>
     <details><summary>Who can see a student’s information and writing?</summary><p>A student sees only their own information; the teacher sees the information of all students. Read the details on the <a href="privacy.html" style="color:inherit;font-weight:700">privacy page</a>.</p></details>
   </div>
@@ -431,7 +432,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 <section class="band join" id="diiwaangelin"><div class="wrap">
   <div>
     <h2 data-diiwaan="furan" hidden>Register a student</h2>
-    <h2 data-diiwaan="xiran">Registration is closed</h2>
+    <h2 data-diiwaan="xiran">Programme dates</h2>
     <p class="lead">Sessions open on Tuesdays, and work is handed in through Google Classroom.<span data-diiwaan="furan" hidden> Registration is currently for students of Al Huda Institute.</span></p>
     <ul class="facts">
       <li>Programme start: <span class="v">3 November 2026</span></li>
@@ -443,12 +444,6 @@ footer dd{margin:0;overflow-wrap:anywhere}
     </ul>
     <p style="margin:22px 0 0"><a class="btn gold" href="https://wa.me/252637555644" target="_blank" rel="noopener">Questions? Contact us on WhatsApp</a></p>
     <p style="margin:8px 0 0;color:#d9efe1">+252 63 7555644 · Sayladda district, Burao</p>
-  </div>
-  <div class="regcard" data-diiwaan="xiran">
-    <h3 style="margin-bottom:8px">We are not registering new students at the moment</h3>
-    <p style="margin:0 0 16px;color:#4b5b72">When registration reopens, you will find the form here. Nothing changes for students who are already registered.</p>
-    <a class="btn gold" href="../horumarka.html">Open My Progress</a>
-    <p style="margin:14px 0 0;font-size:14px;color:#4b5b72"><a href="privacy.html" style="color:#13315c;font-weight:700">How do we handle your data?</a></p>
   </div>
   <div class="regcard" data-diiwaan="furan" hidden>
     <h3 style="margin-bottom:8px">Registration form</h3>
