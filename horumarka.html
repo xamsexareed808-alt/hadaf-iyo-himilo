@@ -514,6 +514,21 @@ main.stu{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .kt.m .ks{background:light-dark(#fbe6e3,#4a1f1c);color:var(--red)}
 .kt[aria-pressed="true"]{outline:3px solid var(--navy);outline-offset:2px}
 .kpan{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.csh{margin:0 0 4px}
+.cshv{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b1e3a;box-shadow:0 0 0 1px var(--line);margin:0 0 10px}
+.cshv iframe,.cshv video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.cshb{display:flex;flex-wrap:wrap;gap:8px}.cshb .btn{flex:1 1 210px;min-height:46px}
+.btn.red{background:#c0392b;color:#fff}
+.cshc .csht{display:flex;gap:12px;align-items:center;margin:0 0 10px}.cshc h3{margin:2px 0 0}
+.cshi{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--navy);font-size:22px;box-shadow:0 0 0 2px var(--gold)}
+.cshT .cf{display:block;margin:0 0 10px}.cshT .cf>span{display:block;font-weight:700;font-size:14px;margin:0 0 4px}.cshT .cf small{font-weight:400;color:var(--soft)}
+.cshT input{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.cshT input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px light-dark(rgba(217,166,46,.25),rgba(243,198,77,.25))}
+.cf2{display:grid;grid-template-columns:1fr 1.4fr;gap:0 10px}@media(max-width:620px){.cf2{grid-template-columns:1fr}}
+.cfh{margin:2px 0 0}.cfh summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--goldtx)}.cfh ul{margin:6px 0 0;padding-left:20px}
+.cpv{border-top:1px dashed var(--line);margin-top:12px}#cpvb{max-width:560px}
+.kt .kv{font-size:13px;margin-left:4px}
+.kpan .csh{margin:0 0 12px}
 .kpan h4{margin:0 0 4px;font-size:17px}
 .kvh{background:linear-gradient(135deg,#13315c,#1d4580);color:#fff;border-radius:22px;padding:20px;margin:0 0 14px}
 .kvh .kvt{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -1043,7 +1058,7 @@ function k30Html(base){if(!KH)KH=kHeerNow();const n=base.length;
  const cnt=h=>{const ks=KALL.filter(c=>c[1]===h&&kState(c[0])!=='u');return ks.length+'/10'};
  const tiles=KALL.filter(c=>c[1]===KH).map(([key,h,k])=>{const st=kState(key),f=base.filter(s=>s.done.includes(key)).length,p=n?Math.round(100*f/n):0,kd=KD[key]||{};
   const lab=st==='u'?'Soo socda':st==='o'?'● Furan maanta':'✓ La qabtay';
-  return `<button type="button" class="kt ${st}" data-kv="${key}" title="${esc(kName(h,k)+(TITLE[key]?': '+TITLE[key]:''))}"><span class="kn"><b>K${k}</b><span class="ks">${lab}</span></span><span class="ktt">${esc(TITLE[key]||kName(h,k))}</span>${st==='u'?`<span class="kd">📅 ${fmtDay(kd.fur)}</span>`:`<span class="kc"><span>${f}/${n} buuxiyay</span><span>${p}%</span></span><span class="kb"><span style="width:${p}%"></span></span>`}</button>`}).join('');
+  return `<button type="button" class="kt ${st}" data-kv="${key}" title="${esc(kName(h,k)+(TITLE[key]?': '+TITLE[key]:''))}"><span class="kn"><b>K${k}</b><span class="ks">${lab}</span>${CSH(key)?'<span class="kv" title="Cashar muuqaal ah">🎬</span>':''}</span><span class="ktt">${esc(TITLE[key]||kName(h,k))}</span>${st==='u'?`<span class="kd">📅 ${fmtDay(kd.fur)}</span>`:`<span class="kc"><span>${f}/${n} buuxiyay</span><span>${p}%</span></span><span class="kb"><span style="width:${p}%"></span></span>`}</button>`}).join('');
  const done=KALL.filter(c=>c[1]===KH&&kState(c[0])!=='u').length;
  return `<section class="card k30" id="k30"><div class="k30h"><h3 class="h3i">📚 3 Heer · 30 Kulan</h3>${k30Tabs(cnt)}</div><p class="k30s">Heer ${KH}: ${done} kulan ayaa furmay, ${10-done} ayaa soo socda. Riix kulan si aad u aragto xogtiisa oo keliya: cidda buuxisay iyo jawaabaha su'aal kasta.</p><div class="k30g">${tiles}</div></section>`}
 function k30Re(){const c=document.getElementById('k30');if(c){const t=document.createElement('div');t.innerHTML=k30Html(LASTB);c.replaceWith(t.firstElementChild);bindK30T()}}
@@ -1150,6 +1165,7 @@ function kView(key,keep){main.className='';view='k';if(!keep)history.pushState({
  <section class="kvh"><div class="kvt"><div class="ring">${ringSvg(p)}<b>${Math.round(100*p)}%</b></div><div><p>${esc(kName(h,k))} · ${st==='u'?'Wuxuu furmayaa ':''}${fmtDay(kd.fur)}</p><h2>${esc(TITLE[key]||kName(h,k))}</h2><p><b style="color:#f3c64d">${F.length}</b> ayaa buuxiyay · <b>${M.length}</b> ayaan buuxin · ${base.length} arday</p></div></div>
  ${FS.length>1&&st!=='u'?`<div class="kvc">${byC}</div>`:''}
  <div class="kvn"><button type="button" data-kvg="${prev?prev[0]:''}" ${prev?'':'disabled'}>← ${prev?'K'+prev[2]+(prev[1]!==h?' (H'+prev[1]+')':''):''}</button><button type="button" data-kvg="${next?next[0]:''}" ${next?'':'disabled'}>${next?'K'+next[2]+(next[1]!==h?' (H'+next[1]+')':''):''} →</button></div></section>
+ ${cashTHtml(key)}
  ${st==='u'?`<section class="card"><p class="small" style="margin:0">Kulankan weli ma furmin. Wuxuu furmayaa <b>${fmtDay(kd.fur)}</b> 5:00 subaxnimo.</p>${kd.fariin?`<blockquote class="hq">“${esc(kd.fariin)}”</blockquote>`:''}</section>`:`
  <section class="card"><h3 class="h3i">✅ Buuxiyay (${F.length})</h3>${lst(F,'ok')}</section>
  <section class="card"><h3 class="h3i">⭕ Aan buuxin (${M.length})</h3>${lst(M,'no')}</section>
@@ -1157,17 +1173,58 @@ function kView(key,keep){main.className='';view='k';if(!keep)history.pushState({
  <section class="card"><h3 class="h3i">📝 Jawaabaha su'aal kasta (${Q.length} su'aalood)</h3>${Q.length?Q.map((q,j)=>`<details class="kq"${j===0?' open':''}><summary><span>${j+1}. ${esc(q)}</span><small>${QM[q].length}</small></summary><div class="kqa">${QM[q].map(([s,a])=>`<div><button type="button" data-si2="${ALL.indexOf(s)}">${nm(s.n)}</button><p>${esc(a)}</p></div>`).join('')}</div></details>`).join(''):'<p class="small">Weli jawaab lama helin. Jawaabaha qoraalka ah waxay soo muuqdaan dhowr daqiiqo kadib marka la buuxiyo.</p>'}</section>`}`;
  if(!keep)window.scrollTo(0,0);document.getElementById('bk').onclick=()=>history.back();
  main.querySelectorAll('[data-kvg]').forEach(b=>b.onclick=()=>{if(b.dataset.kvg){KH=+b.dataset.kvg.split('·')[0];kView(b.dataset.kvg,1);window.scrollTo(0,0)}});
- main.querySelectorAll('[data-si2]').forEach(b=>b.onclick=()=>tDetail(+b.dataset.si2));kcBind(key,base)}
+ main.querySelectorAll('[data-si2]').forEach(b=>b.onclick=()=>tDetail(+b.dataset.si2));kcBind(key,base);bindCashT(key)}
+// v20: Casharrada: muuqaalka, badhanka linkiga iyo faylka la dejiyo ee kulan kasta (macallinka ayaa geliya)
+const CSH=k=>{const c=D&&D.cashar&&D.cashar[k];return c&&(c.v||c.lu||c.d)?c:null};
+const httpsU=u=>/^https:\/\/\S{4,}$/.test(String(u||'').trim());
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/);return m?m[1]:''}
+function gId(u){u=String(u);let m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=|uc\?(?:[^#]*&)?id=)([\w-]{15,})/);if(m)return['f',m[1]];
+ m=u.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]{15,})/);return m?[m[1],m[2]]:null}
+function vEmbed(u){if(!httpsU(u))return null;const y=ytId(u);if(y)return['if','https://www.youtube-nocookie.com/embed/'+y+'?rel=0&modestbranding=1&playsinline=1'];
+ const g=gId(u);if(g&&g[0]==='f')return['if','https://drive.google.com/file/d/'+g[1]+'/preview'];if(/\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(u))return['vd',u];return null}
+function dlU(u){const g=gId(u);if(!g)return u;return g[0]==='f'?'https://drive.google.com/uc?export=download&id='+g[1]:g[0]==='document'?'https://docs.google.com/document/d/'+g[1]+'/export?format=pdf':g[0]==='presentation'?'https://docs.google.com/presentation/d/'+g[1]+'/export/pdf':'https://docs.google.com/spreadsheets/d/'+g[1]+'/export?format=xlsx'}
+const isLive=u=>/(meet\.google\.com|zoom\.us|teams\.(microsoft|live)\.com)/i.test(String(u||''));
+function cashHtml(c){if(!c)return '';const e=vEmbed(c.v),gv=gId(c.v),B=[];
+ if(httpsU(c.lu)){const lv=isLive(c.lu);B.push(`<a class="btn ${lv?'red':'gold'} cshl" href="${esc(c.lu)}" target="_blank" rel="noopener">${lv?'🔴':'🔗'} <span>${esc(c.lt||(lv?'Ku biir casharka tooska ah':'Fur linkiga casharka'))}</span></a>`)}
+ if(httpsU(c.d))B.push(`<a class="btn navy cshd" href="${esc(dlU(c.d))}" target="_blank" rel="noopener" download>⬇️ <span>Soo dejiso faylka casharka</span></a>`);
+ if(gv&&gv[0]==='f'&&e)B.push(`<a class="btn line cshd" href="${esc(dlU(c.v))}" target="_blank" rel="noopener" download>⬇️ <span>Soo dejiso muuqaalka</span></a>`);
+ if(httpsU(c.v)&&!e)B.unshift(`<a class="btn navy cshl" href="${esc(c.v)}" target="_blank" rel="noopener">▶️ <span>Daawo muuqaalka casharka</span></a>`);
+ return `<div class="csh">${e?`<div class="cshv">${e[0]==='if'?`<iframe src="${esc(e[1])}" title="Muuqaalka casharka" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<video src="${esc(e[1])}" controls playsinline preload="metadata"></video>`}</div>`:''}${B.length?`<div class="cshb">${B.join('')}</div>`:''}</div>`}
+// Ardayga: kaarka bogga hore (casharka ugu dambeeyay ee furan)
+function cashHome(s){const L=[...KALL].reverse().find(([key])=>kState(key)!=='u'&&CSH(key));if(!L)return '';const[key,h,k]=L,c=CSH(key),st=kState(key),u=!D._T&&st==='o'&&!s.done.includes(key)&&fUrl(key);
+ return `<section class="card cshc" id="cshc"><div class="csht"><span class="cshi">🎬</span><div><p class="small" style="margin:0">${st==='o'?'Casharka maanta · ':''}${esc(kName(h,k))}</p><h3>${esc(TITLE[key]||kName(h,k))}</h3></div></div>${cashHtml(c)}<div class="row" style="margin-top:10px">${u?`<a class="btn green" href="${u}" target="_blank" rel="noopener">📝 Buuxi foomka kulanka →</a>`:''}<button type="button" class="btn line" data-gok="${key}">📚 Casharrada kale</button></div></section>`}
+// Macallinka: foomka casharka ee kulan kasta (kView)
+function cashTHtml(key){const c=(D.cashar||{})[key]||{},kd=KD[key]||{},st=kState(key);
+ return `<section class="card cshT" id="cshT"><h3 class="h3i">🎬 Casharka kulankan</h3><p class="small" style="margin:0 0 10px">${st==='u'?`Ardaydu waxay arkayaan marka kulanku furmo: <b>${fmtDay(kd.fur)}</b> 5:00 subaxnimo.`:'Ardaydu hadda way arkayaan: bogga hore iyo Kulamada.'}</p>
+ <label class="cf"><span>🎬 Muuqaalka casharka <small>(YouTube ama Google Drive)</small></span><input id="cv" type="url" inputmode="url" placeholder="https://youtu.be/…  ama  https://drive.google.com/file/d/…" value="${esc(c.v||'')}"></label>
+ <div class="cf2"><label class="cf"><span>🔗 Magaca badhanka</span><input id="clt" maxlength="60" placeholder="Ku biir casharka tooska ah" value="${esc(c.lt||'')}"></label>
+ <label class="cf"><span>Linkiga badhanka <small>(Meet, Zoom, PDF, bog…)</small></span><input id="clu" type="url" inputmode="url" placeholder="https://meet.google.com/…" value="${esc(c.lu||'')}"></label></div>
+ <label class="cf"><span>⬇️ Faylka ardaydu dejisanayaan <small>(Drive, Docs, PDF)</small></span><input id="cd" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/…" value="${esc(c.d||'')}"></label>
+ <details class="cfh"><summary>Talooyin yar</summary><ul class="small"><li>YouTube: muuqaalka ka dhig <b>Unlisted</b> si aan dadka kale u helin.</li><li>Google Drive: <b>Share → Anyone with the link</b>, haddii kale ardaydu ma furi karaan.</li><li>YouTube lagama soo dejin karo. Haddii aad rabto in ardaydu dejistaan, muuqaalka Drive geli.</li><li>Cashar toos ah (live): linkiga Meet/Zoom geli badhanka.</li></ul></details>
+ <div class="row" style="align-items:center;margin-top:10px"><button type="button" class="btn gold" id="csv">Kaydi</button>${c.v||c.lu||c.d?'<button type="button" class="btn line" id="cdl">Tirtir</button>':''}<span class="small" id="ce" role="status"></span></div>
+ <div class="cpv" id="cpv"><p class="small" style="margin:12px 0 6px"><b>Sidan ayay ardaydu u arkayaan:</b></p><div id="cpvb">${cashHtml(CSH(key))||'<p class="small">—</p>'}</div></div></section>`}
+function bindCashT(key){const c=document.getElementById('cshT');if(!c)return;const g=id=>c.querySelector('#'+id),e=g('ce'),sv=g('csv');
+ const val=()=>({v:g('cv').value.trim(),lt:g('clt').value.trim(),lu:g('clu').value.trim(),d:g('cd').value.trim()});
+ const pv=()=>{const x=val();g('cpvb').innerHTML=cashHtml(x.v||x.lu||x.d?x:null)||'<p class="small">—</p>'};
+ c.querySelectorAll('input').forEach(i=>i.oninput=pv);
+ const save=async x=>{const bad=['v','lu','d'].filter(f=>x[f]&&!httpsU(x[f]));if(bad.length){e.textContent='Linkigu waa inuu ku bilaabmaa https://';return}
+  e.textContent='Waa la kaydinayaa…';sv.disabled=true;
+  try{const r=await api({action:'cashar',k:key,...x},60000);
+   if(r&&r.ok&&r.cashar){D.cashar=r.cashar;c.outerHTML=cashTHtml(key);bindCashT(key);const n=document.getElementById('ce');if(n)n.textContent='✓ Waa la kaydiyey'}
+   else{e.textContent=r&&r.ok?'Server-ka cusub (v20) weli lama gelin.':'Lama kaydin. Isku day mar kale.';sv.disabled=false}}
+  catch(z){e.textContent='Lama kaydin. Isku day mar kale.';sv.disabled=false}};
+ sv.onclick=()=>save(val());const dl=g('cdl');if(dl)dl.onclick=()=>{if(confirm('Ma tirtiraysaa casharka kulankan?'))save({v:'',lt:'',lu:'',d:''})}}
 // Ardayga: Kulamadayda (3 heer, 30 kulan)
 function sK30(s){if(!KH)KH=kHeerNow();const me=!D._T;
  const sst=key=>s.done.includes(key)?'d':kState(key)==='u'?'u':kState(key)==='o'?'o':'m';
  const cnt=h=>KALL.filter(c=>c[1]===h&&s.done.includes(c[0])).length+'/10';
- const tiles=KALL.filter(c=>c[1]===KH).map(([key,h,k])=>{const st=sst(key),kd=KD[key]||{},u=me&&st==='o'&&fUrl(key);
+ const tiles=KALL.filter(c=>c[1]===KH).map(([key,h,k])=>{const st=sst(key),kd=KD[key]||{},cs=st!=='u'&&CSH(key),u=me&&st==='o'&&!cs&&fUrl(key);
   const lab=st==='d'?'✓ La buuxiyay':st==='o'?'Buuxi maanta →':st==='m'?'✕ Lama buuxin':'Soo socda';
-  const inner=`<span class="kn"><b>K${k}</b><span class="ks">${lab}</span></span><span class="ktt">${kLockA(key)?'🔒 Qarsoon':esc(TITLE[key]||kName(h,k))}</span><span class="kd">📅 ${fmtDay(kd.fur)}</span>`;
+  const inner=`<span class="kn"><b>K${k}</b><span class="ks">${lab}</span>${cs?'<span class="kv" title="Cashar muuqaal ah">🎬</span>':''}</span><span class="ktt">${kLockA(key)?'🔒 Qarsoon':esc(TITLE[key]||kName(h,k))}</span><span class="kd">📅 ${fmtDay(kd.fur)}</span>`;
   return u?`<a class="kt o" href="${u}" target="_blank" rel="noopener">${inner}</a>`:`<button type="button" class="kt ${st}" data-sk="${key}" aria-pressed="${SK===key}">${inner}</button>`}).join('');
  let pan='';if(SK&&KD[SK]&&KD[SK].h===KH){const[h,k]=SK.split('·').map(Number),kd=KD[SK],st=sst(SK),A=(s.ans||[]).filter(a=>a[0]===SK);
-  pan=`<div class="kpan" id="kpan"><h4>${esc(kName(h,k))}</h4><p class="small" style="margin:0 0 10px">${kLockA(SK)?'🔒':esc(TITLE[SK]||'')} · ${fmtDay(kd.fur)}</p>${st==='u'?`<p class="small">Wuxuu furmayaa <b>${fmtDay(kd.fur)}</b> 5:00 subaxnimo.${kLockA(SK)?' Ciwaanka iyo mawduuca waxaad arki doontaa marka uu soo dhowaado.':''}</p>${kd.fariin&&!kLockA(SK)?`<blockquote class="hq">“${esc(kd.fariin)}”</blockquote>`:''}`:A.length?`<div class="qa">${A.map(a=>`<p class="q">${esc(a[1])}</p><p class="a">${esc(a[2])}</p>`).join('')}</div>`:st==='d'?'<p class="small">Waad buuxisay ✓. Jawaabahaagu waxay halkan ka muuqan doonaan dhowr daqiiqo kadib.</p>':'<p class="small">Kulankan weli lama buuxin. Haddii foomku xiran yahay, la hadal macallinka.</p>'}</div>`}
+  const cs=st!=='u'&&CSH(SK),fu=me&&st==='o'&&fUrl(SK);
+  pan=`<div class="kpan" id="kpan"><h4>${esc(kName(h,k))}</h4><p class="small" style="margin:0 0 10px">${kLockA(SK)?'🔒':esc(TITLE[SK]||'')} · ${fmtDay(kd.fur)}</p>${cs?cashHtml(cs):''}${fu?`<p style="margin:0 0 12px"><a class="btn green" href="${fu}" target="_blank" rel="noopener">📝 Buuxi foomka kulanka →</a></p>`:''}${st==='u'?`<p class="small">Wuxuu furmayaa <b>${fmtDay(kd.fur)}</b> 5:00 subaxnimo.${kLockA(SK)?' Ciwaanka iyo mawduuca waxaad arki doontaa marka uu soo dhowaado.':''}</p>${kd.fariin&&!kLockA(SK)?`<blockquote class="hq">“${esc(kd.fariin)}”</blockquote>`:''}`:A.length?`<div class="qa">${A.map(a=>`<p class="q">${esc(a[1])}</p><p class="a">${esc(a[2])}</p>`).join('')}</div>`:st==='d'?'<p class="small">Waad buuxisay ✓. Jawaabahaagu waxay halkan ka muuqan doonaan dhowr daqiiqo kadib.</p>':st==='o'?'':'<p class="small">Kulankan weli lama buuxin. Haddii foomku xiran yahay, la hadal macallinka.</p>'}</div>`}
  return `<section class="card k30" id="k30"><div class="k30h"><h3 class="h3i">📚 Kulamadayda</h3>${k30Tabs(cnt)}</div><p class="k30s">Riix kulan si aad u aragto jawaabahaaga kulankaas oo keliya.</p><div class="k30g">${tiles}</div>${pan}</section>`}
 function kulamadaHtml(s,cols){const done=s.done.length,tot=cols.length;
  return `${sK30(s)}${s.cab?`<section class="card"><h3>Koritaankayga</h3>${growth(s,D.meta.cabQ)}</section>`:''}${waCard(s)}${faqHtml()}
@@ -1189,7 +1246,7 @@ function student(keep){main.className='stu';if(SI>=D.students.length)SI=0;const 
  if(STAB==='chat'&&!D._T&&s.tl&&s.tl.length)localStorage.setItem(tlKey,s.tl[s.tl.length-1][0]);
  const sw=D.students.length>1?`<div class="seg">${D.students.map((x,j)=>`<button type="button" data-si="${j}" aria-pressed="${j===SI}">${nm(x.n)}</button>`).join('')}</div>`:'';
  const body=STAB==='hadaf'?hadafHtml(s)+strengthsHtml(s)+caqHtml(s)+sheekoHtml(s):STAB==='chat'?chatHtml(s)+(darbiCard(s,SI)||darbiEmpty()):STAB==='buug'?buugHtml(s):STAB==='kul'?kulamadaHtml(s,cols)
-  :(D._T?'':'<a class="jln" href="jadwal.html">📅 <span>Jadwalkayga sannadka</span>→</a>')+heroHtml(s,cols)+'<div class="inst" id="inst" hidden></div>'+(lastM?peekHtml(lastM,unread):'')+tjHtml(s)+journeyHtml(s,cols)+habitsHtml(s)+sheekoCta(s)+badgesHtml(s,cols);
+  :(D._T?'':'<a class="jln" href="jadwal.html">📅 <span>Jadwalkayga sannadka</span>→</a>')+heroHtml(s,cols)+'<div class="inst" id="inst" hidden></div>'+(lastM?peekHtml(lastM,unread):'')+cashHome(s)+tjHtml(s)+journeyHtml(s,cols)+habitsHtml(s)+sheekoCta(s)+badgesHtml(s,cols);
  main.innerHTML=(D._off?offBar():'')+sw+body+tabBar(unread&&STAB!=='chat');bindStudent(s);showInst();if(D._T)pvDecorate();if(!keep)window.scrollTo(0,0)}
 function goTab(t){STAB=t;HEDIT=false;if(!D._T)sessionStorage.setItem('stab',t);student()}
 // Kulan la buuxiyey oo aan weli ku jirin meta.cols (tusaale: hadda la furay) waa lagu daraa, si done/tot u saxnaado
@@ -1216,7 +1273,7 @@ function bindStudent(s){
  on('[data-tab]',b=>{goTab(b.dataset.tab);const g=b.dataset.goto&&document.getElementById(b.dataset.goto);if(g)g.scrollIntoView({block:'start'})});main.querySelectorAll('.peek').forEach(p=>p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goTab('chat')}});
  on('[data-go]',b=>{const g=b.dataset.go;if(g==='kul'){goTab('kul');return}const el=document.getElementById(g);if(el){const y=el.getBoundingClientRect().top+scrollY-(document.querySelector('nav')?.offsetHeight||60)-10;scrollTo({top:y,behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
  on('[data-si]',b=>{SI=+b.dataset.si;HEDIT=false;student()});
- on('[data-kh]',b=>{KH=+b.dataset.kh;SK=null;student(true)});on('[data-sk]',b=>{SK=SK===b.dataset.sk?null:b.dataset.sk;student(true);const pn=document.getElementById('kpan');if(pn&&SK)pn.scrollIntoView({behavior:'smooth',block:'nearest'})});
+ on('[data-kh]',b=>{KH=+b.dataset.kh;SK=null;student(true)});on('[data-gok]',b=>{const k=b.dataset.gok;SK=k;KH=+k.split('·')[0];goTab('kul');const pn=document.getElementById('kpan');if(pn)pn.scrollIntoView({block:'start'})});on('[data-sk]',b=>{SK=SK===b.dataset.sk?null:b.dataset.sk;student(true);const pn=document.getElementById('kpan');if(pn&&SK)pn.scrollIntoView({behavior:'smooth',block:'nearest'})});
  on('[data-hed]',()=>{if(D._T)return;HEDIT=true;STAB='hadaf';student(true);const c=document.getElementById('hcard');if(c)c.scrollIntoView({block:'start'})});
  on('[data-hgo]',()=>{if(D._T)return;STAB='hadaf';sessionStorage.setItem('stab','hadaf');HEDIT=true;student()});
  on('[data-hx]',()=>{HEDIT=false;student(true)});
