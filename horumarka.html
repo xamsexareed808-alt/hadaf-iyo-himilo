@@ -659,6 +659,23 @@ main.wide{padding-bottom:92px}}
 .lb i{font-style:normal;font-weight:800;font-size:20px}
 .jln{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--gold);color:var(--ink);font-weight:700;text-decoration:none}.jln span{flex:1}
 @media(min-width:640px){.lbg{grid-template-columns:1fr 1fr}}
+/* Akhriska + Tartanka */
+.akhc .csht{display:flex;gap:12px;align-items:center;margin:0 0 8px}.akhc h3{margin:2px 0 0}.akhc.hot{border:2px solid #c0392b}
+.akbk{margin:0 0 12px}.akk{margin:0;font-weight:700;font-size:14px;color:var(--goldtx)}.akr h2{font-size:27px;margin:4px 0 6px}.akr h3{margin:14px 0 8px}
+.aks{margin:0;color:var(--soft);font-style:italic}.akr p,.akrev p{font-size:17px;line-height:1.7;margin:0 0 12px;max-width:68ch}.akr p.akk{font-size:14px;margin:0}
+.akr ul,.akrev ul{list-style:none;padding:0;margin:0 0 12px}.akr li,.akrev ul li{border-left:4px solid var(--gold);padding:2px 0 2px 12px;margin:0 0 10px;font-size:17px;line-height:1.6}
+.akr .akar,.akrev .akar{text-align:center;font-size:21px;font-weight:700;line-height:1.8}.akv{text-align:center;font-weight:600}
+.akd{display:flex;gap:6px;margin:12px 0 0}.akd button{flex:1;height:24px;border:0;background:none;padding:9px 0;cursor:pointer}.akd button::before{content:"";display:block;height:6px;border-radius:9px;background:var(--line)}.akd button[aria-current=true]::before{background:var(--gold)}
+.aksrc{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.aksrc p{font-size:15px;color:var(--soft)}.akn{margin-top:14px}.akn .btn{flex:1;min-height:48px}
+.akf{display:block;border:0;padding:0;margin:0 0 16px}.akf>span,.akf legend{display:block;font-weight:700;margin:0 0 7px;padding:0}.akf textarea,.akf input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.5 Inter,Cairo,sans-serif;resize:vertical}
+.aknf .tjc.on{background:var(--sel);color:var(--selt);border-color:var(--sel)}.akok{color:var(--green);font-weight:700;margin:0 0 10px}
+.akst{background:var(--tint);border-radius:14px;padding:14px 16px;margin-top:14px}.akst ol{margin:8px 0;padding-left:22px}.akst li{margin:0 0 6px}.akst p{margin:10px 0 0;font-weight:600}
+.tarx{text-align:center}.tarx .h3i{justify-content:center}.tclk{display:block;font:700 46px/1.2 Lora,serif;font-variant-numeric:tabular-nums;margin:8px 0}.tclk small{font-size:22px;color:var(--soft)}.tclk.hot{color:var(--red)}.tclk.sm{font-size:26px;margin:0}
+.tarh{display:flex;justify-content:space-between;align-items:center}.tard{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px}.tard button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--soft);font-weight:700;font-size:13px;cursor:pointer;padding:0}.tard .d{background:var(--tint);color:var(--ink);border-color:var(--gold)}.tard [aria-current=true]{background:var(--sel);color:var(--selt);border-color:var(--sel)}
+.card .tarqq{font:700 20px/1.45 Inter,sans-serif;margin:0 0 4px}.taro{display:grid;gap:9px}.taro button{text-align:left;min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:11px 15px;font-weight:600;font-size:16.5px;cursor:pointer}.taro button[aria-pressed=true]{background:var(--sel);color:var(--selt);border-color:var(--sel)}
+.tarl{list-style:none;margin:0 0 12px;padding:0}.tarl li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}.tarl li>b{flex:none;width:32px;text-align:center}.tarl li>span{flex:1;font-weight:600}.tarl em{font-style:normal;font-weight:700;text-align:right}.tarl small{font-weight:400;color:var(--soft)}.tarl .me{background:var(--tint);border-radius:10px}
+.akrev>*:not(summary){margin-left:14px;margin-right:14px}.akrev ol{padding-left:22px}.akrev ol li{margin:0 0 12px}.akrev ol span,.akrev ol small{display:block}.akrev .ok{color:var(--green);font-weight:600}.akrev .no{color:var(--red)}.akrev h4{margin:14px 14px 6px}.aknx p{font-size:15.5px;margin:0 14px 10px;line-height:1.5}.aknx .btn{margin:0 14px 12px}.akh1{font-style:normal;font-size:13px;color:var(--red)}
+.tarl li>span{text-align:left}
 </style>
 </head>
 <body>
@@ -786,7 +803,7 @@ async function onUser(u){U=u;who();
  if(!u){DOOR=false;sessionStorage.removeItem('door');gate('Ku gal Gmail-kii aad ku diiwaangelisay. Waxaad arki doontaa kulamadaada, jawaabahaaga iyo koritaankaaga. Cid kale ma arki karto xogtaada.',true);main.insertAdjacentHTML('beforeend',faqHtml());return}
  if(!API){gate('Boggan dhowaan ayuu furmayaa. Mahadsanid samirkaaga!',false);return}
  await load()}
-async function api(b,ms){const t=await HHFB.user().getIdToken();const c=new AbortController(),tm=ms?setTimeout(()=>c.abort(),ms):0;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:t}),signal:c.signal});return await r.json()}finally{clearTimeout(tm)}}
+async function api(b,ms){const t=await HHFB.user().getIdToken();const c=new AbortController(),tm=ms?setTimeout(()=>c.abort(),ms):0;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:t}),signal:c.signal});const j=await r.json(),n=j&&(j.tr||j.ak||{}).now;if(n)TOFF=n-Date.now();return j}finally{clearTimeout(tm)}}
 let syncT=0;
 async function load(sync,quiet){if(!quiet)loading('Xogtaada ayaa la soo dejinayaa…');let N=null;
  if(sync){try{N=await api({action:'sync'},25000)}catch(e){N=null}if(!N||!N.ok)N=null}
@@ -1219,6 +1236,129 @@ function bindCashT(key){const c=document.getElementById('cshT');if(!c)return;con
   catch(z){e.textContent='Lama kaydin. Isku day mar kale.';sv.disabled=false}};
  sv.onclick=()=>save(val());const dl=g('cdl');if(dl)dl.onclick=()=>{if(confirm('Ma tirtiraysaa casharka kulankan?'))save({v:'',lt:'',lu:'',d:''})}}
 // Ardayga: Kulamadayda (3 heer, 30 kulan)
+/* ---- 📖 Akhriska (qoraal kooban + naftayda) iyo 🏆 Tartanka ----
+   Qoraalka iyo su'aalaha server-ka ayay ka yimaadaan (v21); halkan kuma qorna. */
+let TOFF=0,AKP=0,TQ=null,tarBusy=0,tarNext=0,tarTry=0,tarKey='',tarOp=0;
+const srv=()=>Date.now()+TOFF;
+const fmR=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/_(.+?)_/g,'<i>$1</i>');
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return d?`${d} maalmood ${h} saac`:h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const fmtTm=ms=>{const d=new Date(ms);return DAYS[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const sKey=s=>s.f+'|'+s.n;
+const akhBlk=B=>{let o='',ul='';B.forEach(([k,t])=>{if(k==='li'){ul+=`<li>${fmR(t)}</li>`;return}if(ul){o+=`<ul>${ul}</ul>`;ul=''}o+=k==='ar'?`<p class="ar akar" dir="rtl" lang="ar">${esc(t)}</p>`:k==='v'?`<p class="akv">${t.split('|').map(fmR).join('<br>')}</p>`:`<p>${fmR(t)}</p>`});return o+(ul?`<ul>${ul}</ul>`:'')};
+const tarOf=s=>s&&s.tr&&s.tr.tar||null;
+function tarPh(s){const t=tarOf(s),n=srv();return !t?'':n<t.a?'sug':n<t.z?'live':'dham'}
+function akhHome(s){const X=D.ak&&D.ak.on&&D.ak.x,p=tarPh(s);if(!X&&!p)return '';const pub=p==='dham'&&s.tr.top;
+ const l=p==='live'?(s.tr.sent?'✓ Jawaabahaaga waa la helay':'🔴 Tartanku hadda ayuu socdaa!'):p==='sug'?'🏆 Tartanku wuxuu bilaabmayaa '+fmtTm(tarOf(s).a):pub?'🏆 Natiijada tartanka waa la faafiyey':X?(s.an?'✓ Naftaada waad la hadashay':'Akhri, kadibna naftaada la hadal'):'🏆 Tartanku wuu dhammaaday';
+ return `<section class="card akhc${p==='live'&&!s.tr.sent?' hot':''}" id="akhc"><div class="csht"><span class="cshi">📖</span><div><p class="small" style="margin:0">Akhriska</p><h3>${esc(X?X.t:'Tartanka')}</h3></div></div><p class="small" style="margin:0 0 10px;font-weight:700">${l}</p><button type="button" class="btn ${p==='live'&&!s.tr.sent?'red':'gold'}" data-tab="akh">${p==='live'&&!s.tr.sent?'Gal tartanka →':X?'Fur akhriska →':'Fur →'}</button></section>`}
+function akhHtml(s){const X=D.ak&&D.ak.on&&D.ak.x,pv=!!D._T,bk=`<button type="button" class="bkb akbk" data-tab="home"><span class="bki">${I('chev',18)}</span>Bogga</button>`;
+ if(tarOn(s))return `<div id="tarC">${tarHtml(s)}</div>`;
+ let r='';
+ if(X){const n=X.parts.length;AKP=Math.max(0,Math.min(n-1,AKP));const P=X.parts[AKP],last=AKP===n-1;
+  r=`<section class="card akr" id="akr"><p class="akk">Akhriska ${AKP+1} / ${n}</p><h2>${esc(X.t)}</h2>${AKP?'':`<p class="aks">${esc(X.sub)}</p>`}<div class="akd">${X.parts.map((p,i)=>`<button type="button" data-akp="${i}" aria-label="Akhriska ${i+1}: ${esc(p.t)}" aria-current="${i===AKP}"></button>`).join('')}</div><h3>${esc(P.t)}</h3>${akhBlk(P.b)}${last?`<div class="aksrc">${akhBlk(X.src)}</div>`:''}<div class="row akn">${AKP?`<button type="button" class="btn line" data-akp="${AKP-1}">← Hore</button>`:''}${last?`<button type="button" class="btn gold" data-akn>Naftaada la hadal ↓</button>`:`<button type="button" class="btn gold" data-akp="${AKP+1}">Xiga →</button>`}</div></section>`+naftaHtml(s,X,pv)}
+ return bk+`<div id="tarC">${tarHtml(s)}</div>`+r+(X||tarOf(s)?'':'<p class="empty">Weli qoraal lama furin.</p>')}
+const nfK=s=>'nfd:'+D.ak.x.id+':'+sKey(s);
+function nfVal(s){let d=null;try{d=JSON.parse(localStorage.getItem(nfK(s))||'null')}catch(e){}return Array.isArray(d)?d:(s.an&&s.an.v)||[]}
+function naftaHtml(s,X,pv){const V=pv?[]:nfVal(s),L=String(V[0]||'').split(' | ');
+ return `<section class="card aknf" id="aknf"><h3 class="h3i">🪞 Aniga iyo naftayda</h3><p class="small" style="margin:0 0 10px">Marka aad akhriska dhammayso ka jawaab. Macallinka keliya ayaa arka. Tartanka kuma jirto, dhibcona ma leh.</p>${s.an?`<p class="akok">✓ Waad dirtay · ${fmtD(s.an.t)}. Waad beddeli kartaa.</p>`:''}
+ ${X.nafta.map((q,i)=>i===0?`<fieldset class="akf"><legend>1. ${esc(q)}</legend><div class="tj-c">${X.list.map(c=>`<button type="button" class="tjc${L.includes(c)?' on':''}" data-nfc="${esc(c)}" aria-pressed="${L.includes(c)}">${esc(c)}</button>`).join('')}</div></fieldset>`:i===X.nafta.length-1?`<fieldset class="akf"><legend>${i+1}. ${esc(q.replace(/\s*\(Haa \/ Maya\)/,''))}</legend><div class="tj-c">${['Haa','Maya'].map(c=>`<button type="button" class="tjc${V[i]===c?' on':''}" data-nfy="${c}" aria-pressed="${V[i]===c}">${c}</button>`).join('')}</div></fieldset>`:`<label class="akf"><span>${i+1}. ${esc(q)}</span><textarea data-nft="${i}" maxlength="800" rows="2">${esc(V[i]||'')}</textarea></label>`).join('')}
+ <button type="button" class="btn gold" id="nfs">${s.an?'Kaydi isbeddelka':'Dir macallinka'}</button><p class="err" id="nfe" role="status"></p>
+ <div class="akst"><b>👣 Sidee baan u maareeyaa? 3 tallaabo</b><ol>${X.steps.map(x=>`<li>${fmR(x)}</li>`).join('')}</ol><p>${esc(X.help)}</p></div></section>`}
+function bindAkh(s){const c=main;
+ c.querySelectorAll('[data-akp]').forEach(b=>b.onclick=()=>{AKP=+b.dataset.akp;student(true);const e=document.getElementById('akr');if(e)e.scrollIntoView({block:'start'})});
+ const go=c.querySelector('[data-akn]');if(go)go.onclick=()=>document.getElementById('aknf').scrollIntoView({behavior:'smooth',block:'start'});
+ const F=document.getElementById('aknf');bindTar(s);if(!F||D._T)return;
+ const val=()=>{const v=D.ak.x.nafta.map(()=>'');v[0]=[...F.querySelectorAll('[data-nfc].on')].map(b=>b.dataset.nfc).join(' | ');F.querySelectorAll('[data-nft]').forEach(t=>v[+t.dataset.nft]=t.value.trim());const y=F.querySelector('[data-nfy].on');v[v.length-1]=y?y.dataset.nfy:'';return v};
+ const keep=()=>{try{localStorage.setItem(nfK(s),JSON.stringify(val()))}catch(e){}};
+ const set=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};
+ F.querySelectorAll('[data-nfc]').forEach(b=>b.onclick=()=>{set(b,!b.classList.contains('on'));keep()});
+ F.querySelectorAll('[data-nfy]').forEach(b=>b.onclick=()=>{F.querySelectorAll('[data-nfy]').forEach(x=>set(x,x===b));keep()});
+ F.querySelectorAll('[data-nft]').forEach(t=>t.oninput=keep);
+ const S=F.querySelector('#nfs'),E=F.querySelector('#nfe');S.onclick=async()=>{const v=val();if(!v.some(Boolean)){E.textContent='Ugu yaraan hal su\'aal ka jawaab.';return}S.disabled=true;E.textContent='Waa la dirayaa…';
+  try{const r=await api({action:'nafta',i:SI,v},60000);if(!r||!r.ok)throw 0;try{localStorage.removeItem(nfK(s))}catch(e){}D=r;cacheSave();student(true);toast('✓ Waa la diray. Mahadsanid!')}catch(e){S.disabled=false;E.textContent='Lama dirin. Qoraalkaagu wuu kaydsan yahay; isku day mar kale.'}}}
+/* Tartanka: ardayga */
+const tqK=(n,s)=>'tq:'+n+':'+sKey(s);
+const seedR=str=>{let h=2166136261;for(const c of str){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return ()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}};
+const shuf=(n,r)=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tarOn=s=>!D._T&&tarPh(s)==='live'&&!s.tr.sent&&!!TQ&&TQ.n===tarOf(s).n&&TQ.key===sKey(s);
+function tarHtml(s){const t=tarOf(s),p=tarPh(s);if(!t)return '';
+ if(p==='sug')return `<section class="card tarx"><h3 class="h3i">🏆 Tartanka</h3><p class="small" style="margin:0">Wuxuu bilaabmayaa ${fmtTm(t.a)}</p><b class="tclk" id="tclk" role="timer">${mmss(t.a-srv())}</b><p style="margin:0">${t.q} su'aalood · ${Math.round((t.z-t.a)/6e4)} daqiiqo. Boggan ku sii jir: su'aaluhu iskood ayay u furmayaan, waqtigu markuu dhammaadona iskood ayay u dirmayaan.</p></section>`;
+ if(p==='live'){if(s.tr.sent)return `<section class="card tarx"><h3 class="h3i">✓ Jawaabahaaga waa la helay</h3><p class="small" style="margin:0">Tartanku wuxuu dhammaanayaa:</p><b class="tclk" id="tclk" role="timer">${mmss(t.z-srv())}</b><p style="margin:0">Dhibcahaaga waxaad arki doontaa marka waqtigu dhammaado.</p></section>`;
+  if(!tarOn(s))return `<section class="card tarx"><h3 class="h3i">🔴 Tartanku wuu socdaa</h3><b class="tclk" id="tclk" role="timer">${mmss(t.z-srv())}</b>${D._T?'':tarBusy||!tarTry?'<div class="spin"></div><p style="margin:0">Su\'aalaha ayaa la soo dejinayaa…</p>':'<p style="margin:0">Internet-ku wuu gaabinayaa. Mar kale ayaa la isku dayayaa…</p>'}</section>`;
+  const j=TQ.ix,q=TQ.ord[j],Q=TQ.qs[q],n=TQ.qs.length,dn=TQ.v.filter(x=>x!=null).length;
+  return `<section class="card tarq"><div class="tarh"><span class="akk">Su'aasha ${j+1} / ${n}</span><b class="tclk sm" id="tclk" role="timer">${mmss(t.z-srv())}</b></div><div class="tard">${TQ.ord.map((x,i)=>`<button type="button" data-tqi="${i}" class="${TQ.v[x]!=null?'d':''}" aria-label="Su'aasha ${i+1}${TQ.v[x]!=null?', waa laga jawaabay':''}" aria-current="${i===j}">${i+1}</button>`).join('')}</div><h3 class="tarqq">${esc(Q[0])}</h3><p class="small" style="margin:0 0 8px">${Q[2]>1?Q[2]+' dhibcood':'1 dhibic'}</p><div class="taro">${TQ.op[q].map(o=>`<button type="button" data-tqo="${o}" aria-pressed="${TQ.v[q]===o}">${esc(Q[1][o])}</button>`).join('')}</div>
+  <div class="row akn">${j?'<button type="button" class="btn line" data-tqs="-1">← Hore</button>':''}${j<n-1?'<button type="button" class="btn gold" data-tqs="1">Xigta →</button>':''}${j===n-1||dn===n?`<button type="button" class="btn green" id="tqd" ${tarBusy?'disabled':''}>Dir jawaabaha (${dn}/${n})</button>`:''}</div><p class="err" id="tqe" role="status"></p></section>`}
+ const r=s.tr,m=r.me;
+ return `<section class="card tarx"><h3 class="h3i">🏆 Tartanku wuu dhammaaday</h3>${m?`<b class="tclk">${m.s}<small> / ${r.max}</small></b><p style="margin:0">Dhibcahaaga${m.d?` · darajada <b>${m.d}</b> ee ${m.of} arday`:''}</p>`:TQ&&TQ.n===t.n&&TQ.key===sKey(s)&&!r.sent?'<div class="spin"></div><p style="margin:0">Jawaabahaaga ayaa la dirayaa. Bogga ha xirin…</p>':r.sent?'<p style="margin:0">Jawaabahaaga waa la helay. Dhibcahaaga ayaa la xisaabinayaa…</p>':'<p style="margin:0">Tartankan kama qayb gelin. Kan xiga ku soo biir!</p>'}${r.top?'':'<p class="small" style="margin:8px 0 0">Kaalmaha macallinka ayaa faafin doona.</p>'}</section>
+ ${r.top?`<section class="card"><h3 class="h3i">🥇 10-ka ugu sarreeya</h3>${topHtml(r.top,r.max)}${clsHtml(r.cls)}</section>`:''}${r.rev?`<section class="card"><details class="akrev"><summary>Jawaabaha saxda ah</summary><ol>${r.rev.map(x=>`<li><b>${esc(x[0])}</b><span class="ok">✓ ${esc(x[1])}</span>${x[2]&&!x[3]?`<span class="no">Adigu: ${esc(x[2])}</span>`:!x[2]&&m?'<span class="no">Kama jawaabin</span>':''}</li>`).join('')}</ol></details></section>`:''}`}
+const topHtml=(T,mx)=>`<ol class="tarl">${T.map(x=>`<li class="${x[4]?'me':''}"><b>${['🥇','🥈','🥉'][x[0]-1]||x[0]}</b><span>${nm(x[1])} <small class="ar" dir="rtl">${esc(x[2])}</small></span><em>${x[3]}${mx?'/'+mx:''}</em></li>`).join('')}</ol>`;
+const clsHtml=C=>C&&C.length>1?`<p class="tj-l">Tartanka fasallada (celceliska dhibcaha)</p><ol class="tarl">${C.map((c,i)=>`<li><b>${i+1}</b><span class="ar" dir="auto">${esc(c[0])}</span><em>${c[1]} <small>· ${c[2]} arday</small></em></li>`).join('')}</ol>`:'';
+function tarRe(){if(!D||D.role!=='arday')return;const s=D.students[SI],c=document.getElementById('tarC');if(!c||STAB!=='akh')return;if(tarOn(s)!==!!c.querySelector('.tarq')||tarOn(s)&&document.getElementById('akr')){student(true);window.scrollTo(0,0);return}c.innerHTML=tarHtml(s);bindTar(s)}
+function tqKeep(s){try{localStorage.setItem(tqK(TQ.n,s),JSON.stringify(TQ.v))}catch(e){}}
+function tqMake(s,qs){const t=tarOf(s),r=seedR(sKey(s)+'#'+t.n);let v=null;try{v=JSON.parse(localStorage.getItem(tqK(t.n,s))||'null')}catch(e){}
+ TQ={n:t.n,key:sKey(s),z:t.z,qs,ord:shuf(qs.length,r),op:qs.map(q=>shuf(q[1].length,r)),ix:0,v:Array.isArray(v)&&v.length===qs.length?v:qs.map(()=>null)}}
+function bindTar(s){const c=document.getElementById('tarC');if(!c||D._T||!TQ)return;
+ c.querySelectorAll('[data-tqi]').forEach(b=>b.onclick=()=>{TQ.ix=+b.dataset.tqi;tarRe()});
+ c.querySelectorAll('[data-tqs]').forEach(b=>b.onclick=()=>{TQ.ix+=+b.dataset.tqs;tarRe()});
+ c.querySelectorAll('[data-tqo]').forEach(b=>b.onclick=()=>{if(srv()>=TQ.z)return;TQ.v[TQ.ord[TQ.ix]]=+b.dataset.tqo;tqKeep(s);tarRe()});
+ const d=c.querySelector('#tqd');if(d)d.onclick=()=>{const k=TQ.v.filter(x=>x==null).length;if(k&&!confirm(k+" su'aalood kama jawaabin. Ma dirtaa?"))return;d.disabled=true;c.querySelector('#tqe').textContent='Waa la dirayaa…';tarSend(s)}}
+async function tarSend(s){if(tarBusy||!TQ)return;tarBusy=1;const Z=TQ,i=SI,put=r=>{if(D&&D.students&&D.students[i])D.students[i].tr=r.tr};let ok=0,no=0;
+ try{const r=await api({action:'tar_j',i,n:Z.n,v:Z.v},25000);if(r&&r.ok&&r.tr){ok=1;put(r)}else if(r&&r.err==='tar'){no=1;if(r.tr)put(r)}}catch(e){}
+ tarBusy=0;
+ if(ok||no){if(ok)toast('✓ Jawaabahaaga waa la helay');TQ=null;try{localStorage.removeItem(tqK(Z.n,s))}catch(e){}tarNext=Date.now()+(srv()>=Z.z?4000+Math.random()*8000:15000);tarRe()}
+ else{tarNext=Date.now()+1500+Math.random()*3000;const e=document.getElementById('tqe');if(e)e.textContent='Internet-ku wuu gaabinayaa. Mar kale ayaa la dirayaa…';Z.snd=1}}
+async function tarPoll(s){if(tarBusy)return;tarBusy=1;const i=SI;let r=null;try{r=await api({action:'tar_q',i},20000)}catch(e){}tarBusy=0;tarTry++;s=D&&D.students&&D.students[i];if(!s||D.role!=='arday')return;
+ if(r&&r.ok&&r.tr){const was=JSON.stringify([tarPh(s),s.tr&&s.tr.sent,s.tr&&s.tr.me,!!(s.tr&&s.tr.top),tarOf(s)]);s.tr=r.tr;tarTry=1;if(r.qs&&(!TQ||TQ.n!==r.tr.tar.n||TQ.key!==sKey(s)))tqMake(s,r.qs);
+  const p=tarPh(s),need=p==='live'&&!s.tr.sent&&!tarOn(s)||p==='dham'&&s.tr.sent&&!s.tr.me;tarNext=Date.now()+(need?3000+Math.random()*4000:p==='dham'&&!s.tr.top?45000:p==='dham'?3e5:30000);
+  if(was!==JSON.stringify([tarPh(s),s.tr.sent,s.tr.me,!!s.tr.top,tarOf(s)])||tarOn(s)){if(p==='dham'&&s.tr.top&&s.tr.me&&s.tr.me.d<=3&&!was.includes('true,{'))confetti(true);tarRe()}}
+ else{tarNext=Date.now()+(tarPh(s)==='live'?1200+Math.random()*3000:30000);tarRe()}}
+// Hal saacad oo keliya: tirinta, furista, dirista waqtigu markuu dhammaado
+let tarP0='',akhT0=0;
+setInterval(()=>{if(!D||!U||D._T)return;const c=document.getElementById('tclk');
+ if(D.role==='macallin'){if(D.ak)tarTickT(c);return}
+ if(D.role!=='arday'||D._off||!('tr' in (D.students[SI]||{})))return;const s=D.students[SI],t=tarOf(s),p=tarPh(s),k=(t?t.n:0)+p+SI,now=Date.now();
+ if(t&&c&&(p==='sug'||p==='live')){const l=(p==='sug'?t.a:t.z)-srv();c.textContent=mmss(l);c.classList.toggle('hot',p==='live'&&l<60000)}
+ if(k!==tarP0){const f=tarP0;tarP0=k;if(f&&f!==k){if(p==='live'){tarTry=0;tarNext=now+Math.random()*1500;if(STAB!=='akh'&&DOOR&&s.wa){const ae=document.activeElement;if(!HEDIT&&!(ae&&/TEXTAREA|INPUT/.test(ae.tagName)&&ae.value))student(true)}}if(p==='dham')tarNext=now+Math.random()*6000;tarRe()}}
+ if(tarBusy||now<tarNext||document.hidden&&p!=='dham')return;
+ // Waqtigu wuu dhammaaday (ama dirid hore way fashilantay): jawaabaha kaydsan dir
+ if(t&&!s.tr.sent&&!TQ&&p==='dham'&&srv()<t.z+110000){let v=null;try{v=JSON.parse(localStorage.getItem(tqK(t.n,s))||'null')}catch(e){}if(Array.isArray(v))TQ={n:t.n,key:sKey(s),z:t.z,qs:v,ord:[],op:[],ix:0,v}}
+ if(TQ&&t&&TQ.n===t.n&&TQ.key===sKey(s)&&!s.tr.sent&&(p==='dham'||TQ.snd)){if(srv()<t.z+115000){tarSend(s);return}TQ=null;tarRe()}
+ if(tarOn(s))return;
+ const near=t&&p==='sug'&&t.a-srv()<36e5;
+ if(STAB==='akh'&&(p!=='sug'||near))tarPoll(s)},500);
+/* Tartanka iyo Akhriska: macallinka */
+let TARF={min:8,q:15,at:''},akhNF=0;
+const akhNm=a=>{const p=a.split('|');return p.slice(1).join('|')};
+function akhTHtml(base){const A=D.ak;if(!A)return `<section class="card" id="akhT"><h3 class="h3i">📖 Akhriska iyo Tartanka</h3><p class="small" style="margin:0">Server-ka cusub (v21) weli lama gelin.</p></section>`;
+ const X=A.x,t=A.tar,n=srv(),p=!t?'':n<t.a?'sug':n<t.z?'live':'dham',inC=a=>cls==='all'||a.split('|')[0]===cls,NF=A.nf.filter(x=>inC(x.a)).sort((a,b)=>(b.v[7]==='Haa')-(a.v[7]==='Haa')||b.t.localeCompare(a.t)),R=A.rows.filter(x=>inC(x.a)),cc={};NF.forEach(x=>x.v[0].split(' | ').filter(Boolean).forEach(c=>cc[c]=(cc[c]||0)+1));
+ const busy=p==='sug'||p==='live',sg=(k,L,v,u)=>`<div class="seg">${L.map(x=>`<button type="button" data-tf="${k}:${x}" aria-pressed="${v===x}">${x} ${u}</button>`).join('')}</div>`;
+ return `<section class="card akhT" id="akhT"><h3 class="h3i">📖 ${esc(X.t)}</h3><p class="small" style="margin:0 0 10px">${A.on?'✅ Ardaydu hadda way akhrin karaan.':'🔒 Ardaydu weli ma arkaan. Marka hore adigu eeg, kadibna u fur.'}</p><div class="row" style="margin-bottom:10px"><button type="button" class="btn ${A.on?'line':'gold'}" data-ako="${A.on?0:1}">${A.on?'Ardayda ka xir':'Ardayda u fur'}</button></div>
+ <details class="akrev"><summary>Eeg qoraalka oo dhan</summary>${X.parts.map(q=>`<h4>${esc(q.t)}</h4>${akhBlk(q.b)}`).join('')}<div class="aksrc">${akhBlk(X.src)}</div></details>
+ <details class="akrev" data-akd ${akhNF?'open':''}><summary>🪞 Naftayda: ${NF.length} arday ayaa ka jawaabay</summary>${NF.length?`<div class="tags" style="margin:6px 0 10px">${Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([c,k])=>`<em class="a">${esc(c)} · ${k}</em>`).join('')}</div>${NF.map(x=>`<details class="aknx"><summary>${nm(akhNm(x.a))}${x.v[7]==='Haa'?' <em class="akh1">🤝 Wuxuu rabaa inaad la hadasho</em>':''}</summary>${X.nafta.map((q,i)=>x.v[i]?`<p><small>${esc(q)}</small><br>${esc(x.v[i])}</p>`:'').join('')}<button type="button" class="btn line sm" data-aks="${esc(x.a)}">💬 Fur ardayga</button></details>`).join('')}`:'<p class="small">Weli cidna ma jawaabin.</p>'}</details>
+ <h3 class="h3i" style="margin-top:16px">🏆 Tartanka</h3>${busy?`<p style="margin:0">${p==='sug'?'Wuxuu bilaabmayaa '+fmtTm(t.a):'🔴 Wuu socdaa'} · ${t.q} su'aalood · ${Math.round((t.z-t.a)/6e4)} daqiiqo</p><b class="tclk" id="tclk" role="timer">${mmss((p==='sug'?t.a:t.z)-n)}</b>${p==='live'?`<p style="margin:0 0 10px"><b>${A.rows.length}</b> arday ayaa hore u diray jawaabaha.</p>`:''}<div class="row">${p==='sug'?'<button type="button" class="btn gold" data-tcp>📋 Koobiyee fariinta ardayda</button>':''}<button type="button" class="btn line" data-tx>${p==='sug'?'Jooji qorshaha':'Hadda xir'}</button></div>`
+  :`${p==='dham'?`<p class="small" style="margin:0 0 8px">Tartankii ${fmtTm(t.a)} · ${A.rows.length} arday ayaa ka qayb galay${n<t.z+120000?' · jawaabaha u dambeeya ayaa weli soo dhacaya':''}</p>${R.length?`<ol class="tarl">${R.map(x=>`<li><b>${['🥇','🥈','🥉'][x.d-1]||x.d}</b><span>${nm(akhNm(x.a))} <small class="ar" dir="rtl">${esc(x.a.split('|')[0])}</small></span><em>${x.s}/${A.max} <small>· fikir ${x.f} · ${mmss(x.sec*1000)}</small></em></li>`).join('')}</ol>`:''}${clsHtml(akhCls(A.rows))}<div class="row" style="margin:10px 0"><button type="button" class="btn ${t.pub?'line':'gold'}" data-tp="${t.pub?0:1}" ${!A.rows.length||n<t.z+120000&&!t.pub?'disabled':''}>${t.pub?'Natiijada qari':'📣 Natiijada ardayda u faafi'}</button></div><p class="small" style="margin:0 0 14px">${t.pub?'✅ Ardaydu waxay arkaan 10-ka ugu sarreeya, fasallada, jawaabaha saxda ah iyo darajadooda gaarka ah.':n<t.z+120000?'Faafinta waxay furmaysaa 2 daqiiqo kadib dhammaadka, si jawaabaha oo dhan u soo gaadhaan.':'Marka aad faafiso, ardaydu waxay arkayaan 10-ka ugu sarreeya. Ardayga hooseeya kaligiis ayaa darajadiisa arka.'}</p>`:''}
+  <details class="akrev" ${p?'':'open'}><summary>${p?'Tartan cusub':'Fur tartanka'}</summary><p class="tj-l">Waqtiga</p>${sg('min',[5,8,10],TARF.min,'daqiiqo')}<p class="tj-l">Su'aalaha</p>${sg('q',[15,20],TARF.q,"su'aalood")}<div class="row"><button type="button" class="btn gold" data-tgo="0">▶ Hadda fur</button></div><p class="small" style="margin:6px 0 12px">Ardaydu waxay helayaan 2 daqiiqo oo ay ku soo galaan, kadibna dhammaan hal mar ayay u bilaabanayaan.</p><label class="akf"><span>Ama dooro maalin iyo saacad</span><input type="datetime-local" id="tat" value="${esc(TARF.at)}"></label><button type="button" class="btn line" data-tgo="1">🗓 Qorshee</button>${p?"<p class=\"small\">Su'aaluhu waa isku mid. Tartankii hore Sheet-ka ayuu ku kaydsan yahay.</p>":''}</details>`}
+ <details class="akrev"><summary>Su'aalaha iyo jawaabaha (adiga keliya)</summary><ol>${A.su.map((x,i)=>`<li><b>${esc(x[0])}</b><span class="ok">✓ ${esc(x[1][x[2]])}</span><small>${x[3]} dhibic${i>14?' · kayd':''}</small></li>`).join('')}</ol></details><p class="err" id="akE" role="status"></p></section>`}
+function akhCls(R){const m={};R.forEach(x=>{const f=x.a.split('|')[0],c=m[f]=m[f]||[0,0];c[0]+=x.s;c[1]++});return Object.keys(m).map(f=>[f,Math.round(10*m[f][0]/m[f][1])/10,m[f][1]]).sort((a,b)=>b[1]-a[1])}
+const tarMsg=t=>`Assalaamu calaykum ardayda sharafta leh.\nTartanka akhriska "${D.ak.x.t}" wuxuu bilaabmayaa ${fmtTm(t.a)}. Waa ${t.q} su'aalood iyo ${Math.round((t.z-t.a)/6e4)} daqiiqo, dhammaanteenna hal mar ayaan wada galaynaa.\n\n1) Marka hore akhri qoraalka.\n2) Horumarkayga fur 5 daqiiqo ka hor, kadibna riix Akhriska.\n\n${location.origin+location.pathname}`;
+function akhTRe(){const c=document.getElementById('akhT');if(!c)return;const op=[...c.querySelectorAll('details')].map(d=>d.open),x=document.createElement('div');x.innerHTML=akhTHtml(LASTB);const N=x.firstElementChild,nd=[...N.querySelectorAll('details')];if(nd.length===op.length)nd.forEach((d,i)=>d.open=op[i]);c.replaceWith(N);bindAkhT()}
+async function akhAct(b,ok){const c=document.getElementById('akhT'),e=c.querySelector('#akE');tarOp=1;c.querySelectorAll('.btn').forEach(x=>x.disabled=true);e.textContent='Waa la kaydinayaa…';let r=null;try{r=await api(b,60000)}catch(x){}tarOp=0;
+ if(r&&r.ok&&r.ak){D.ak=r.ak;akhTRe();if(ok)toast(ok)}else{akhTRe();const z=document.getElementById('akE');if(z)z.textContent='Lama kaydin. Isku day mar kale.'}}
+function bindAkhT(){const c=document.getElementById('akhT');if(!c||!D.ak)return;const on=(q,f)=>c.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b));
+ on('[data-ako]',b=>{const v=+b.dataset.ako;akhAct({action:'ak_fur',on:v},v?'✓ Ardaydu hadda way akhrin karaan':'Waa la xiray')});
+ on('[data-tf]',b=>{const[k,v]=b.dataset.tf.split(':');TARF[k]=+v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ const at=c.querySelector('#tat');if(at)at.oninput=()=>{TARF.at=at.value};
+ on('[data-tgo]',b=>{let a=0;if(b.dataset.tgo==='1'){a=new Date(TARF.at).getTime();if(!a||a<srv()+60000){c.querySelector('#akE').textContent='Dooro waqti soo socda.';if(at)at.focus();return}}
+  if(!confirm(a?`Tartanka ma u qorsheynaa ${fmtTm(a)}? (${TARF.min} daqiiqo, ${TARF.q} su'aalood)`:`Tartanku 2 daqiiqo kadib ayuu u bilaabmayaa ardayda oo dhan (${TARF.min} daqiiqo, ${TARF.q} su'aalood). Ma furnaa?`))return;akhAct({action:'tar_fur',a,min:TARF.min,q:TARF.q},'🏆 Tartanka waa la dejiyay')});
+ on('[data-tx]',()=>{if(confirm('Ma hubtaa inaad joojiso?'))akhAct({action:'tar_xir'},'Waa la joojiyay')});
+ on('[data-tp]',b=>akhAct({action:'tar_pub',on:+b.dataset.tp},+b.dataset.tp?'📣 Natiijada waa la faafiyey':'Waa la qariyey'));
+ on('[data-tcp]',b=>cpy(tarMsg(D.ak.tar),b));
+ on('[data-aks]',b=>{const j=D.students.findIndex(x=>sKey(x)===b.dataset.aks);if(j>=0)tDetail(j)});
+ const d=c.querySelector('[data-akd]');if(d)d.ontoggle=()=>{akhNF=d.open?1:0}}
+let tarTP='';
+function tarTickT(c){const A=D.ak,t=A.tar,n=srv(),p=!t?'':n<t.a?'sug':n<t.z?'live':n<t.z+120000?'grc':'dham';if(!document.getElementById('akhT'))return;
+ if(c&&t&&(p==='sug'||p==='live'))c.textContent=mmss((p==='sug'?t.a:t.z)-n);
+ if(p!==tarTP){const f=tarTP;tarTP=p;if(f&&!tarOp)akhTRe();if(p==='dham'||p==='grc')tarNext=0}
+ if((p==='live'||p==='grc'||p==='dham'&&tarNext===0)&&!tarBusy&&!tarOp&&!document.hidden&&Date.now()>=tarNext){tarBusy=1;tarNext=Date.now()+12000;api({action:'tar_st'},20000).then(r=>{if(r&&r.ok&&r.ak&&D&&D.role==='macallin'&&!tarOp){D.ak=r.ak;const ae=document.activeElement;if(!(ae&&ae.id==='tat'))akhTRe()}}).catch(()=>0).finally(()=>{tarBusy=0})}}
 function sK30(s){if(!KH)KH=kHeerNow();const me=!D._T;
  const sst=key=>s.done.includes(key)?'d':kState(key)==='u'?'u':kState(key)==='o'?'o':'m';
  const cnt=h=>KALL.filter(c=>c[1]===h&&s.done.includes(c[0])).length+'/10';
@@ -1249,8 +1389,8 @@ function student(keep){main.className='stu';if(SI>=D.students.length)SI=0;const 
  const tlKey='tls:'+s.f+'|'+s.n,lastM=[...(s.tl||[])].reverse().find(m=>m[1]!=='arday'),unread=!D._T&&!!lastM&&lastM[0]>(localStorage.getItem(tlKey)||'');
  if(STAB==='chat'&&!D._T&&s.tl&&s.tl.length)localStorage.setItem(tlKey,s.tl[s.tl.length-1][0]);
  const sw=D.students.length>1?`<div class="seg">${D.students.map((x,j)=>`<button type="button" data-si="${j}" aria-pressed="${j===SI}">${nm(x.n)}</button>`).join('')}</div>`:'';
- const body=STAB==='hadaf'?hadafHtml(s)+strengthsHtml(s)+caqHtml(s)+sheekoHtml(s):STAB==='chat'?chatHtml(s)+(darbiCard(s,SI)||darbiEmpty()):STAB==='buug'?buugHtml(s):STAB==='kul'?kulamadaHtml(s,cols)
-  :(D._T?'':'<a class="jln" href="jadwal.html">📅 <span>Jadwalkayga sannadka</span>→</a>')+heroHtml(s,cols)+'<div class="inst" id="inst" hidden></div>'+(lastM?peekHtml(lastM,unread):'')+cashHome(s)+tjHtml(s)+journeyHtml(s,cols)+habitsHtml(s)+sheekoCta(s)+badgesHtml(s,cols);
+ const body=STAB==='hadaf'?hadafHtml(s)+strengthsHtml(s)+caqHtml(s)+sheekoHtml(s):STAB==='chat'?chatHtml(s)+(darbiCard(s,SI)||darbiEmpty()):STAB==='buug'?buugHtml(s):STAB==='kul'?kulamadaHtml(s,cols):STAB==='akh'?akhHtml(s)
+  :(D._T?'':'<a class="jln" href="jadwal.html">📅 <span>Jadwalkayga sannadka</span>→</a>')+heroHtml(s,cols)+'<div class="inst" id="inst" hidden></div>'+(lastM?peekHtml(lastM,unread):'')+akhHome(s)+cashHome(s)+tjHtml(s)+journeyHtml(s,cols)+habitsHtml(s)+sheekoCta(s)+badgesHtml(s,cols);
  main.innerHTML=(D._off?offBar():'')+sw+body+tabBar(unread&&STAB!=='chat');bindStudent(s);showInst();if(D._T)pvDecorate();if(!keep)window.scrollTo(0,0)}
 function goTab(t){STAB=t;HEDIT=false;if(!D._T)sessionStorage.setItem('stab',t);student()}
 // Kulan la buuxiyey oo aan weli ku jirin meta.cols (tusaale: hadda la furay) waa lagu daraa, si done/tot u saxnaado
@@ -1273,7 +1413,7 @@ async function saveHadaf(b){const w=document.getElementById('hedit'),er=w.queryS
  if(!h){er.textContent='Fadlan dooro hadafkaaga ugu weyn.';return}b.disabled=true;er.textContent='Waa la kaydinayaa…';
  try{const r=await api({action:'hadaf',i:SI,h,w:tw,n:tn});if(!r||!r.ok)throw 0;D=r;HEDIT=false;student(true);const c=document.getElementById('hcard');if(c)c.scrollIntoView({block:'start'});toast('✓ Hadafkaaga waa la kaydiyey')}catch(e){b.disabled=false;er.textContent='Lama kaydin. Isku day mar kale.'}}
 function bindStudent(s){
- const on=(sel,f)=>main.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b));bindSheeko();bindTj();
+ const on=(sel,f)=>main.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b));bindSheeko();bindTj();if(STAB==='akh')bindAkh(s);
  on('[data-tab]',b=>{goTab(b.dataset.tab);const g=b.dataset.goto&&document.getElementById(b.dataset.goto);if(g)g.scrollIntoView({block:'start'})});main.querySelectorAll('.peek').forEach(p=>p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goTab('chat')}});
  on('[data-go]',b=>{const g=b.dataset.go;if(g==='kul'){goTab('kul');return}const el=document.getElementById(g);if(el){const y=el.getBoundingClientRect().top+scrollY-(document.querySelector('nav')?.offsetHeight||60)-10;scrollTo({top:y,behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
  on('[data-si]',b=>{SI=+b.dataset.si;HEDIT=false;student()});
@@ -1393,7 +1533,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   <div id="lst">${L.length?GRP.filter(g=>byG[g[0]]).map(([k,t,c,ic])=>`<details class="grp" data-g="${k}" ${openG[k]||q||flt!=='all'?'open':''} style="--c:${c}"><summary><span class="gt"><span class="gi">${I(ic,18)}</span>${t}</span><span class="gr"><span class="cnt">${byG[k].length}</span><span class="chev">${I('chev',18)}</span></span></summary><div class="grid2">${byG[k].sort((a,b)=>a.done.length-b.done.length||a.n.localeCompare(b.n)).map(card).join('')}</div></details>`).join(''):'<p class="empty">Arday lama helin.</p>'}</div>
  
  ${q?'':`${(()=>{const hc={},cc={},main1={};base.forEach(s=>{if(!s.hd)return;if(s.hd.h){hc[s.hd.h]=(hc[s.hd.h]||0)+1;main1[s.hd.h]=(main1[s.hd.h]||0)+1}s.hd.o.forEach(o=>hc[o]=(hc[o]||0)+1);s.hd.c.forEach(c=>cc[c]=(cc[c]||0)+1)});const hs=Object.entries(hc).sort((a,b)=>b[1]-a[1]),cs=Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!hs.length&&!cs.length)return '';const nh=base.filter(s=>s.hd).length;const mx=cs.length?cs[0][1]:1;
-  return `<section class="card hdc"><h3 class="h3i">${I('flag',20)} Hadafyada ardayda</h3><p class="small" style="margin:4px 0 10px">Waxa ay ardaydu qoreen. Taabo si aad u aragto ardayda. Wax ka beddel bogga "Hadafyada" ee Sheet-ka.</p><div class="hchips">${hs.map(([h,n])=>`<button type="button" class="hchip" data-f="hd:${esc(h)}" aria-pressed="${flt==='hd:'+h}"><span class="he">${HDI[h]||'⭐'}</span><span class="ht">${esc(h)}</span><b>${n}</b>${main1[h]?`<small>${main1[h]} ugu weyn</small>`:''}</button>`).join('')}</div>${cs.length?`<h4 class="hsub">Caqabadaha ugu badan</h4><div class="cqs">${cs.map(([c,n],k)=>`<button type="button" class="cq" data-f="cq:${esc(c)}" aria-pressed="${flt==='cq:'+c}"><span class="cqi">${CQI[c]||'⚠️'}</span><span class="cqt"><span class="cqn"><span>${esc(c)}</span><b>${n}<small> arday</small></b></span><span class="cqb"><span style="width:${Math.max(4,Math.round(100*n/mx))}%"></span></span><small class="cqp">${nh?Math.round(100*n/nh):0}% ardayda${k===0?' · ugu badan':''}</small></span></button>`).join('')}</div>`:''}</section>`})()}`}`:TT==='kul'?k30Html(base):TT==='xir'?`${tlnHtml(base)}${autoHtml()}${remindHtml(base,cols)}${kooxHtml()}${tlnHtml(base)||remindHtml(base,cols)||kooxHtml()?'':'<p class="empty">Hadda wax la ogeysiiyo ma jiraan.</p>'}`:`${darbiHtml()}${sheekoTHtml()}`}
+  return `<section class="card hdc"><h3 class="h3i">${I('flag',20)} Hadafyada ardayda</h3><p class="small" style="margin:4px 0 10px">Waxa ay ardaydu qoreen. Taabo si aad u aragto ardayda. Wax ka beddel bogga "Hadafyada" ee Sheet-ka.</p><div class="hchips">${hs.map(([h,n])=>`<button type="button" class="hchip" data-f="hd:${esc(h)}" aria-pressed="${flt==='hd:'+h}"><span class="he">${HDI[h]||'⭐'}</span><span class="ht">${esc(h)}</span><b>${n}</b>${main1[h]?`<small>${main1[h]} ugu weyn</small>`:''}</button>`).join('')}</div>${cs.length?`<h4 class="hsub">Caqabadaha ugu badan</h4><div class="cqs">${cs.map(([c,n],k)=>`<button type="button" class="cq" data-f="cq:${esc(c)}" aria-pressed="${flt==='cq:'+c}"><span class="cqi">${CQI[c]||'⚠️'}</span><span class="cqt"><span class="cqn"><span>${esc(c)}</span><b>${n}<small> arday</small></b></span><span class="cqb"><span style="width:${Math.max(4,Math.round(100*n/mx))}%"></span></span><small class="cqp">${nh?Math.round(100*n/nh):0}% ardayda${k===0?' · ugu badan':''}</small></span></button>`).join('')}</div>`:''}</section>`})()}`}`:TT==='kul'?akhTHtml(base)+k30Html(base):TT==='xir'?`${tlnHtml(base)}${autoHtml()}${remindHtml(base,cols)}${kooxHtml()}${tlnHtml(base)||remindHtml(base,cols)||kooxHtml()?'':'<p class="empty">Hadda wax la ogeysiiyo ma jiraan.</p>'}`:`${darbiHtml()}${sheekoTHtml()}`}
  <footer>Ardaydu ma arkaan talo, digniin, ama xogta arday kale.</footer></div>`;
  const tb0=part&&document.getElementById('tb');if(tb0){const tmp=document.createElement('div');tmp.innerHTML=H;tb0.replaceWith(tmp.querySelector('#tb'))}else main.innerHTML=H;
  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;teacher();window.scrollTo(0,0)});
@@ -1405,7 +1545,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   Z.querySelectorAll('[data-tm]').forEach(b=>{const v=b.dataset.tm;b.onclick=()=>{if(v==='rf'){load(1);return}TMP=TMP===v?null:v;sync(null)};if(canHover&&v!=='rf')b.onmouseenter=()=>{clearTimeout(T);if(!TMP)sync(v)}});
   if(canHover){Z.onmouseleave=()=>{T=setTimeout(()=>{if(!TMP)sync(null)},180)};Z.onmouseenter=()=>clearTimeout(T)}
   Z.querySelectorAll('[data-tpx]').forEach(b=>b.onclick=()=>{TMP=null;sync(null)})}}
- bindK30T();bindTln();bindAuto();bindSheekoT();
+ bindK30T();bindAkhT();bindTln();bindAuto();bindSheekoT();
  main.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{TMP=null;kView(b.dataset.tk)});
  main.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{const y0=scrollY;q='';qv='';setTT(b.dataset.tt);teacher();const n=document.querySelector('.ttabs'),top=n?n.getBoundingClientRect().top+scrollY-70:0;window.scrollTo(0,Math.min(y0,Math.max(0,top)))});
  main.querySelectorAll('[data-tjs]').forEach(b=>b.onclick=()=>tDetail(+b.dataset.tjs));main.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{const v=b.dataset.td;if(v.startsWith('kv:')){kView(v.slice(3));return}let id=null;if(v.startsWith('f:')){flt=v.slice(2);q='';qv='';setTT('ard');id='fnote'}else if(v.startsWith('go:')){const[,t,x]=v.split(':');if(x==='drbT')DF='pend';if(x==='shT')SHF='sugaya';setTT(t);id=x}else setTT(v);teacher();goTo(id)});
@@ -1425,7 +1565,7 @@ function tDetail(i,keep){main.className='';const s=D.students[i],cols=D.meta.col
  const ta=main.querySelector('.talo textarea');main.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{ta.value=(ta.value?ta.value+'\n':'')+SUG[+b.dataset.sg];ta.focus()});main.querySelectorAll('[data-cqt]').forEach(b=>b.onclick=()=>{ta.value=cqDraft(s.hd.c[+b.dataset.cqt],s.n);ta.focus();ta.style.height=Math.min(420,ta.scrollHeight+4)+'px'});
  const key=s.f+'|'+s.n;document.getElementById('tSend').onclick=e=>sendTalo(e.currentTarget,{action:'talo',key},()=>{const j=D.students.findIndex(x=>x.f+'|'+x.n===key);if(j>=0){tDetail(j,'sent');const c=main.querySelector('.talo');if(c)c.scrollIntoView({block:'start'})}else teacher()})}
 function preview(i){const T=D,s=T.students[i];STAB='home';HEDIT=false;SI=0;BF='all';
- D={...T,role:'arday',_T:T,_pi:i,students:[{tl:s.tl||[],tj:s.tj,f:s.f,n:s.n,done:s.done,cab:s.cab,ans:s.ans.map(a=>a.slice(0,4)),wa:s.wa||'',hd:s.hd?{h:s.hd.h,o:s.hd.o,c:s.hd.c,w:s.hd.w,n:s.hd.n||''}:null,bg:null,dar:s.hd&&s.hd.h?{k:s.hd.h,p:(T.darbi||[]).filter(d=>d.k===s.hd.h&&(d.s==='ok'||d.a===s.f+'|'+s.n)).map(d=>[d.t,d.x,d.a===s.f+'|'+s.n?1:0,d.s==='ok'?0:1,d.a==='MACALLIN'?1:0,d.re?(((T.darbi||[]).find(x=>x.r===d.re)||{}).x||''):''])}:null}]};
+ D={...T,role:'arday',_T:T,_pi:i,ak:T.ak?{on:T.ak.on,x:T.ak.x}:null,students:[{tl:s.tl||[],tj:s.tj,f:s.f,n:s.n,done:s.done,cab:s.cab,ans:s.ans.map(a=>a.slice(0,4)),wa:s.wa||'',hd:s.hd?{h:s.hd.h,o:s.hd.o,c:s.hd.c,w:s.hd.w,n:s.hd.n||''}:null,bg:null,dar:s.hd&&s.hd.h?{k:s.hd.h,p:(T.darbi||[]).filter(d=>d.k===s.hd.h&&(d.s==='ok'||d.a===s.f+'|'+s.n)).map(d=>[d.t,d.x,d.a===s.f+'|'+s.n?1:0,d.s==='ok'?0:1,d.a==='MACALLIN'?1:0,d.re?(((T.darbi||[]).find(x=>x.r===d.re)||{}).x||''):''])}:null}]};
  student()}
 addEventListener('popstate',()=>{if(D&&D._T){D=D._T;teacher();return}if(D&&D.role==='macallin'&&view!=null)teacher()});
 
