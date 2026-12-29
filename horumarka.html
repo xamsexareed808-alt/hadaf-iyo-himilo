@@ -1182,12 +1182,15 @@ function gId(u){u=String(u);let m=u.match(/drive\.google\.com\/(?:file\/d\/|open
  m=u.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]{15,})/);return m?[m[1],m[2]]:null}
 function vEmbed(u){if(!httpsU(u))return null;const y=ytId(u);if(y)return['if','https://www.youtube-nocookie.com/embed/'+y+'?rel=0&modestbranding=1&playsinline=1'];
  const g=gId(u);if(g&&g[0]==='f')return['if','https://drive.google.com/file/d/'+g[1]+'/preview'];if(/\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(u))return['vd',u];return null}
-function dlU(u){const g=gId(u);if(!g)return u;return g[0]==='f'?'https://drive.google.com/uc?export=download&id='+g[1]:g[0]==='document'?'https://docs.google.com/document/d/'+g[1]+'/export?format=pdf':g[0]==='presentation'?'https://docs.google.com/presentation/d/'+g[1]+'/export/pdf':'https://docs.google.com/spreadsheets/d/'+g[1]+'/export?format=xlsx'}
+function dlU(u){const g=gId(u);return g&&g[0]==='f'?'https://drive.google.com/uc?export=download&id='+g[1]:u}
+// Casharka qoraalka lama dejin karo (Xareed): muuqaal oo keliya ayaa la dejiyaa
+const isDoc=u=>/docs\.google\.com\/|\.(pdf|docx?|pptx?|xlsx?|txt|epub)(\?|#|$)/i.test(String(u||''));
+const viewU=u=>{const g=gId(u);return g&&g[0]!=='f'?'https://docs.google.com/'+g[0]+'/d/'+g[1]+'/preview':u};
 const isLive=u=>/(meet\.google\.com|zoom\.us|teams\.(microsoft|live)\.com)/i.test(String(u||''));
 function cashHtml(c){if(!c)return '';const e=vEmbed(c.v),gv=gId(c.v),B=[];
- if(httpsU(c.lu)){const lv=isLive(c.lu);B.push(`<a class="btn ${lv?'red':'gold'} cshl" href="${esc(c.lu)}" target="_blank" rel="noopener">${lv?'🔴':'🔗'} <span>${esc(c.lt||(lv?'Ku biir casharka tooska ah':'Fur linkiga casharka'))}</span></a>`)}
- if(httpsU(c.d))B.push(`<a class="btn navy cshd" href="${esc(dlU(c.d))}" target="_blank" rel="noopener" download>⬇️ <span>Soo dejiso faylka casharka</span></a>`);
- if(gv&&gv[0]==='f'&&e)B.push(`<a class="btn line cshd" href="${esc(dlU(c.v))}" target="_blank" rel="noopener" download>⬇️ <span>Soo dejiso muuqaalka</span></a>`);
+ if(httpsU(c.lu)){const lv=isLive(c.lu);B.push(`<a class="btn ${lv?'red':'gold'} cshl" href="${esc(viewU(c.lu))}" target="_blank" rel="noopener">${lv?'🔴':'🔗'} <span>${esc(c.lt||(lv?'Ku biir casharka tooska ah':'Fur linkiga casharka'))}</span></a>`)}
+ const dOk=httpsU(c.d)&&!isDoc(c.d);if(dOk)B.push(`<a class="btn navy cshd" href="${esc(dlU(c.d))}" target="_blank" rel="noopener" download>⬇️ <span>Soo dejiso muuqaalka</span></a>`);
+ if(!dOk&&gv&&gv[0]==='f'&&e)B.push(`<a class="btn line cshd" href="${esc(dlU(c.v))}" target="_blank" rel="noopener" download>⬇️ <span>Soo dejiso muuqaalka</span></a>`);
  if(httpsU(c.v)&&!e)B.unshift(`<a class="btn navy cshl" href="${esc(c.v)}" target="_blank" rel="noopener">▶️ <span>Daawo muuqaalka casharka</span></a>`);
  return `<div class="csh">${e?`<div class="cshv">${e[0]==='if'?`<iframe src="${esc(e[1])}" title="Muuqaalka casharka" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<video src="${esc(e[1])}" controls playsinline preload="metadata"></video>`}</div>`:''}${B.length?`<div class="cshb">${B.join('')}</div>`:''}</div>`}
 // Ardayga: kaarka bogga hore (casharka ugu dambeeyay ee furan)
@@ -1199,8 +1202,8 @@ function cashTHtml(key){const c=(D.cashar||{})[key]||{},kd=KD[key]||{},st=kState
  <label class="cf"><span>🎬 Muuqaalka casharka <small>(YouTube ama Google Drive)</small></span><input id="cv" type="url" inputmode="url" placeholder="https://youtu.be/…  ama  https://drive.google.com/file/d/…" value="${esc(c.v||'')}"></label>
  <div class="cf2"><label class="cf"><span>🔗 Magaca badhanka</span><input id="clt" maxlength="60" placeholder="Ku biir casharka tooska ah" value="${esc(c.lt||'')}"></label>
  <label class="cf"><span>Linkiga badhanka <small>(Meet, Zoom, PDF, bog…)</small></span><input id="clu" type="url" inputmode="url" placeholder="https://meet.google.com/…" value="${esc(c.lu||'')}"></label></div>
- <label class="cf"><span>⬇️ Faylka ardaydu dejisanayaan <small>(Drive, Docs, PDF)</small></span><input id="cd" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/…" value="${esc(c.d||'')}"></label>
- <details class="cfh"><summary>Talooyin yar</summary><ul class="small"><li>YouTube: muuqaalka ka dhig <b>Unlisted</b> si aan dadka kale u helin.</li><li>Google Drive: <b>Share → Anyone with the link</b>, haddii kale ardaydu ma furi karaan.</li><li>YouTube lagama soo dejin karo. Haddii aad rabto in ardaydu dejistaan, muuqaalka Drive geli.</li><li>Cashar toos ah (live): linkiga Meet/Zoom geli badhanka.</li></ul></details>
+ <label class="cf"><span>⬇️ Muuqaalka ardaydu dejisanayaan <small>(Drive · muuqaal oo keliya)</small></span><input id="cd" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/…  (haddii uu ka duwan yahay kan kore)" value="${esc(c.d||'')}"></label>
+ <details class="cfh"><summary>Talooyin yar</summary><ul class="small"><li>YouTube: muuqaalka ka dhig <b>Unlisted</b> si aan dadka kale u helin.</li><li>Google Drive: <b>Share → Anyone with the link</b>, haddii kale ardaydu ma furi karaan.</li><li>Muuqaalka oo keliya ayaa la dejiyaa. YouTube lagama soo dejin karo; haddii aad rabto in ardaydu dejistaan, muuqaalka Drive geli.</li><li>Casharka qoraalka (Docs/PDF) badhanka ku geli: waa la akhrin karaa, lama dejin karo. Drive: <b>Share → ⚙️</b> → ka saar ✓ <b>Viewers and commenters can see the option to download, print, and copy</b>.</li><li>Cashar toos ah (live): linkiga Meet/Zoom geli badhanka.</li></ul></details>
  <div class="row" style="align-items:center;margin-top:10px"><button type="button" class="btn gold" id="csv">Kaydi</button>${c.v||c.lu||c.d?'<button type="button" class="btn line" id="cdl">Tirtir</button>':''}<span class="small" id="ce" role="status"></span></div>
  <div class="cpv" id="cpv"><p class="small" style="margin:12px 0 6px"><b>Sidan ayay ardaydu u arkayaan:</b></p><div id="cpvb">${cashHtml(CSH(key))||'<p class="small">—</p>'}</div></div></section>`}
 function bindCashT(key){const c=document.getElementById('cshT');if(!c)return;const g=id=>c.querySelector('#'+id),e=g('ce'),sv=g('csv');
@@ -1208,6 +1211,7 @@ function bindCashT(key){const c=document.getElementById('cshT');if(!c)return;con
  const pv=()=>{const x=val();g('cpvb').innerHTML=cashHtml(x.v||x.lu||x.d?x:null)||'<p class="small">—</p>'};
  c.querySelectorAll('input').forEach(i=>i.oninput=pv);
  const save=async x=>{const bad=['v','lu','d'].filter(f=>x[f]&&!httpsU(x[f]));if(bad.length){e.textContent='Linkigu waa inuu ku bilaabmaa https://';return}
+  if(x.d&&isDoc(x.d)){e.textContent='Halka la dejiyo muuqaal keliya geli. Casharka qoraalka badhanka ku geli (lama dejin karo).';return}
   e.textContent='Waa la kaydinayaa…';sv.disabled=true;
   try{const r=await api({action:'cashar',k:key,...x},60000);
    if(r&&r.ok&&r.cashar){D.cashar=r.cashar;c.outerHTML=cashTHtml(key);bindCashT(key);const n=document.getElementById('ce');if(n)n.textContent='✓ Waa la kaydiyey'}
