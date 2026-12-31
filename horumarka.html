@@ -1338,10 +1338,12 @@ async function tarSend(s){if(tarBusy||!TQ)return;tarBusy=1;const Z=TQ,i=SI,put=r
  tarBusy=0;
  if(ok||no){if(ok)toast('✓ Jawaabahaaga waa la helay');TQ=null;try{localStorage.removeItem(tqK(Z.n,s))}catch(e){}tarNext=Date.now()+(srv()>=Z.z?4000+Math.random()*8000:15000);tarRe()}
  else{tarNext=Date.now()+1500+Math.random()*3000;const e=document.getElementById('tqe');if(e)e.textContent='Internet-ku wuu gaabinayaa. Mar kale ayaa la dirayaa…';Z.snd=1}}
-async function tarPoll(s){if(tarBusy)return;tarBusy=1;const i=SI;let r=null;try{r=await api({action:'tar_q',i},20000)}catch(e){}tarBusy=0;tarTry++;s=D&&D.students&&D.students[i];if(!s||D.role!=='arday')return;
+async function tarPoll(s,bg){if(tarBusy)return;tarBusy=1;const i=SI;let r=null;try{r=await api({action:'tar_q',i},20000)}catch(e){}tarBusy=0;tarTry++;s=D&&D.students&&D.students[i];if(!s||D.role!=='arday')return;
+ if(bg&&(!r||!r.ok||!r.tr)){tarNext=Date.now()+45000+Math.random()*30000;return}
  if(r&&r.ok&&r.tr){if(s.tr&&s.tr.dy)r.tr.dy=1;const was=JSON.stringify([tarPh(s),s.tr&&s.tr.sent,s.tr&&s.tr.me,!!(s.tr&&s.tr.top),tarOf(s)]);s.tr=r.tr;tarTry=1;if(r.qs&&(!TQ||TQ.n!==r.tr.tar.n||TQ.key!==sKey(s)))tqMake(s,r.qs);
   const p=tarPh(s),need=p==='live'&&!s.tr.sent&&!dyNo(s)&&!tarOn(s)||p==='dham'&&s.tr.sent&&!s.tr.me;tarNext=Date.now()+(need?3000+Math.random()*4000:p==='dham'&&!s.tr.top?45000:p==='dham'?3e5:30000);
-  if(was!==JSON.stringify([tarPh(s),s.tr.sent,s.tr.me,!!s.tr.top,tarOf(s)])||tarOn(s)){if(p==='dham'&&s.tr.top&&s.tr.me&&s.tr.me.d<=3&&!was.includes('true,{'))confetti(true);tarRe()}}
+  if(was!==JSON.stringify([tarPh(s),s.tr.sent,s.tr.me,!!s.tr.top,tarOf(s)])||tarOn(s)){if(p==='dham'&&s.tr.top&&s.tr.me&&s.tr.me.d<=3&&!was.includes('true,{'))confetti(true);tarRe()}
+  if(bg&&p!=='live')tarNext=Date.now()+45000+Math.random()*30000}
  else{tarNext=Date.now()+(tarPh(s)==='live'?1200+Math.random()*3000:s.tr&&s.tr.sent&&!s.tr.me?3000+Math.random()*4000:30000);tarRe()}}
 // Hal saacad oo keliya: tirinta, furista, dirista waqtigu markuu dhammaado
 let tarP0='',akhT0=0,akO=null;
@@ -1360,7 +1362,9 @@ setInterval(()=>{if(!D||!U||D._T)return;const c=document.getElementById('tclk');
  if(TQ&&t&&TQ.n===t.n&&TQ.key===sKey(s)&&!s.tr.sent&&(p==='dham'||TQ.snd)){if(srv()<t.z+115000){tarSend(s);return}TQ=null;tarRe()}
  if(tarOn(s))return;
  const near=t&&p==='sug'&&t.a-srv()<36e5;
- if(STAB==='akh'&&(p!=='sug'||near))tarPoll(s)},500);
+ if(STAB==='akh'&&(p!=='sug'||near))tarPoll(s);
+ // Tab kale: hubin fudud, si bogga la furay ka hor qorshaynta uu tartanka u ogaado
+ else if(STAB!=='akh'&&DOOR&&s.wa&&(!t||near||p==='dham'))tarPoll(s,1)},500);
 /* Tartanka iyo Akhriska: macallinka */
 let TARF={min:8,q:15,at:''},akhNF=0,AKC='';
 const AKCOL={'Cabsida':'#b3362a','Caadada qofka':'#6a3fa0','Xaalad nafsi ah':'#1f5fa8','Xaalad dhaqaale':'#8a5a00','Xirfadda iyo shaqada':'#1e7a46','Xaalad qoys':'#b02a6b','Taxaddar xad-dhaaf ah':'#a8480f','Mid kale':'#4b5b72','Xaaladda jidheed':'#0f6f78','Xaalad bulsho':'#3d4db3'},akCol=c=>AKCOL[c]||'#6b5344';
