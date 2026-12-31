@@ -828,7 +828,12 @@ let S;try{const raw=JSON.parse(localStorage.getItem(KEY));S=valid(raw)?norm(raw)
 qMine(S);
 
 let tSaved;const toast=(m)=>{const el=document.getElementById('saved');el.textContent=m||'Waa la keydiyay ✓';el.classList.add('show');clearTimeout(tSaved);tSaved=setTimeout(()=>el.classList.remove('show'),1300)};
-let tW;const save=(quiet)=>{const nb=checkBadges();S.updated=Date.now();cloudQueue();try{localStorage.setItem(KEY,JSON.stringify(S));if(nb){clearTimeout(tW);setTimeout(()=>toast('Abaalmarin cusub: '+nb.e+' '+nb.t+' 🎉'),400)}else if(!quiet){clearTimeout(tW);tW=setTimeout(()=>toast(),350)}}catch(e){toast('Lama keydin karo: meel ma jirto')}renderSum();renderStreak();if(!document.activeElement||!document.activeElement.matches('input,textarea'))renderStart()};
+// The page is often open in more than one tab (each link tapped in WhatsApp opens another). All tabs share localStorage, but each has
+// its own S. lsV = S.updated of the copy this tab last read from or wrote to the phone; when the phone holds another one, another tab wrote it
+const lsRead=()=>{try{const t=localStorage.getItem(KEY),o=t?JSON.parse(t):null;return valid(o)?o:null}catch(e){return null}};
+let lsV=S.updated||0;const lsWrite=()=>{localStorage.setItem(KEY,JSON.stringify(S));lsV=S.updated||0};
+let tW;const save=(quiet)=>{const nb=checkBadges();{const o=lsRead();if(o&&(o.updated||0)!==lsV)S=mergeS(S,norm(o))}
+ S.updated=Math.max(Date.now(),lsV+1);cloudQueue();try{lsWrite();if(nb){clearTimeout(tW);setTimeout(()=>toast('Abaalmarin cusub: '+nb.e+' '+nb.t+' 🎉'),400)}else if(!quiet){clearTimeout(tW);tW=setTimeout(()=>toast(),350)}}catch(e){toast('Lama keydin karo: meel ma jirto')}renderSum();renderStreak();if(!document.activeElement||!document.activeElement.matches('input,textarea'))renderStart()};
 // ---------- streak & badges
 const hasDay=k=>(S.calaamad[k]||[]).length>0;
 function streaks(){const ks=Object.keys(S.calaamad).filter(hasDay).sort();let best=0,run=0,prev=null;
@@ -1162,17 +1167,18 @@ function wxFull(d){const r=wxRec(iso(d)),di=wxDi(d);if(di===6)return WXC.every(c
 const wxDur=n=>{const h=Math.floor(n/60),m=n%60;return (h?h+' saac':'')+(h&&m?' iyo ':'')+(m?m+' daq':'')};
 const wxTag=m=>`<span class="wxtag">${m.d==='a'?'Adag':'Jilicsan'}</span>`;
 
+const wxLs=m=>m.c.map((c,i)=>`<label><span>${i+1}${c.d?' ✓':''}</span><input type="text" data-wxl="${i}" maxlength="60" value="${esc(c.t)}" placeholder="Casharka ${i+1}"></label>`).join('');
 function wxForm1(){const M=S.wax.mado,have=M.map(m=>m.n.trim().toLowerCase());
- return `<div class="card"><h3>1 · Geli maadooyinkaaga</h3><p class="hint">Riix maadada aad dhigato, ama mid kale qor. Kadib sheeg inta cashar (ama cutub) ee ku jirta.</p>
+ return `<div class="card"><h3>1 · Geli maadooyinkaaga</h3><p class="hint">Riix maadada aad dhigato, ama mid kale qor. Kadib sheeg inta cashar (ama cutub) ee ku jirta. <b>Wax kasta isla markiiba way keydsamayaan.</b></p>
  <div class="wxq">${WXS.filter(n=>!have.includes(n.toLowerCase())).map(n=>`<button type="button" data-wxs="${n}">＋ ${n}</button>`).join('')}</div>
  <form id="wxAdd" class="addrow"><input type="text" id="wxNew" maxlength="40" placeholder="Maado kale" aria-label="Maado kale"><button class="btn navy" type="submit">Ku dar</button></form></div>
  ${M.map(m=>`<article class="card wxm" data-m="${m.id}"><div class="r"><input type="text" data-wxn maxlength="40" value="${esc(m.n)}" placeholder="Magaca maadada" aria-label="Magaca maadada"><button type="button" class="del" data-wxdel aria-label="Tirtir ${esc(m.n)}">${TRASH}</button></div>
  <div class="wxn"><span>Tirada casharrada</span><button type="button" data-wxc="-1" aria-label="Ka jar">−</button><input type="number" inputmode="numeric" min="1" max="${WXMAX}" value="${m.c.length}" data-wxcn aria-label="Tirada casharrada ${esc(m.n)}"><button type="button" data-wxc="1" aria-label="Ku dar">＋</button></div>
- <details${wxOpen===m.id?' open':''}><summary>Magacyada casharrada (ikhtiyaari)</summary>${m.c.map((c,i)=>`<label><span>${i+1}${c.d?' ✓':''}</span><input type="text" data-wxl="${i}" maxlength="60" value="${esc(c.t)}" placeholder="Casharka ${i+1}"></label>`).join('')}</details></article>`).join('')}
+ <details${wxOpen===m.id?' open':''}><summary>Magacyada casharrada (ikhtiyaari)</summary><div data-wxls>${wxLs(m)}</div></details></article>`).join('')}
  <button class="btn gold big" type="button" data-wxgo="2"${wxNamed().length?'':' disabled style="opacity:.5"'}>Xiga: adag ama jilicsan →</button>`}
 function wxForm2(){const M=wxNamed(),T=S.wax.saac,left=M.filter(m=>!m.d).length;
  let prev='';if(T){const R=wxRevMin(),n=wxPairs()*2,s=wxSplit(T-R,Array.from({length:n},(_,i)=>i%2?2:3));prev=`<p class="hint" style="margin:12px 0 0">Maalintii qiyaas ahaan: <b>${s.map((x,i)=>x+' daq '+(i%2?'jilicsan':'adag')).join(' + ')} + ${R} daq muraajaco</b>.${s[0]>45?' 25 daqiiqo kasta kadib 5 daqiiqo naso.':''}</p>`}
- return `<div class="card"><h3>2 · Adag mise jilicsan?</h3><p class="hint">Maado kasta u calaamadee sida ay adiga kuugu tahay. Jilicsan waa ta kuu fudud.</p>
+ return `<div class="card"><h3>2 · Adag mise jilicsan?</h3><p class="hint">Maado kasta u calaamadee sida ay adiga kuugu tahay. Jilicsan waa ta kuu fudud. <b>Wax kasta isla markiiba way keydsamayaan.</b></p>
  ${M.map(m=>`<div class="wxd" data-m="${m.id}"><b>${esc(m.n)}</b><div role="group" aria-label="${esc(m.n)}"><button type="button" data-v="a" aria-pressed="${m.d==='a'}">Adag</button><button type="button" data-v="j" aria-pressed="${m.d==='j'}">Jilicsan</button></div></div>`).join('')}</div>
  <div class="card"><h3>Maalintii intee ayaad waxbaran kartaa?</h3><p class="hint">Dooro waqti aad maalin kasta joogtayn karto. Mar kasta waad beddeli kartaa.</p>
  <div class="wxt">${WXT.map(([v,a,b])=>`<button type="button" data-wxt="${v}" aria-pressed="${T===v}"><i>${a}</i>${b}</button>`).join('')}</div>${prev}</div>
@@ -1210,12 +1216,16 @@ function wxPlanHtml(){const W=weekStart(wxDay),lo=weekStart(wxFrom(S.wax.bilow))
  return `<div class="weeknav">${ar('M15 5l-7 7 7 7','Toddobaadkii hore',-7,W>lo)}<b>${fmtD(W)} – ${fmtD(wxAdd(W,6))}</b>${ar('M9 5l7 7-7 7','Toddobaadka xiga',7,W<hi)}</div>
  <div class="wxdays noprint">${weekDays(W).map(d=>`<button type="button" data-wxd="${iso(d)}" class="${+d===+today?'today':''}${iso(d)>=S.wax.bilow&&wxFull(d)?' full':''}" aria-pressed="${+d===+wxDay}" aria-label="${DAYS[d.getDay()]} ${fmtD(d)}">${DSHORT[d.getDay()]}<i>${d.getDate()}</i><em>${wxDi(d)===6?'🕌':wxDi(d)===5?'🔁':iso(d)>=S.wax.bilow&&wxFull(d)?'✓':''}</em></button>`).join('')}</div>
  ${wxDayCard(wxDay)}${wxWeek()}${wxProg()}`}
-function renderWax(){const box=document.getElementById('wx');const live=wxLive();let s=wxStep||(live?3:wxNamed().length&&S.wax.mado.some(m=>m.d)?2:1);if(s===3&&!live)s=wxNamed().length?2:1;if(s===2&&!wxNamed().length)s=1;
+// A subject typed in the box but not added yet: kept when the form is drawn again, and added when the student goes on
+const wxTyped=()=>{const i=document.getElementById('wxNew');return i?i.value:''};
+const wxBig=()=>{const g=document.querySelector('#wx .big');if(!g)return;g.disabled=!wxNamed().length&&!wxTyped().trim();g.style.opacity=g.disabled?.5:1};
+function renderWax(){const box=document.getElementById('wx'),typed=wxTyped();const live=wxLive();let s=wxStep||(live?3:wxNamed().length&&S.wax.mado.some(m=>m.d)?2:1);if(s===3&&!live)s=wxNamed().length?2:1;if(s===2&&!wxNamed().length)s=1;
  const ok=[wxNamed().length>0,wxReady(),live];
  box.innerHTML=`<div class="wxs noprint">${['Maadooyinka','Adag / jilicsan','Jadwalka'].map((t,i)=>`<button type="button" data-wxgo="${i+1}" class="${ok[i]?'dn':''}"${s===i+1?' aria-current="step"':''}${i===1&&!ok[0]||i===2&&!ok[1]?' disabled':''}><i>${ok[i]?'✓':i+1}</i>${t}</button>`).join('')}</div>`+(s===1?wxForm1():s===2?wxForm2():wxPlanHtml());
- renderWaxDay()}
+ if(typed&&s===1){document.getElementById('wxNew').value=typed;wxBig()}renderWaxDay()}
 // Short card in the Maanta tab
-function renderWaxDay(){const el=document.getElementById('waxDay');if(!wxLive()){el.innerHTML='<button type="button" class="card wxgo" data-wxopen><span><b>📚 Jadwalka waxbarashada</b><small>Geli maadooyinkaaga si jadwalku kuugu samaysmo</small></span><i>Fur →</i></button>';return}
+function renderWaxDay(){const el=document.getElementById('waxDay');if(!wxLive()){const M=wxNamed(),x=M.filter(m=>!m.d).length;
+  el.innerHTML=`<button type="button" class="card wxgo" data-wxopen><span><b>📚 Jadwalka waxbarashada</b><small>${!M.length?'Geli maadooyinkaaga si jadwalku kuugu samaysmo':`${M.length} maado way keydsan ${M.length===1?'tahay':'yihiin'} ✓ Hadda ${x?`${x} maado u calaamadee Adag ama Jilicsan`:S.wax.saac?'riix “Samee jadwalkayga”':'dooro waqtiga maalintii'} si jadwalku kuugu soo baxo`}</small></span><i>Fur →</i></button>`;return}
  const di=wxDi(dSel),k=iso(dSel),n=wxDue(dSel).length;let t;
  if(di===6)t='Maalin cibaado. Cashar ma jiro.';else if(di===5)t=`Muraajaco guud: ${wxRec(k).g.length}/${wxNamed().length} maado`;else if(k<S.wax.bilow){el.innerHTML='';return}else t=wxDayPlan(dSel).map(x=>(x.ok?'✓ ':'')+esc(x.m.n)).join(' · ');
  if(n)t+=`<br>🔁 Muraajaco: ${n} cashar`;
@@ -1227,20 +1237,21 @@ const wxNew=n=>{n=n.trim();if(!n)return;if(S.wax.mado.length>=WXMM){toast('Ugu b
  if(S.wax.mado.some(m=>m.n.trim().toLowerCase()===n.toLowerCase())){toast('Maadadan horey ayaa loo geliyay');return}
  S.wax.mado.push({id:uid(),n:n.slice(0,40),d:'',c:Array.from({length:10},()=>({t:'',d:'',s:0,k:''}))});wxStep=1;save();renderWax()};
 // Lessons already learnt are never cut off when the number goes down
-const wxCount=(m,n)=>{const min=Math.max(1,m.c.reduce((a,c,i)=>c.d?i+1:a,0));n=Math.min(WXMAX,Math.max(min,Math.round(n)||min));while(m.c.length<n)m.c.push({t:'',d:'',s:0,k:''});m.c.length=n;save();renderWax()};
-wxEl.addEventListener('submit',e=>{e.preventDefault();wxNew(document.getElementById('wxNew').value);const i=document.getElementById('wxNew');i&&i.focus()});
+const wxCount=(m,n,quiet)=>{const min=Math.max(1,m.c.reduce((a,c,i)=>c.d?i+1:a,0));n=Math.min(WXMAX,Math.max(min,Math.round(n)||min));while(m.c.length<n)m.c.push({t:'',d:'',s:0,k:''});m.c.length=n;save();if(!quiet)renderWax()};
+// Number typed in the box. Drawing the form again here would swallow the tap that ended the typing
+const wxSetN=el=>{const m=wxM({target:el});if(!m||+el.value===m.c.length)return;if(!(+el.value>0)){el.value=m.c.length;return}wxCount(m,+el.value,1);el.value=m.c.length;el.closest('[data-m]').querySelector('[data-wxls]').innerHTML=wxLs(m)};
+wxEl.addEventListener('submit',e=>{e.preventDefault();const n=wxTyped();document.getElementById('wxNew').value='';wxNew(n);const i=document.getElementById('wxNew');i&&i.focus()});
 wxEl.addEventListener('toggle',e=>{if(e.target.tagName!=='DETAILS'||!e.target.isConnected)return;const m=wxM(e);if(e.target.open)wxOpen=m&&m.id;else if(m&&wxOpen===m.id)wxOpen=null},true);
-wxEl.addEventListener('input',e=>{const m=wxM(e);if(!m)return;const d=e.target.dataset;if('wxn' in d)m.n=e.target.value;else if('wxl' in d)m.c[+d.wxl].t=e.target.value;else return;save();
- const g=wxEl.querySelector('.big');g.disabled=!wxNamed().length;g.style.opacity=g.disabled?.5:1;renderWaxDay()});
-wxEl.addEventListener('change',e=>{if('wxcn' in e.target.dataset){const m=wxM(e);if(m)wxCount(m,+e.target.value)}});
-wxEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,m=wxM(e);
+wxEl.addEventListener('input',e=>{if(e.target.id==='wxNew')return wxBig();const m=wxM(e);if(!m)return;const d=e.target.dataset;if('wxn' in d)m.n=e.target.value;else if('wxl' in d)m.c[+d.wxl].t=e.target.value;else return;save();wxBig();renderWaxDay()});
+wxEl.addEventListener('change',e=>{if('wxcn' in e.target.dataset)wxSetN(e.target)});
+wxEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,m=wxM(e);wxEl.querySelectorAll('[data-wxcn]').forEach(wxSetN); // an iPhone does not end the typing when a button is tapped
  if(d.wxs)return wxNew(d.wxs);
  if('wxdel' in d){if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='Tirtir?';setTimeout(()=>{if(b.isConnected){b.classList.remove('ask');b.innerHTML=TRASH}},3000);return}
   S.wax.mado=S.wax.mado.filter(x=>x!==m);Object.keys(S.wax.m).forEach(k=>{const r=S.wax.m[k];delete r.k[m.id];r.g=r.g.filter(x=>x!==m.id);r.r=r.r.filter(x=>!x.startsWith(m.id+':'));wxTidy(k)});save();return renderWax()}
  if(d.wxc)return wxCount(m,m.c.length+ +d.wxc);
- if(d.wxgo){wxStep=+d.wxgo;if(wxStep===3){wxDay=new Date(today);if(!S.wax.bilow){S.wax.bilow=iso(today);save(true);toast('Jadwalkaagu waa diyaar ✓')}}renderWax();window.scrollTo({top:document.querySelector('.tabs').offsetTop-60});return}
- if(d.v&&m){m.d=d.v;save(true);return renderWax()}
- if(d.wxt){S.wax.saac=+d.wxt;save(true);return renderWax()}
+ if(d.wxgo){const t=wxTyped();if(t.trim()){document.getElementById('wxNew').value='';wxNew(t)}wxStep=+d.wxgo;if(wxStep===3){wxDay=new Date(today);if(!S.wax.bilow){S.wax.bilow=iso(today);save(true);toast('Jadwalkaagu waa diyaar ✓')}}renderWax();window.scrollTo({top:document.querySelector('.tabs').offsetTop-60});return}
+ if(d.v&&m){m.d=d.v;save();return renderWax()}
+ if(d.wxt){S.wax.saac=+d.wxt;save();return renderWax()}
  if(d.wxd){wxDay=wxFrom(d.wxd);return renderWax()}
  if(d.wxwk){const x=wxAdd(wxDay,+d.wxwk);wxDay=+weekStart(x)===+weekStart(today)?new Date(today):+d.wxwk>0?weekStart(x):x;return renderWax()}
  const k=iso(wxDay);
@@ -1684,6 +1695,18 @@ function cloudQueue(){if(!U||!prof)return;cloudDirty=true;clearTimeout(cloudT);c
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no({code:'timeout'}),ms))]);
 // BASEK = S.updated of the version this phone and the account last had in common
 const getBase=()=>+localStorage.getItem(BASEK)||0,setBase=v=>{try{localStorage.setItem(BASEK,v||0)}catch(e){}};
+// Versions this phone sent. On weak internet the account may have one of them although the phone never got the answer:
+// that is this phone's own older copy, not a change made on another device
+const SENTK=KEY+'-sent',sentL=()=>{try{const l=JSON.parse(localStorage.getItem(SENTK));return Array.isArray(l)?l:[]}catch(e){return []}};
+const sentAdd=v=>{try{localStorage.setItem(SENTK,JSON.stringify(sentL().filter(x=>x!==v).concat(v).slice(-20)))}catch(e){}};
+// Takes over what another tab on this phone saved. Every change is written to the phone at once, so its copy is the newest
+function lsSync(){let t;try{t=localStorage.getItem(KEY)}catch(e){return false}
+ const o=lsRead();if(t&&!o||(o?o.updated||0:0)===lsV)return false;
+ furLoad();S=o?norm(o):fresh();qMine(S);lsV=S.updated||0;nm_el().value=S.magac||'';document.getElementById('year').value=S.sannad;renderAll();return true}
+const tabBack=()=>{if(document.hidden||U&&!mineNow())return;if(lsSync()&&U&&prof&&S.updated&&S.updated!==getBase())cloudQueue()};
+// False when another student has signed in on this phone in another tab
+const mineNow=()=>{try{const o=localStorage.getItem(OWNK);return !U||!o||o===U.uid}catch(e){return true}};
+document.addEventListener('visibilitychange',tabBack);window.addEventListener('pageshow',tabBack);window.addEventListener('storage',e=>{if(e.key===KEY)tabBack()});
 // Both copies changed: this phone's answers win, and whatever only the account has is kept
 function mergeS(a,b){if(Array.isArray(a)&&Array.isArray(b)){const o=x=>x&&typeof x==='object';
   if(a.concat(b).length&&a.concat(b).every(x=>o(x)&&x.id)){const m=new Map(b.map(x=>[x.id,x]));return a.map(x=>m.has(x.id)?mergeS(x,m.get(x.id)):x).concat(b.filter(x=>!a.some(y=>y.id===x.id)))}
@@ -1692,21 +1715,22 @@ function mergeS(a,b){if(Array.isArray(a)&&Array.isArray(b)){const o=x=>x&&typeof
  if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){const r={...b};Object.keys(a).forEach(k=>{r[k]=k in b?mergeS(a[k],b[k]):a[k]});return r}
  return a===''||a===null||a===undefined||a===false||a===0?b:a}
 // Reads the account's copy and brings S up to date. Throws when the account cannot be reached. Nothing is written before a read has worked.
-async function cloudPull(){const id=U.uid,r=await tmo(HHFB.getStudent(id),8000);if(!U||U.uid!==id)throw {code:'user-changed'};cloudRead=Date.now();
+async function cloudPull(ms=8000){const id=U.uid,r=await tmo(HHFB.getStudent(id),ms);if(!U||U.uid!==id||!mineNow())throw {code:'user-changed'};cloudRead=Date.now();lsSync();
  let o=null;try{o=JSON.parse(r.xog);if(!valid(o))o=null}catch(e){}
- let leak=false;if(o){o=norm(o);leak=qLeak(o);leak=await qOpen(o)||leak;if(!U||U.uid!==id)throw {code:'user-changed'}}
+ let leak=false;if(o){o=norm(o);leak=qLeak(o);leak=await qOpen(o)||leak;if(!U||U.uid!==id||!mineNow())throw {code:'user-changed'};lsSync()}
+ if(o&&!leak&&S.updated&&o.updated!==S.updated&&sentL().includes(o.updated)){setBase(o.updated);cloudDirty=true;return r}
  if(o&&(o.updated||0)!==getBase()){const mine=S.updated&&S.updated!==getBase()&&S.updated!==o.updated;
   if(mine){qPrep(S,o);const qx={...S.qx,...o.qx};S=norm(mergeS(S,o));S.qx=qx}else S=o;
   if(mine||leak){S.updated=Date.now();cloudDirty=true}
-  setBase(o.updated);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  setBase(o.updated);try{lsWrite()}catch(e){}
   nm_el().value=S.magac||'';document.getElementById('year').value=S.sannad;renderAll()}
  return r}
 async function cloudPush(){clearTimeout(cloudT);if(!U||!prof||!window.HHFB)return;if(cloudBusy){cloudT=setTimeout(cloudPush,1500);return}if(!navigator.onLine){setCloud('off','Offline · waa la keydin doonaa');return}
- cloudBusy=true;try{if(Date.now()-cloudRead>60000)await cloudPull();
-  if(!U||!prof)return;cloudDirty=false;const v=S.updated,id=U.uid,X=await qSeal(S);if(!U||U.uid!==id||!prof)return;
-  await tmo(HHFB.saveStudent(id,{magac:(S.magac||prof.magac||'').slice(0,60),fasal:prof.fasal,email:(U.email||'').toLowerCase(),xog:JSON.stringify(X),kooban:kooban(X)}),12000);
+ cloudBusy=true;try{if(!mineNow())throw {code:'user-changed'};if(Date.now()-cloudRead>60000)await cloudPull(20000);
+  if(!U||!prof)return;lsSync();cloudDirty=false;const v=S.updated,id=U.uid,X=await qSeal(S);if(!U||U.uid!==id||!prof)return;if(!mineNow())throw {code:'user-changed'};sentAdd(v);
+  await tmo(HHFB.saveStudent(id,{magac:(S.magac||prof.magac||'').slice(0,60),fasal:prof.fasal,email:(U.email||'').toLowerCase(),xog:JSON.stringify(X),kooban:kooban(X)}),25000);
   if(U){setBase(v);cloudFails=0;if(!cloudDirty)setCloud('','La keydiyay')}}
- catch(e){cloudDirty=true;cloudRead=0;setCloud('err','Lama keydin · isku day');console.warn(e);cloudT=setTimeout(cloudPush,Math.min(60000,5000*2**cloudFails++))}finally{cloudBusy=false}}
+ catch(e){cloudDirty=true;cloudRead=0;setCloud('err','Taleefanka way ku jirtaa · internet sug');console.warn(e);cloudT=setTimeout(cloudPush,Math.min(60000,5000*2**cloudFails++))}finally{cloudBusy=false}}
 // Coming back to the app: take what another device (or the Home Screen app) saved meanwhile
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!U||!prof||cloudBusy||cloudDirty||!navigator.onLine||Date.now()-cloudRead<60000)return;cloudPull().then(()=>{if(cloudDirty)cloudPush()}).catch(()=>{})});
 window.addEventListener('online',()=>{if(cloudDirty)cloudPush()});
@@ -1738,12 +1762,12 @@ function gateProfile(){gate.hidden=false;let fs=prof&&prof.fasal||'';const nm=(p
  document.getElementById('gGo').onclick=async ev=>{const go=ev.currentTarget;const n=document.getElementById('gName').value.trim();const er=document.getElementById('gErr');
   if(n.length<3){er.textContent='Fadlan qor magacaaga oo buuxa.';return}if(!fs){er.textContent='Fadlan dooro fasalkaaga.';return}
   prof={magac:n,fasal:fs};S.magac=n;nm_el().value=n;try{localStorage.setItem(KEY+'-prof',JSON.stringify(prof))}catch(e){}
-  go.disabled=true;S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}await cloudPush();gate.hidden=true;visitLog();renderAcct();renderStart();toast('Ku soo dhawoow, '+n.split(' ')[0]+'! 🌱')}}
+  go.disabled=true;S.updated=Date.now();try{lsWrite()}catch(e){}await cloudPush();gate.hidden=true;visitLog();renderAcct();renderStart();toast('Ku soo dhawoow, '+n.split(' ')[0]+'! 🌱')}}
 const nm_el=()=>document.getElementById('name');
 async function onLogin(u){
  if(!u){U=null;prof=null;fur=null;qClose();clearTimeout(cloudT);cloudDirty=false;cloudRead=0;isT=false;setCloud('','');renderAcct();gateLogin();return}
- U=u;const owner=localStorage.getItem(OWNK);
- if(owner&&owner!==u.uid){S=fresh();kaReset();delete ui.adk;delete ui.seenF;delete ui.bil;startSeen=false;uiSave();try{localStorage.removeItem(KEY+'-prof');localStorage.removeItem(BASEK);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}} // another student used this phone before
+ U=u;lsSync();const owner=localStorage.getItem(OWNK);
+ if(owner&&owner!==u.uid){S=fresh();kaReset();delete ui.adk;delete ui.seenF;delete ui.bil;startSeen=false;uiSave();try{localStorage.removeItem(KEY+'-prof');localStorage.removeItem(BASEK);localStorage.removeItem(SENTK);lsWrite()}catch(e){}} // another student used this phone before
  try{localStorage.setItem(OWNK,u.uid)}catch(e){}
  furLoad();qMine(S);try{await qOpen(S)}catch(e){console.warn(e)}if(!U||U.uid!==u.uid)return;
  try{prof=JSON.parse(localStorage.getItem(KEY+'-prof'))}catch(e){prof=null}
@@ -1766,7 +1790,7 @@ function renderAcct(){const c=document.getElementById('acctCard');if(!U){c.hidde
  document.getElementById('aEdit').onclick=()=>gateProfile();
  document.getElementById('aOut').onclick=async()=>{if(!confirm('Ma ka baxaysaa? Xogtaadu akoonkaaga ayay ku keydsan tahay.'+(Object.keys(S.qar).length?' Hubi inaad xasuusan tahay passwordkaaga qarsoodiga.':'')))return;const wait=Date.now()+15000;while(cloudBusy&&Date.now()<wait)await new Promise(z=>setTimeout(z,200));if(cloudDirty)await cloudPush();
   if(cloudDirty&&!confirm('Internet-ku waa liitaa: wixii ugu dambeeyay weli akoonkaaga kuma keydsana. Haddii aad hadda baxdo way lumayaan. Ma ka baxaysaa?'))return;
-  clearTimeout(cloudT);cloudDirty=false;try{localStorage.removeItem(BASEK);localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-prof');localStorage.removeItem(OWNK)}catch(e){}S=fresh();kaReset();HHFB.signOut()}}
+  clearTimeout(cloudT);cloudDirty=false;try{localStorage.removeItem(BASEK);localStorage.removeItem(SENTK);localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-prof');localStorage.removeItem(OWNK)}catch(e){}S=fresh();lsV=0;kaReset();HHFB.signOut()}}
 gate.hidden=false;gbox.innerHTML='<img src="logo-sm.png" alt=""><p style="margin-top:18px">Waa la furayaa…</p>';
 function startCloud(){if(started||!window.HHFB)return;started=true;HHFB.onUser(onLogin)}
 window.addEventListener('hhfb-ready',startCloud);
