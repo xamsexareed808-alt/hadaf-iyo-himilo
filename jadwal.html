@@ -372,6 +372,7 @@ nav .cloud+.back{margin-left:8px}
 .wxd:first-of-type{border-top:0}
 .wxd b{display:block;margin-bottom:7px;overflow-wrap:anywhere}
 .wxd div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wxd.miss>div,.wxt.miss{outline:3px solid #b8432f;outline-offset:3px;border-radius:12px}
 .wxd button{--c:#b8432f;border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:46px;font-weight:700;font-size:15px;cursor:pointer;color:var(--soft)}
 .wxd button[data-v=j]{--c:#1e7a46}
 .wxd button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
@@ -833,7 +834,7 @@ let tSaved;const toast=(m)=>{const el=document.getElementById('saved');el.textCo
 const lsRead=()=>{try{const t=localStorage.getItem(KEY),o=t?JSON.parse(t):null;return valid(o)?o:null}catch(e){return null}};
 let lsV=S.updated||0;const lsWrite=()=>{localStorage.setItem(KEY,JSON.stringify(S));lsV=S.updated||0};
 let tW;const save=(quiet)=>{const nb=checkBadges();{const o=lsRead();if(o&&(o.updated||0)!==lsV)S=mergeS(S,norm(o))}
- S.updated=Math.max(Date.now(),lsV+1);cloudQueue();try{lsWrite();if(nb){clearTimeout(tW);setTimeout(()=>toast('Abaalmarin cusub: '+nb.e+' '+nb.t+' 🎉'),400)}else if(!quiet){clearTimeout(tW);tW=setTimeout(()=>toast(),350)}}catch(e){toast('Lama keydin karo: meel ma jirto')}renderSum();renderStreak();if(!document.activeElement||!document.activeElement.matches('input,textarea'))renderStart()};
+ S.updated=Math.max(Date.now(),lsV+1);cloudQueue();try{lsWrite();if(nb){clearTimeout(tW);setTimeout(()=>toast('Abaalmarin cusub: '+nb.e+' '+nb.t+' 🎉'),400)}else if(!quiet){clearTimeout(tW);tW=setTimeout(()=>toast(),350)}}catch(e){toast(U&&prof?'Taleefanku waa buuxaa, akoonkaaga ayaa lagu keydinayaa':'Lama keydin karo: meel ma jirto')}renderSum();renderStreak();if(!document.activeElement||!document.activeElement.matches('input,textarea'))renderStart()};
 // ---------- streak & badges
 const hasDay=k=>(S.calaamad[k]||[]).length>0;
 function streaks(){const ks=Object.keys(S.calaamad).filter(hasDay).sort();let best=0,run=0,prev=null;
@@ -1125,14 +1126,20 @@ yr.addEventListener('change',()=>{const y=parseInt(yr.value,10);if(y>=2024&&y<=2
 // S.wax = {mado:[{id,n,d:'a'|'j'|'',c:[{t,d,s,k}]}], saac, bilow, m:{date:{k:{subject:lesson},g:[subjects reviewed],c:[worship],r:['subject:lesson' reviewed]}}}
 // lesson: t = own name, d = date learnt, s = reviews passed (2 = finished), k = next review date
 const WXS=["Quraan","Tafsiir","Xadiis","Fiqhi","Siiro","Nahwe","Sarfi","Carabi","Ingiriisi","Xisaab","Fiisigis","Kimisteri","Bayooloji","Taariikh","Juqraafi"];
-let wxStep=0,wxDay=new Date(today),wxOpen=null;
+let wxStep=0,wxDay=new Date(today),wxPick=false,wxMiss=false,wxOpen=null; // wxPick: the student chose the day on screen; wxMiss: point out what is not chosen yet
 const wxAdd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const wxFrom=k=>new Date(k+'T00:00');
 const wxNo=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)-2; // day number, 0 = a Saturday
 const wxDi=d=>wxNo(d)%7; // 0-4 Sabti-Arbaco, 5 Khamiis, 6 Jimce
 const wxNamed=()=>S.wax.mado.filter(m=>m.n.trim());
-const wxReady=()=>{const M=wxNamed();return M.length>0&&M.every(m=>m.d)&&S.wax.saac>0};
+// The schedule is made from the subjects marked Adag or Jilicsan. One added later and not marked yet only waits outside it
+const wxSet=()=>wxNamed().filter(m=>m.d);
+const wxLeft=()=>wxNamed().filter(m=>!m.d);
+const wxReady=()=>wxSet().length>0&&S.wax.saac>0;
 const wxLive=()=>wxReady()&&!!S.wax.bilow;
+// Schedule made on a Khamiis or Jimce: this week has no lesson days left, so the first lessons are next Sabti
+const wxSoon=()=>wxLive()&&wxDi(today)>4&&S.wax.bilow>=iso(wxAdd(today,5-wxDi(today)));
+const wxHome=()=>wxSoon()?wxAdd(today,7-wxDi(today)):new Date(today);
 const wxLes=(m,i)=>i<0||!m.c[i]?'Muraajacee casharradii hore':m.c[i].t.trim()||'Casharka '+(i+1);
 const wxRec=k=>S.wax.m[k]||{k:{},g:[],c:[],r:[]};
 const wxRecW=k=>S.wax.m[k]=S.wax.m[k]||{k:{},g:[],c:[],r:[]};
@@ -1163,7 +1170,7 @@ function wxDue(d){const k=iso(d),t=+d===+today,L=[];if(wxDi(d)===6||d<today)retu
  wxNamed().forEach(m=>m.c.forEach((c,i)=>{if(!c.k)return;const s=wxShow(c.k);if(t?s<=k:s===k)L.push({m,i,c})}));return L}
 const wxDone=(k,m,i)=>{wxRecW(k).k[m.id]=i;const c=m.c[i];if(c)Object.assign(c,{d:k,s:0,k:iso(wxAdd(wxFrom(k),1))})};
 const wxCan=d=>d<=today&&iso(d)>=S.wax.bilow;
-function wxFull(d){const r=wxRec(iso(d)),di=wxDi(d);if(di===6)return WXC.every(c=>r.c.includes(c[0]));if(di===5){const M=wxNamed();return M.length>0&&M.every(m=>r.g.includes(m.id))}const L=wxDayPlan(d);return L.length>0&&L.every(x=>x.ok)}
+function wxFull(d){const r=wxRec(iso(d)),di=wxDi(d);if(di===6)return WXC.every(c=>r.c.includes(c[0]));if(di===5){const M=wxSet();return M.length>0&&M.every(m=>r.g.includes(m.id))}const L=wxDayPlan(d);return L.length>0&&L.every(x=>x.ok)}
 const wxDur=n=>{const h=Math.floor(n/60),m=n%60;return (h?h+' saac':'')+(h&&m?' iyo ':'')+(m?m+' daq':'')};
 const wxTag=m=>`<span class="wxtag">${m.d==='a'?'Adag':'Jilicsan'}</span>`;
 
@@ -1175,15 +1182,15 @@ function wxForm1(){const M=S.wax.mado,have=M.map(m=>m.n.trim().toLowerCase());
  ${M.map(m=>`<article class="card wxm" data-m="${m.id}"><div class="r"><input type="text" data-wxn maxlength="40" value="${esc(m.n)}" placeholder="Magaca maadada" aria-label="Magaca maadada"><button type="button" class="del" data-wxdel aria-label="Tirtir ${esc(m.n)}">${TRASH}</button></div>
  <div class="wxn"><span>Tirada casharrada</span><button type="button" data-wxc="-1" aria-label="Ka jar">−</button><input type="number" inputmode="numeric" min="1" max="${WXMAX}" value="${m.c.length}" data-wxcn aria-label="Tirada casharrada ${esc(m.n)}"><button type="button" data-wxc="1" aria-label="Ku dar">＋</button></div>
  <details${wxOpen===m.id?' open':''}><summary>Magacyada casharrada (ikhtiyaari)</summary><div data-wxls>${wxLs(m)}</div></details></article>`).join('')}
- <button class="btn gold big" type="button" data-wxgo="2"${wxNamed().length?'':' disabled style="opacity:.5"'}>Xiga: adag ama jilicsan →</button>`}
+ <button class="btn gold big" type="button" data-wxgo="2"${wxNamed().length?'':' style="opacity:.5"'}>Xiga: adag ama jilicsan →</button>`}
 function wxForm2(){const M=wxNamed(),T=S.wax.saac,left=M.filter(m=>!m.d).length;
  let prev='';if(T){const R=wxRevMin(),n=wxPairs()*2,s=wxSplit(T-R,Array.from({length:n},(_,i)=>i%2?2:3));prev=`<p class="hint" style="margin:12px 0 0">Maalintii qiyaas ahaan: <b>${s.map((x,i)=>x+' daq '+(i%2?'jilicsan':'adag')).join(' + ')} + ${R} daq muraajaco</b>.${s[0]>45?' 25 daqiiqo kasta kadib 5 daqiiqo naso.':''}</p>`}
  return `<div class="card"><h3>2 · Adag mise jilicsan?</h3><p class="hint">Maado kasta u calaamadee sida ay adiga kuugu tahay. Jilicsan waa ta kuu fudud. <b>Wax kasta isla markiiba way keydsamayaan.</b></p>
- ${M.map(m=>`<div class="wxd" data-m="${m.id}"><b>${esc(m.n)}</b><div role="group" aria-label="${esc(m.n)}"><button type="button" data-v="a" aria-pressed="${m.d==='a'}">Adag</button><button type="button" data-v="j" aria-pressed="${m.d==='j'}">Jilicsan</button></div></div>`).join('')}</div>
+ ${M.map(m=>`<div class="wxd${wxMiss&&!m.d?' miss':''}" data-m="${m.id}"><b>${esc(m.n)}</b><div role="group" aria-label="${esc(m.n)}"><button type="button" data-v="a" aria-pressed="${m.d==='a'}">Adag</button><button type="button" data-v="j" aria-pressed="${m.d==='j'}">Jilicsan</button></div></div>`).join('')}</div>
  <div class="card"><h3>Maalintii intee ayaad waxbaran kartaa?</h3><p class="hint">Dooro waqti aad maalin kasta joogtayn karto. Mar kasta waad beddeli kartaa.</p>
- <div class="wxt">${WXT.map(([v,a,b])=>`<button type="button" data-wxt="${v}" aria-pressed="${T===v}"><i>${a}</i>${b}</button>`).join('')}</div>${prev}</div>
- <button class="btn gold big" type="button" data-wxgo="3"${wxReady()?'':' disabled style="opacity:.5"'}>${S.wax.bilow?'Fur jadwalkayga →':'Samee jadwalkayga →'}</button>
- ${wxReady()?'':`<p class="hint" style="text-align:center">${left?`Weli ${left} maado lama calaamadin.`:'Dooro waqtiga maalintii.'}</p>`}`}
+ <div class="wxt${wxMiss&&!T?' miss':''}">${WXT.map(([v,a,b])=>`<button type="button" data-wxt="${v}" aria-pressed="${T===v}"><i>${a}</i>${b}</button>`).join('')}</div>${prev}</div>
+ <button class="btn gold big" type="button" data-wxgo="3"${wxReady()&&!left?'':' style="opacity:.6"'}>${S.wax.bilow?'Fur jadwalkayga →':'Samee jadwalkayga →'}</button>
+ ${left||!T?`<p class="hint" style="text-align:center">${left?`Weli ${left} maado lama calaamadin.`:'Dooro waqtiga maalintii.'}</p>`:''}`}
 function wxDueHtml(d){const L=wxDue(d),t=+d===+today;if(!L.length)return t&&wxDi(d)<5?'<p class="wxh">🔁 Muraajacada maanta</p><p class="hint" style="margin:0">Maanta cashar muraajaco u baahan ma jiro. Casharka aad maanta dhammayso berri ayuu kuu soo noqonayaa.</p>':'';
  return `<p class="wxh">🔁 ${t?'Muraajacada maanta':'Muraajacada maalintaas'} (${L.length})</p>${t?'<p class="hint" style="margin:0 0 6px">Buugga xir, isku day inaad xasuusato casharka, kadib jawaab.</p>':''}
  ${L.map(({m,i,c})=>`<div class="wxv" data-m="${m.id}" data-i="${i}"><b>${esc(m.n)}: ${esc(wxLes(m,i))}</b><small>Waxaad dhigatay ${DAYS[wxFrom(c.d||c.k).getDay()]} ${fmtD(wxFrom(c.d||c.k))} · muraajacada ${c.s+1}/2</small>${t?'<div><button type="button" data-wxr="1">✓ Waan xasuustay</button><button type="button" class="no" data-wxr="0">↺ Dib u eeg</button></div>':''}</div>`).join('')}`}
@@ -1192,7 +1199,7 @@ function wxDayCard(d){const k=iso(d),di=wxDi(d),r=wxRec(k),can=wxCan(d),t=+d===+
  const dis=can?'':' disabled';
  if(di===6)return `<article class="card wxc ji"><h3>🕌 ${head}</h3><p class="hint">Maalin cibaado. Cashar iyo muraajaco midna ma jiro.</p>
  ${WXC.map(([id,n,s])=>`<div class="wxr j${r.c.includes(id)?' done':''}"><button type="button" class="chk" data-wxw="${id}" aria-pressed="${r.c.includes(id)}" aria-label="${n}"${dis}>${CHECK}</button><div><b>${n}</b><small>${s}</small></div></div>`).join('')}${note}</article>`;
- if(di===5){const M=[...wxNamed()].sort((a,b)=>a.d.localeCompare(b.d)),mn=wxSplit(S.wax.saac,M.map(m=>m.d==='a'?3:2)),w0=iso(weekStart(d));
+ if(di===5){const M=[...wxSet()].sort((a,b)=>a.d.localeCompare(b.d)),mn=wxSplit(S.wax.saac,M.map(m=>m.d==='a'?3:2)),w0=iso(weekStart(d));
   return `<article class="card wxc kh"><h3>🔁 ${head}</h3><p class="hint">Muraajaco guud · ${wxDur(S.wax.saac)}. Maado kasta dib u eeg wixii aad ka dhigatay.</p>
   ${M.map((m,j)=>{const wkL=m.c.map((c,i)=>c.d>=w0&&c.d<=k?wxLes(m,i):'').filter(Boolean),all=m.c.filter(c=>c.d).length,on=r.g.includes(m.id);
    return `<div class="wxr ${m.d}${on?' done':''}"><button type="button" class="chk" data-wxg="${m.id}" aria-pressed="${on}" aria-label="${esc(m.n)}"${dis}>${CHECK}</button><div><b>${esc(m.n)}</b><small>${wkL.length?'Toddobaadkan: '+esc(wkL.join(', ')):all?`Dib u eeg ${all} cashar oo hore`:'Weli cashar lama dhammayn'}</small></div><span class="mi">${mn[j]} daq</span></div>`}).join('')}${note}${wxDueHtml(d)}</article>`}
@@ -1208,29 +1215,32 @@ function wxWeek(){const W=weekStart(wxDay);
   const n=di<5?wxDue(d).length:0;if(n)b+=`<p>Muraajaco: ${n} cashar</p>`;
   return `<div class="wxw${+d===+today?' today':''}"><b>${DAYS[d.getDay()]}<small>${fmtD(d)}</small></b><div>${b}</div></div>`}).join('')}
  <p class="hint" style="margin:10px 0 0"><span style="color:#b8432f">●</span> Adag &nbsp; <span style="color:#1e7a46">●</span> Jilicsan &nbsp; <span style="color:var(--gold)">●</span> Muraajaco</p></article>`}
-function wxProg(){const M=wxNamed(),P=wxPairs(),big=M.filter(m=>m.d==='a').length>5*P||M.filter(m=>m.d==='j').length>5*P;
+function wxProg(){const M=wxSet(),P=wxPairs(),big=M.filter(m=>m.d==='a').length>5*P||M.filter(m=>m.d==='j').length>5*P;
  return `<article class="card"><h3>Horumarkaaga</h3>${M.map(m=>{const n=m.c.filter(c=>c.d).length,x=m.c.filter(c=>c.s===2).length;return `<div class="wxp"><div><b>${esc(m.n)}</b><span>${n}/${m.c.length} cashar${x?` · ${x} la xasuustay`:''}</span></div><div class="bar" style="--c:${m.d==='a'?'#b8432f':'#1e7a46'}"><i style="width:${m.c.length?Math.round(100*n/m.c.length):0}%"></i></div></div>`}).join('')}
  ${big?'<p class="hint" style="margin:8px 0 0">Maadooyin badan ayaad leedahay, markaa qaar toddobaadka xiga ayay iman doonaan. Si ay u wada galaan, waqtiga maalintii kordhi.</p>':''}</article>`}
 function wxPlanHtml(){const W=weekStart(wxDay),lo=weekStart(wxFrom(S.wax.bilow)),hi=wxAdd(weekStart(today),28);
  const ar=(p,l,v,on)=>`<button class="iconbtn" type="button" data-wxwk="${v}" aria-label="${l}"${on?'':' disabled style="opacity:.35"'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></button>`;
- return `<div class="weeknav">${ar('M15 5l-7 7 7 7','Toddobaadkii hore',-7,W>lo)}<b>${fmtD(W)} – ${fmtD(wxAdd(W,6))}</b>${ar('M9 5l7 7-7 7','Toddobaadka xiga',7,W<hi)}</div>
+ const X=wxLeft();
+ return `${X.length?`<div class="card"><p class="hint" style="margin:0 0 10px"><b>${esc(X.map(m=>m.n).join(', '))}</b> weli jadwalka kuma ${X.length===1?'jirto':'jiraan'}. U dooro Adag ama Jilicsan.</p><button class="btn gold" type="button" data-wxgo="2">Hadda dooro →</button></div>`:''}
+ ${wxSoon()?`<div class="card"><p class="hint" style="margin:0"><b>✓ Jadwalkaagu waa diyaar, wuuna keydsan yahay.</b> Khamiis iyo Jimce cashar cusub ma laha, markaa casharrada ugu horreeya waa <b>Sabti ${fmtD(wxHome())}</b>.</p></div>`:''}
+ <div class="weeknav">${ar('M15 5l-7 7 7 7','Toddobaadkii hore',-7,W>lo)}<b>${fmtD(W)} – ${fmtD(wxAdd(W,6))}</b>${ar('M9 5l7 7-7 7','Toddobaadka xiga',7,W<hi)}</div>
  <div class="wxdays noprint">${weekDays(W).map(d=>`<button type="button" data-wxd="${iso(d)}" class="${+d===+today?'today':''}${iso(d)>=S.wax.bilow&&wxFull(d)?' full':''}" aria-pressed="${+d===+wxDay}" aria-label="${DAYS[d.getDay()]} ${fmtD(d)}">${DSHORT[d.getDay()]}<i>${d.getDate()}</i><em>${wxDi(d)===6?'🕌':wxDi(d)===5?'🔁':iso(d)>=S.wax.bilow&&wxFull(d)?'✓':''}</em></button>`).join('')}</div>
  ${wxDayCard(wxDay)}${wxWeek()}${wxProg()}`}
 // A subject typed in the box but not added yet: kept when the form is drawn again, and added when the student goes on
 const wxTyped=()=>{const i=document.getElementById('wxNew');return i?i.value:''};
-const wxBig=()=>{const g=document.querySelector('#wx .big');if(!g)return;g.disabled=!wxNamed().length&&!wxTyped().trim();g.style.opacity=g.disabled?.5:1};
+const wxBig=()=>{const g=document.querySelector('#wx .big');if(g)g.style.opacity=wxNamed().length||wxTyped().trim()?1:.5};
 function renderWax(){const box=document.getElementById('wx'),typed=wxTyped();const live=wxLive();let s=wxStep||(live?3:wxNamed().length&&S.wax.mado.some(m=>m.d)?2:1);if(s===3&&!live)s=wxNamed().length?2:1;if(s===2&&!wxNamed().length)s=1;
- const ok=[wxNamed().length>0,wxReady(),live];
- box.innerHTML=`<div class="wxs noprint">${['Maadooyinka','Adag / jilicsan','Jadwalka'].map((t,i)=>`<button type="button" data-wxgo="${i+1}" class="${ok[i]?'dn':''}"${s===i+1?' aria-current="step"':''}${i===1&&!ok[0]||i===2&&!ok[1]?' disabled':''}><i>${ok[i]?'✓':i+1}</i>${t}</button>`).join('')}</div>`+(s===1?wxForm1():s===2?wxForm2():wxPlanHtml());
+ const ok=[wxNamed().length>0,wxReady()&&!wxLeft().length,live];if(!wxPick)wxDay=wxHome();
+ box.innerHTML=`<div class="wxs noprint">${['Maadooyinka','Adag / jilicsan','Jadwalka'].map((t,i)=>`<button type="button" data-wxgo="${i+1}" class="${ok[i]?'dn':''}"${s===i+1?' aria-current="step"':''}><i>${ok[i]?'✓':i+1}</i>${t}</button>`).join('')}</div>`+(s===1?wxForm1():s===2?wxForm2():wxPlanHtml());
  if(typed&&s===1){document.getElementById('wxNew').value=typed;wxBig()}renderWaxDay()}
 // Short card in the Maanta tab
 function renderWaxDay(){const el=document.getElementById('waxDay');if(!wxLive()){const M=wxNamed(),x=M.filter(m=>!m.d).length;
   el.innerHTML=`<button type="button" class="card wxgo" data-wxopen><span><b>📚 Jadwalka waxbarashada</b><small>${!M.length?'Geli maadooyinkaaga si jadwalku kuugu samaysmo':`${M.length} maado way keydsan ${M.length===1?'tahay':'yihiin'} ✓ Hadda ${x?`${x} maado u calaamadee Adag ama Jilicsan`:S.wax.saac?'riix “Samee jadwalkayga”':'dooro waqtiga maalintii'} si jadwalku kuugu soo baxo`}</small></span><i>Fur →</i></button>`;return}
  const di=wxDi(dSel),k=iso(dSel),n=wxDue(dSel).length;let t;
- if(di===6)t='Maalin cibaado. Cashar ma jiro.';else if(di===5)t=`Muraajaco guud: ${wxRec(k).g.length}/${wxNamed().length} maado`;else if(k<S.wax.bilow){el.innerHTML='';return}else t=wxDayPlan(dSel).map(x=>(x.ok?'✓ ':'')+esc(x.m.n)).join(' · ');
+ if(+dSel===+today&&wxSoon())t=`Jadwalkaagu waa diyaar ✓ Casharradu waxay bilaabmayaan Sabti ${fmtD(wxHome())}`;else if(di===6)t='Maalin cibaado. Cashar ma jiro.';else if(di===5)t=`Muraajaco guud: ${wxRec(k).g.length}/${wxSet().length} maado`;else if(k<S.wax.bilow){el.innerHTML='';return}else t=wxDayPlan(dSel).map(x=>(x.ok?'✓ ':'')+esc(x.m.n)).join(' · ');
  if(n)t+=`<br>🔁 Muraajaco: ${n} cashar`;
  el.innerHTML=`<button type="button" class="card wxgo" data-wxopen><span><b>📚 Casharrada ${+dSel===+today?'maanta':DAYS[dSel.getDay()]}</b><small>${t}</small></span><i>Fur →</i></button>`}
-document.getElementById('waxDay').addEventListener('click',e=>{if(!e.target.closest('[data-wxopen]'))return;if(wxLive())wxStep=3;wxDay=new Date(dSel);renderWax();show('wax');window.scrollTo({top:document.querySelector('.tabs').offsetTop-60})});
+document.getElementById('waxDay').addEventListener('click',e=>{if(!e.target.closest('[data-wxopen]'))return;if(wxLive())wxStep=3;wxPick=+dSel!==+today;if(wxPick)wxDay=new Date(dSel);renderWax();show('wax');window.scrollTo({top:document.querySelector('.tabs').offsetTop-60})});
 const wxEl=document.getElementById('wx');
 const wxM=e=>{const a=e.target.closest('[data-m]');return a&&S.wax.mado.find(m=>m.id===a.dataset.m)};
 const wxNew=n=>{n=n.trim();if(!n)return;if(S.wax.mado.length>=WXMM){toast('Ugu badnaan '+WXMM+' maado');return}
@@ -1240,20 +1250,28 @@ const wxNew=n=>{n=n.trim();if(!n)return;if(S.wax.mado.length>=WXMM){toast('Ugu b
 const wxCount=(m,n,quiet)=>{const min=Math.max(1,m.c.reduce((a,c,i)=>c.d?i+1:a,0));n=Math.min(WXMAX,Math.max(min,Math.round(n)||min));while(m.c.length<n)m.c.push({t:'',d:'',s:0,k:''});m.c.length=n;save();if(!quiet)renderWax()};
 // Number typed in the box. Drawing the form again here would swallow the tap that ended the typing
 const wxSetN=el=>{const m=wxM({target:el});if(!m||+el.value===m.c.length)return;if(!(+el.value>0)){el.value=m.c.length;return}wxCount(m,+el.value,1);el.value=m.c.length;el.closest('[data-m]').querySelector('[data-wxls]').innerHTML=wxLs(m)};
+const wxFlush=()=>wxEl.querySelectorAll('[data-wxcn]').forEach(wxSetN);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)wxFlush()});window.addEventListener('pagehide',wxFlush);
 wxEl.addEventListener('submit',e=>{e.preventDefault();const n=wxTyped();document.getElementById('wxNew').value='';wxNew(n);const i=document.getElementById('wxNew');i&&i.focus()});
 wxEl.addEventListener('toggle',e=>{if(e.target.tagName!=='DETAILS'||!e.target.isConnected)return;const m=wxM(e);if(e.target.open)wxOpen=m&&m.id;else if(m&&wxOpen===m.id)wxOpen=null},true);
 wxEl.addEventListener('input',e=>{if(e.target.id==='wxNew')return wxBig();const m=wxM(e);if(!m)return;const d=e.target.dataset;if('wxn' in d)m.n=e.target.value;else if('wxl' in d)m.c[+d.wxl].t=e.target.value;else return;save();wxBig();renderWaxDay()});
 wxEl.addEventListener('change',e=>{if('wxcn' in e.target.dataset)wxSetN(e.target)});
-wxEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,m=wxM(e);wxEl.querySelectorAll('[data-wxcn]').forEach(wxSetN); // an iPhone does not end the typing when a button is tapped
+wxEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;wxFlush();const d=b.dataset,m=wxM(e); // an iPhone does not end the typing when a button is tapped
  if(d.wxs)return wxNew(d.wxs);
  if('wxdel' in d){if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='Tirtir?';setTimeout(()=>{if(b.isConnected){b.classList.remove('ask');b.innerHTML=TRASH}},3000);return}
   S.wax.mado=S.wax.mado.filter(x=>x!==m);Object.keys(S.wax.m).forEach(k=>{const r=S.wax.m[k];delete r.k[m.id];r.g=r.g.filter(x=>x!==m.id);r.r=r.r.filter(x=>!x.startsWith(m.id+':'));wxTidy(k)});save();return renderWax()}
  if(d.wxc)return wxCount(m,m.c.length+ +d.wxc);
- if(d.wxgo){const t=wxTyped();if(t.trim()){document.getElementById('wxNew').value='';wxNew(t)}wxStep=+d.wxgo;if(wxStep===3){wxDay=new Date(today);if(!S.wax.bilow){S.wax.bilow=iso(today);save(true);toast('Jadwalkaagu waa diyaar ✓')}}renderWax();window.scrollTo({top:document.querySelector('.tabs').offsetTop-60});return}
+ if(d.wxgo){const t=wxTyped();if(t.trim()){document.getElementById('wxNew').value='';wxNew(t)}
+  let g=+d.wxgo;if(g>1&&!wxNamed().length){g=1;toast('Marka hore maado geli')}
+  // Not everything is chosen: show the student what is missing. A schedule that already runs opens without the new subject
+  const L=wxLeft().length;wxMiss=g===3&&(!S.wax.saac||(S.wax.bilow?!wxReady():L>0));if(wxMiss)g=2;
+  wxStep=g;if(g===3){wxPick=false;if(!S.wax.bilow){S.wax.bilow=iso(today);save(true);toast('Jadwalkaagu waa diyaar ✓')}}renderWax();
+  const x=wxMiss&&wxEl.querySelector('.miss');if(x){x.scrollIntoView({block:'center'});toast(L?`Weli ${L} maado u dooro Adag ama Jilicsan`:'Dooro waqtiga maalintii');return}
+  window.scrollTo({top:document.querySelector('.tabs').offsetTop-60});return}
  if(d.v&&m){m.d=d.v;save();return renderWax()}
  if(d.wxt){S.wax.saac=+d.wxt;save();return renderWax()}
- if(d.wxd){wxDay=wxFrom(d.wxd);return renderWax()}
- if(d.wxwk){const x=wxAdd(wxDay,+d.wxwk);wxDay=+weekStart(x)===+weekStart(today)?new Date(today):+d.wxwk>0?weekStart(x):x;return renderWax()}
+ if(d.wxd){wxPick=true;wxDay=wxFrom(d.wxd);return renderWax()}
+ if(d.wxwk){wxPick=true;const x=wxAdd(wxDay,+d.wxwk);wxDay=+weekStart(x)===+weekStart(today)?new Date(today):+d.wxwk>0?weekStart(x):x;return renderWax()}
  const k=iso(wxDay);
  if(d.wxk){const s=S.wax.mado.find(x=>x.id===d.wxk),i=+d.i,r=wxRecW(k),on=!(d.wxk in r.k),c=s.c[i];
   if(on)wxDone(k,s,i);else{delete r.k[d.wxk];if(c)Object.assign(c,{d:'',s:0,k:''});wxTidy(k)}
@@ -1286,7 +1304,7 @@ function kaDone(d){const k=iso(d),r=wxRec(k),L=[];
 // What is still open on a day: [[class,text]], and mark buttons when the day can be ticked
 function kaTodo(d){const di=wxDi(d),r=wxRec(iso(d)),L=[],B=[];
  if(di===6)WXC.forEach(c=>{if(!r.c.includes(c[0]))L.push(['j',c[1]])});
- else if(di===5){const G=wxNamed().filter(m=>!r.g.includes(m.id));if(G.length)L.push(['',`Muraajaco guud (${G.length} maado): ${G.map(kaEl).join(', ')}`])}
+ else if(di===5){const G=wxSet().filter(m=>!r.g.includes(m.id));if(G.length)L.push(['',`Muraajaco guud (${G.length} maado): ${G.map(kaEl).join(', ')}`])}
  else if(iso(d)>=S.wax.bilow)wxDayPlan(d).forEach(x=>{if(x.ok)return;L.push([x.m.d,`${kaEl(x.m)}: ${esc(wxLes(x.m,x.i))} <small>(${x.min} daq)</small>`]);if(wxCan(d))B.push(kaMark(x.m,x.i,d))});
  wxDue(d).forEach(({m,i})=>L.push(['',`Muraajaco: ${kaEl(m)}, ${esc(wxLes(m,i))}`]));return {L,B}}
 function kaDay(d){const w=kaWhen(d),{L,B}=kaTodo(d);
@@ -1376,7 +1394,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kaR.hidden)kaHide(
 kaR.addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input');kaSay(i.value);i.value=''});
 kaR.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if('kax' in b.dataset)return kaHide();if('kq' in b.dataset)return kaSay(b.textContent);
  const a=b.dataset.ka;if(!a)return;const [w,id,i,k]=a.split(':'),m=S.wax.mado.find(x=>x.id===id);
- if(w==='open'){kaHide();wxStep=0;wxDay=new Date(today);renderWax();show('wax');window.scrollTo({top:document.querySelector('.tabs').offsetTop-60});return}
+ if(w==='open'){kaHide();wxStep=0;wxPick=false;renderWax();show('wax');window.scrollTo({top:document.querySelector('.tabs').offsetTop-60});return}
  if(w==='step'){kaHide();goStep(+id);return}
  b.disabled=true;
  if(w==='add'){const n=a.slice(4),c=S.wax.mado.length;wxNew(n);if(S.wax.mado.length>c)kaPut('ka',`<p>${esc(n)} waa lagu daray. Hadda dooro Adag ama Jilicsan si ay jadwalka u gasho.</p>${kaBt([['open2','Dooro Adag / Jilicsan']])}`);return}
@@ -1389,7 +1407,7 @@ kaR.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
 // ---------- tabs
 const tabs=[...document.querySelectorAll('#tabs [data-t]')];
 const show=t=>{tabs.forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);document.getElementById('p-'+b.dataset.t).hidden=!on});try{localStorage.setItem(KEY+'-tab',t)}catch(e){}};
-tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);if(b.dataset.t==='maanta')renderDay();if(b.dataset.t==='wax')renderWax();window.scrollTo({top:document.querySelector('.tabs').offsetTop-60,behavior:'smooth'})});
+tabs.forEach(b=>b.onclick=()=>{wxFlush();show(b.dataset.t);if(b.dataset.t==='maanta')renderDay();if(b.dataset.t==='wax')renderWax();window.scrollTo({top:document.querySelector('.tabs').offsetTop-60,behavior:'smooth'})});
 show([new URLSearchParams(location.search).get('t'),localStorage.getItem(KEY+'-tab')].find(t=>tabs.some(b=>b.dataset.t===t))||'hadaf');
 
 // ---------- save / load / print
@@ -1647,7 +1665,7 @@ function renderStart(){const el=document.getElementById('bilow');if(!el)return;c
  el.innerHTML=`<section class="start" aria-labelledby="bilT"><div class="r"><h2 id="bilT">${all?'Masha Allah, waad bilowday! 🎉':'👋 Halkan ka bilow'}</h2><button type="button" class="x" data-bilx aria-label="Xir hagaha">×</button></div>
  <ol>${STEPS.map((x,i)=>`<li class="${D[i]?'ok':''}"><button type="button" data-bil="${i}"><i aria-hidden="true">${D[i]?'✓':i+1}</i><span><b>${x.t}</b><small>${D[i]?'Waa la sameeyay':x.s}</small></span><em aria-hidden="true">Fur →</em></button></li>`).join('')}</ol>
  <p class="hint">${all?'Maalin kasta soo gal oo calaamadee wixii aad samaysay.':'<b>💬 Kaaliye:</b> su\'aal weydii, wuxuu kuugu jawaabayaa waxa aad jadwalka ku qortay.'}</p></section>`}
-function goStep(i){const x=STEPS[i];if(x.tab==='wax'){wxStep=0;wxDay=new Date(today);renderWax()}if(x.tab==='maanta'){dSel=new Date(today);renderDay()}show(x.tab);
+function goStep(i){const x=STEPS[i];if(x.tab==='wax'){wxStep=0;wxPick=false;renderWax()}if(x.tab==='maanta'){dSel=new Date(today);renderDay()}show(x.tab);
  const y=document.querySelector(x.el).getBoundingClientRect().top+scrollY-document.querySelector('.tabs').offsetHeight-70;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
 document.getElementById('bilow').addEventListener('click',e=>{if(e.target.closest('[data-bilx]')){ui.bil=1;uiSave();renderStart();return}const b=e.target.closest('[data-bil]');if(b)goStep(+b.dataset.bil)});
 document.addEventListener('focusout',e=>{if(e.target.matches('main input,main textarea'))setTimeout(renderStart,0)});
@@ -1694,7 +1712,8 @@ function kooban(X){const st=streaks(),gs=GOALS.map(g=>goalPct(g.k)),ws=wkSal(wee
 function cloudQueue(){if(!U||!prof)return;cloudDirty=true;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1800);setCloud('off','Waa la keydinayaa…')}
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no({code:'timeout'}),ms))]);
 // BASEK = S.updated of the version this phone and the account last had in common
-const getBase=()=>+localStorage.getItem(BASEK)||0,setBase=v=>{try{localStorage.setItem(BASEK,v||0)}catch(e){}};
+let baseM=null; // used when the phone's storage is full
+const getBase=()=>baseM??(+localStorage.getItem(BASEK)||0),setBase=v=>{try{localStorage.setItem(BASEK,v||0);baseM=null}catch(e){baseM=v||0}};
 // Versions this phone sent. On weak internet the account may have one of them although the phone never got the answer:
 // that is this phone's own older copy, not a change made on another device
 const SENTK=KEY+'-sent',sentL=()=>{try{const l=JSON.parse(localStorage.getItem(SENTK));return Array.isArray(l)?l:[]}catch(e){return []}};
@@ -1767,7 +1786,7 @@ const nm_el=()=>document.getElementById('name');
 async function onLogin(u){
  if(!u){U=null;prof=null;fur=null;qClose();clearTimeout(cloudT);cloudDirty=false;cloudRead=0;isT=false;setCloud('','');renderAcct();gateLogin();return}
  U=u;lsSync();const owner=localStorage.getItem(OWNK);
- if(owner&&owner!==u.uid){S=fresh();kaReset();delete ui.adk;delete ui.seenF;delete ui.bil;startSeen=false;uiSave();try{localStorage.removeItem(KEY+'-prof');localStorage.removeItem(BASEK);localStorage.removeItem(SENTK);lsWrite()}catch(e){}} // another student used this phone before
+ if(owner&&owner!==u.uid){S=fresh();kaReset();delete ui.adk;delete ui.seenF;delete ui.bil;startSeen=false;uiSave();try{localStorage.removeItem(KEY+'-prof');baseM=null;localStorage.removeItem(BASEK);localStorage.removeItem(SENTK);lsWrite()}catch(e){}} // another student used this phone before
  try{localStorage.setItem(OWNK,u.uid)}catch(e){}
  furLoad();qMine(S);try{await qOpen(S)}catch(e){console.warn(e)}if(!U||U.uid!==u.uid)return;
  try{prof=JSON.parse(localStorage.getItem(KEY+'-prof'))}catch(e){prof=null}
@@ -1790,7 +1809,7 @@ function renderAcct(){const c=document.getElementById('acctCard');if(!U){c.hidde
  document.getElementById('aEdit').onclick=()=>gateProfile();
  document.getElementById('aOut').onclick=async()=>{if(!confirm('Ma ka baxaysaa? Xogtaadu akoonkaaga ayay ku keydsan tahay.'+(Object.keys(S.qar).length?' Hubi inaad xasuusan tahay passwordkaaga qarsoodiga.':'')))return;const wait=Date.now()+15000;while(cloudBusy&&Date.now()<wait)await new Promise(z=>setTimeout(z,200));if(cloudDirty)await cloudPush();
   if(cloudDirty&&!confirm('Internet-ku waa liitaa: wixii ugu dambeeyay weli akoonkaaga kuma keydsana. Haddii aad hadda baxdo way lumayaan. Ma ka baxaysaa?'))return;
-  clearTimeout(cloudT);cloudDirty=false;try{localStorage.removeItem(BASEK);localStorage.removeItem(SENTK);localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-prof');localStorage.removeItem(OWNK)}catch(e){}S=fresh();lsV=0;kaReset();HHFB.signOut()}}
+  clearTimeout(cloudT);cloudDirty=false;try{baseM=null;localStorage.removeItem(BASEK);localStorage.removeItem(SENTK);localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-prof');localStorage.removeItem(OWNK)}catch(e){}S=fresh();lsV=0;kaReset();HHFB.signOut()}}
 gate.hidden=false;gbox.innerHTML='<img src="logo-sm.png" alt=""><p style="margin-top:18px">Waa la furayaa…</p>';
 function startCloud(){if(started||!window.HHFB)return;started=true;HHFB.onUser(onLogin)}
 window.addEventListener('hhfb-ready',startCloud);
