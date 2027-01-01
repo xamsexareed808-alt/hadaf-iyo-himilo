@@ -33,7 +33,7 @@ so: {
    '<b>WhatsApp:</b> fariimaha aad noo soo dirto ama aan kuu dirno.',
    '<b>GitHub Pages:</b> website-ka ayaa halkaas ku jira. Xogta ardayda laguma kaydiyo. Farta (font) bogga waxay ka timaaddaa Google Fonts.',
    '<b>Qalabka AI:</b> macallinku wuxuu isticmaalaa Claude (Anthropic) si uu u habeeyo oo u falanqeeyo qoraallada ardayda. "Kaaliyaha AI" ee website-ku waa adeeg Google ah; ha ku qorin sir ama xog shakhsi ah.',
-   '<b>Taleefankaaga:</b> browser-ku wuxuu kaydiyaa calaamado yaryar, sida qaybta aad furtay ama fariinta aad aragtay. Horumarkayga wuxuu sidoo kale taleefanka ku kaydiyaa nuqul xogtaada ah si uu internet la\'aan u furmo; waa la tirtiraa marka aad riixdo "Ka bax". Jadwalka Sannadka isna nuqul ayuu taleefanka ku kaydiyaa.',
+   '<b>Taleefankaaga:</b> browser-ku wuxuu kaydiyaa calaamado yaryar, sida qaybta aad furtay ama fariinta aad aragtay. Horumarkayga wuxuu sidoo kale taleefanka ku kaydiyaa nuqul xogtaada ah si uu internet la\'aan u furmo; waa la tirtiraa marka aad riixdo "Ka bax". Jadwalka Sannadka isna nuqul ayuu taleefanka ku kaydiyaa. Sawirrada casharrada ee ardaygu jadwalka ku daro taleefankiisa oo keliya ayay ku kaydsan yihiin; nalama soo diro, macallinkuna ma arko.',
    'Shirkadahani waxay leeyihiin shuruucdooda asturnaanta, xogtuna waxay ku jiri kartaa waddamo kale.']],
   ['Muddada xogta la hayo', ['Weli lama dejin muddo go\'an oo xogta si toos ah loogu tirtiro. Marka la go\'aamiyo, halkan ayaa lagu qori doonaa.']],
   ['Waxa aad codsan karto', [
@@ -76,7 +76,7 @@ en: {
    '<b>WhatsApp:</b> messages you send us or we send you.',
    '<b>GitHub Pages:</b> hosts the website itself. Student information is not stored there. The page fonts load from Google Fonts.',
    '<b>AI tools:</b> the teacher uses Claude (Anthropic) to organise and analyse student writing. The website’s “AI assistant” is a Google service; please do not enter secrets or personal information there.',
-   '<b>Your device:</b> the browser keeps small markers, such as which section you opened or which message you have seen. My Progress also keeps a copy of your information on the device so it opens offline; it is deleted when you press “Ka bax” (sign out). The yearly planner also keeps a copy on the device.',
+   '<b>Your device:</b> the browser keeps small markers, such as which section you opened or which message you have seen. My Progress also keeps a copy of your information on the device so it opens offline; it is deleted when you press “Ka bax” (sign out). The yearly planner also keeps a copy on the device. Lesson photos a student adds to the planner are kept only on their own device; they are not sent to us and teachers cannot see them.',
    'These companies have their own privacy policies, and information may be held in other countries.']],
   ['How long we keep it', ['No fixed period for automatic deletion has been set yet. Once it is decided, it will be written here.']],
   ['What you can ask for', [
@@ -119,7 +119,7 @@ ar: {
    '<b>واتساب:</b> الرسائل التي ترسلها إلينا أو نرسلها إليك.',
    '<b>GitHub Pages:</b> يستضيف الموقع نفسه، ولا تُحفظ فيه بيانات الطلاب. وتُحمَّل خطوط الصفحة من Google Fonts.',
    '<b>أدوات الذكاء الاصطناعي:</b> يستخدم المعلّم Claude (من Anthropic) لتنظيم كتابات الطلاب وتحليلها. أما «المساعد الذكي» في الموقع فهو خدمة من Google، فلا تكتب فيه أسرارًا أو بيانات شخصية.',
-   '<b>جهازك:</b> يحفظ المتصفح علامات صغيرة، مثل القسم الذي فتحته أو الرسالة التي قرأتها. وتحفظ صفحة «تقدّمي» أيضًا نسخة من بياناتك على الجهاز لتعمل دون إنترنت، وتُحذف عند الضغط على «Ka bax» (تسجيل الخروج). ويحفظ الجدول السنوي أيضًا نسخة على الجهاز.',
+   '<b>جهازك:</b> يحفظ المتصفح علامات صغيرة، مثل القسم الذي فتحته أو الرسالة التي قرأتها. وتحفظ صفحة «تقدّمي» أيضًا نسخة من بياناتك على الجهاز لتعمل دون إنترنت، وتُحذف عند الضغط على «Ka bax» (تسجيل الخروج). ويحفظ الجدول السنوي أيضًا نسخة على الجهاز. أما صور الدروس التي يضيفها الطالب إلى الجدول فتُحفظ على جهازه فقط، ولا تُرسل إلينا ولا يراها المعلّم.',
    'لهذه الشركات سياسات خصوصية خاصة بها، وقد تُحفظ البيانات في بلدان أخرى.']],
   ['مدة الاحتفاظ بالبيانات', ['لم تُحدَّد بعد مدة ثابتة للحذف التلقائي. وعند تحديدها ستُكتب هنا.']],
   ['ما الذي يمكنك طلبه', [
