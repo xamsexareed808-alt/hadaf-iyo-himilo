@@ -705,6 +705,7 @@ main.wide{padding-bottom:92px}}
 <nav><a href="./"><img src="logo-sm.png" alt="" width="32" height="32">Horumarkayga</a><div class="who" id="who"></div></nav>
 <main id="main"><div id="gate"><div><div class="spin"></div><p>Waa la furayaa…</p></div></div></main>
 <script src="kulamada.js"></script>
+<script src="jadwal-buuxin.js" defer></script>
 <script src="firebase-jadwal.js" defer></script>
 <script>
 {
@@ -1697,6 +1698,14 @@ function todoHtml(base,news,behind){const sq0=sirAll().filter(x=>x.st==='sugaya'
   dp&&['go:bul:drbT','🧱',`<b>${dp}</b> qoraal ayaa Darbiga ku sugaya ansixintaada`,'a'],sq0&&['go:bul:sirT','🌷',`<b>${sq0}</b> sheeko qarsoon ayaa sugaysa ansixintaada`,'a'],sp&&['go:bul:shT','📖',`<b>${sp}</b> sheeko cusub ayaa sugaya`,'a'],
   (()=>{const n=autoHold().length;return n&&['go:xir:auc','⚠️',`<b>${n}</b> arday ayaan fariinta tooska ah loo dirin (erayo culus) · adiga u qor`,'r']})(),behind&&['f:behind','⏰',`<b>${behind}</b> arday ayaa ka dambeeya (3+ kulan)`,'r']].filter(Boolean);
  return `<section class="card todo"><h3 class="h3i">✅ Waxa maanta u baahan</h3>${R.length?`<div class="tdl">${R.map(([v,e,t,c])=>`<button type="button" class="td ${c}" data-td="${v}"><span class="tde">${e}</span><span class="tdt">${t}</span><span class="tda">→</span></button>`).join('')}</div>`:'<p class="small" style="margin:0">✓ Wax degdeg ah ma jiraan. Mashaa Allaah!</p>'}</section>`}
+// Jadwalka Sannadka: inta arday ee furtay iyo inta buuxisay (isla xisaabta macallin.html). Akoon aan macallin ka ahayn jadwalka kaarka ma arko
+let JDL=null,JDT=0,JDU='';const JDF={'الرابع':'rabic','الثالث أ':'thalith-a','الثالث ب':'thalith-b'};
+const jdG=e=>{const [a,d]=String(e||'').trim().toLowerCase().split('@');return d==='gmail.com'?a.split('+')[0].replace(/\./g,'')+'@'+d:a+'@'+(d||'')};
+async function jdLoad(){if(!U||!window.HHBX||!HHFB.listStudents)return;if(JDU!==U.uid){JDL=null;JDT=0;JDU=U.uid}if(Date.now()-JDT<3e5)return;JDT=Date.now();const id=U.uid;
+ try{const L=(await HHFB.listStudents()).map(r=>{let x={};try{x=JSON.parse(r.xog||'{}')}catch(e){}return {em:jdG(r.email),f:r.fasal,st:HHBX.fill(x).st}});if(U&&U.uid===id){JDL=L;jdCard()}}catch(e){console.warn(e)}}
+function jdCard(){const el=document.getElementById('jdc');if(!el)return;if(!JDL||!U||JDU!==U.uid){el.innerHTML='';return}
+ const A=JDL.filter(a=>cls==='all'||a.f===JDF[String(cls).trim()]),has=new Set(JDL.map(a=>a.em)),R=D.students.filter(s=>s.list&&(cls==='all'||s.f===cls)),op=R.filter(s=>(s.em||[]).some(e=>has.has(jdG(e)))).length,c=k=>A.filter(a=>a.st===k).length;
+ el.innerHTML=`<section class="card"><h3 class="h3i">${I('eye',20)} Jadwalka Sannadka</h3><p style="margin:0"><b>${op}/${R.length}</b> arday ayaa furay jadwalka.</p><p style="margin:6px 0 12px">✅ <b>${c('full')}</b> buuxiyay · ✍️ <b>${c('part')}</b> qayb · ○ <b>${c('none')}</b> waxba ma qorin</p><a class="btn navy" href="macallin.html">Arag magacyada →</a></section>`}
 function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[],tot=cols.length,ALL=D.students;
  const FS=[...new Set(ALL.map(s=>s.f))].sort((a,b)=>(!a)-(!b)||a.localeCompare(b));const fl=f=>f||'Fasal la’aan';
  const FL={all:'',full:I('ok',16)+' Kuwa buuxiyay dhammaan kulamada',behind:I('down',16)+' Kuwa ka dambeeya (3+ kulan maqan)',vis:I('eye',16)+' Kuwa furay Horumarkayga',new:I('bell',16)+' Kuwa kuu soo jawaabay (jawaab cusub)',deg:I('urgent',16)+' Kuwa erayo culus qoray',novis:I('eye',16)+' Kuwa aan weli furin Horumarkayga',flag:I('flag',16)+' Kuwa leh talo ama digniin'};
@@ -1726,6 +1735,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   <button type="button" class="kpi ${behind?'warn':''}" data-f="behind" aria-pressed="${flt==='behind'}"><span class="ic">${I('clock',20)}</span><b>${behind}</b><span>Ka dambeeya (3+)</span></button>
   <button type="button" class="kpi ${flag?'warn':''}" data-f="flag" aria-pressed="${flt==='flag'}"><span class="ic">${I('msg',20)}</span><b>${flag}</b><span>Talo / digniin${news?` · <i class="nb">${I('bell',12)} ${news}</i>`:''}</span></button>
   <button type="button" class="kpi kv" data-f="vis" aria-pressed="${flt==='vis'}"><span class="ic">${I('eye',20)}</span><b>${seen}<small>/${base.length}</small></b><span>Furay Horumarkayga</span><span class="pb"><span style="width:${base.length?Math.round(100*seen/base.length):0}%"></span></span></button></div>
+ <div id="jdc"></div>
  ${todoHtml(base,news,behind)}
  ${abTHtml(base)}
  ${tjTHtml(base)}
@@ -1736,6 +1746,7 @@ function teacher(part){view=null;main.className='wide';const cols=D.meta.cols||[
   return `<section class="card hdc"><h3 class="h3i">${I('flag',20)} Hadafyada ardayda</h3><p class="small" style="margin:4px 0 10px">Waxa ay ardaydu qoreen. Taabo si aad u aragto ardayda. Wax ka beddel bogga "Hadafyada" ee Sheet-ka.</p><div class="hchips">${hs.map(([h,n])=>`<button type="button" class="hchip" data-f="hd:${esc(h)}" aria-pressed="${flt==='hd:'+h}"><span class="he">${HDI[h]||'⭐'}</span><span class="ht">${esc(h)}</span><b>${n}</b>${main1[h]?`<small>${main1[h]} ugu weyn</small>`:''}</button>`).join('')}</div>${cs.length?`<h4 class="hsub">Caqabadaha ugu badan</h4><div class="cqs">${cs.map(([c,n],k)=>`<button type="button" class="cq" data-f="cq:${esc(c)}" aria-pressed="${flt==='cq:'+c}"><span class="cqi">${CQI[c]||'⚠️'}</span><span class="cqt"><span class="cqn"><span>${esc(c)}</span><b>${n}<small> arday</small></b></span><span class="cqb"><span style="width:${Math.max(4,Math.round(100*n/mx))}%"></span></span><small class="cqp">${nh?Math.round(100*n/nh):0}% ardayda${k===0?' · ugu badan':''}</small></span></button>`).join('')}</div>`:''}</section>`})()}`}`:TT==='kul'?akhTHtml(base)+k30Html(base):TT==='xir'?`${tlnHtml(base)}${autoHtml()}${remindHtml(base,cols)}${kooxHtml()}${tlnHtml(base)||remindHtml(base,cols)||kooxHtml()?'':'<p class="empty">Hadda wax la ogeysiiyo ma jiraan.</p>'}`:`${darbiHtml()}${sirTHtml()}${sheekoTHtml()}`}
  <footer>Ardaydu ma arkaan talo, digniin, ama xogta arday kale.</footer></div>`;
  const tb0=part&&document.getElementById('tb');if(tb0){const tmp=document.createElement('div');tmp.innerHTML=H;tb0.replaceWith(tmp.querySelector('#tb'))}else main.innerHTML=H;
+ if(document.getElementById('jdc')){jdCard();jdLoad()}
  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;teacher();window.scrollTo(0,0)});
  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=flt===b.dataset.f?'all':b.dataset.f;if(TT!=='ard'){flt=b.dataset.f;setTT('ard')}teacher();const l=document.getElementById('lst');if(l&&flt!=='all')l.scrollIntoView({behavior:'smooth',block:'start'})});
  main.querySelectorAll('details.grp').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open?1:0});
